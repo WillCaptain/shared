@@ -183,13 +183,13 @@
 .aipp-selection-check { display:grid; width:16px; height:16px; flex:0 0 auto; place-items:center; box-sizing:border-box; border:1.5px solid var(--aipp-border); border-radius:50%; }
 .aipp-selection-check.is-on { border-color:var(--aipp-accent); background:var(--aipp-accent); color:var(--aipp-text); }
 .aipp-selection-check.is-on::after { content:"✓"; font-size:9px; font-weight:700; line-height:1; }
-.aipp-action-menu-grid { position:fixed; z-index:12000; display:grid; width:min(360px,calc(100vw - 28px)); grid-template-columns:repeat(3,1fr); gap:5px; padding:9px; border:1px solid var(--aipp-border); border-radius:var(--aipp-radius-lg); background:color-mix(in srgb,var(--aipp-surface) 88%,transparent); box-shadow:var(--aipp-shadow-lg); backdrop-filter:blur(20px); }
-.aipp-action-menu-grid .aipp-btn { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:10px 7px; }
+.aipp-action-menu-grid { position:fixed; z-index:12000; display:grid; width:min(248px,calc(100vw - 28px)); grid-template-columns:repeat(3,1fr); gap:4px; padding:6px; border:1px solid var(--aipp-border); border-radius:var(--aipp-radius-lg); background:color-mix(in srgb,var(--aipp-surface) 88%,transparent); box-shadow:var(--aipp-shadow-lg); backdrop-filter:blur(20px); }
+.aipp-action-menu-grid .aipp-btn { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 4px; }
 .aipp-action-menu-grid .aipp-btn:hover { background:var(--aipp-active); }
 .aipp-action-menu-grid .aipp-btn[aria-disabled="true"] { opacity:.42; }
-.aipp-action-menu-grid svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-.aipp-action-menu-grid b { font-size:12px; }
-.aipp-action-menu-grid small { color:var(--aipp-text-muted); font-size:9px; line-height:1.2; text-align:center; }
+.aipp-action-menu-grid svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.aipp-action-menu-grid b { font-size:11px; font-weight:600; line-height:1.2; }
+.aipp-action-menu-grid small { display:none; }
 
 .aipp-overlay-close {
   position: absolute;
