@@ -51,6 +51,7 @@ public final class AippHostLifecycle {
     private final String selfBaseUrl;
     /** Per-JVM id so a stale shutdown cannot deregister a replacement instance. */
     private final String instanceId;
+    private final String callbackToken;
 
     /**
      * @param hostBaseUrl Host (world-one) base URL, e.g. {@code http://127.0.0.1:8090}
@@ -62,18 +63,34 @@ public final class AippHostLifecycle {
                 HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build());
     }
 
+    public AippHostLifecycle(String hostBaseUrl, String appId, String selfBaseUrl, String callbackToken) {
+        this(hostBaseUrl, appId, selfBaseUrl, UUID.randomUUID().toString(),
+                HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build(), callbackToken);
+    }
+
     public AippHostLifecycle(String hostBaseUrl, String appId, String selfBaseUrl, HttpClient http) {
-        this(hostBaseUrl, appId, selfBaseUrl, UUID.randomUUID().toString(), http);
+        this(hostBaseUrl, appId, selfBaseUrl, UUID.randomUUID().toString(), http, null);
     }
 
     public AippHostLifecycle(String hostBaseUrl, String appId, String selfBaseUrl, String instanceId,
                              HttpClient http) {
+        this(hostBaseUrl, appId, selfBaseUrl, instanceId, http, null);
+    }
+
+    public AippHostLifecycle(String hostBaseUrl, String appId, String selfBaseUrl, String instanceId,
+                             HttpClient http, String callbackToken) {
         this.hostBaseUrl = trimTrailingSlash(hostBaseUrl);
         this.appId = appId == null ? "" : appId.trim();
         this.selfBaseUrl = trimTrailingSlash(selfBaseUrl);
         this.instanceId = instanceId == null || instanceId.isBlank()
                 ? UUID.randomUUID().toString() : instanceId.trim();
         this.http = http;
+        String resolvedToken = callbackToken == null ? "" : callbackToken.trim();
+        if (resolvedToken.isEmpty()) {
+            String envToken = System.getenv("AIPP_HOST_CALLBACK_TOKEN");
+            resolvedToken = envToken == null ? "" : envToken.trim();
+        }
+        this.callbackToken = resolvedToken;
     }
 
     public boolean configured() {
@@ -188,10 +205,13 @@ public final class AippHostLifecycle {
         try {
             String url = hostBaseUrl + "/api/registry/" + appId
                     + "?instance_id=" + java.net.URLEncoder.encode(instanceId, java.nio.charset.StandardCharsets.UTF_8);
-            HttpRequest req = HttpRequest.newBuilder(URI.create(url))
+            HttpRequest.Builder reqBuilder = HttpRequest.newBuilder(URI.create(url))
                     .timeout(Duration.ofSeconds(10))
-                    .DELETE()
-                    .build();
+                    .DELETE();
+            if (!callbackToken.isEmpty()) {
+                reqBuilder.header("Authorization", "Bearer " + callbackToken);
+            }
+            HttpRequest req = reqBuilder.build();
             HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
             boolean ok = resp.statusCode() / 100 == 2;
             return ok ? Result.ok(resp.statusCode(), resp.body())
@@ -202,12 +222,14 @@ public final class AippHostLifecycle {
     }
 
     private HttpResponse<String> post(String url, String jsonBody) throws Exception {
-        HttpRequest req = HttpRequest.newBuilder(URI.create(url))
+        HttpRequest.Builder reqBuilder = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(10))
                 .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
-                .build();
-        return http.send(req, HttpResponse.BodyHandlers.ofString());
+                .POST(HttpRequest.BodyPublishers.ofString(jsonBody));
+        if (!callbackToken.isEmpty()) {
+            reqBuilder.header("Authorization", "Bearer " + callbackToken);
+        }
+        return http.send(reqBuilder.build(), HttpResponse.BodyHandlers.ofString());
     }
 
     private static String trimTrailingSlash(String s) {

@@ -34,8 +34,12 @@ public class AippHostAttachAutoConfiguration {
         if (appId.isBlank()) {
             appId = env.getProperty("spring.application.name", "");
         }
+        String callbackToken = properties.getHost().getCallbackToken();
+        if (callbackToken.isBlank()) {
+            callbackToken = env.getProperty("AIPP_HOST_CALLBACK_TOKEN", "");
+        }
         return new AippHostLifecycle(
-                properties.getHost().getBaseUrl(), appId, properties.getSelfBaseUrl());
+                properties.getHost().getBaseUrl(), appId, properties.getSelfBaseUrl(), callbackToken);
     }
 
     @Bean

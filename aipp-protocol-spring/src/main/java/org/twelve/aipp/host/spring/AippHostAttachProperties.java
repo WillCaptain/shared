@@ -37,9 +37,16 @@ public class AippHostAttachProperties {
     public static final class Host {
         /** Host (world-one) base URL. When blank, auto-configuration is skipped. */
         private String baseUrl = "";
+        /** Shared bearer token for authenticated Host registry callbacks. */
+        private String callbackToken = "";
 
         public String getBaseUrl() { return baseUrl; }
         public void setBaseUrl(String baseUrl) { this.baseUrl = baseUrl == null ? "" : baseUrl; }
+
+        public String getCallbackToken() { return callbackToken; }
+        public void setCallbackToken(String callbackToken) {
+            this.callbackToken = callbackToken == null ? "" : callbackToken;
+        }
     }
 
     public static final class Attach {
