@@ -3,7 +3,7 @@
   'use strict';
 
   const DIRECTORY_URL = 'api/host/extensions';
-  const DIRECTORY_REFRESH_MS = 5000;
+  const DIRECTORY_REFRESH_MS = 30000;
   const PROBE_TIMEOUT_MS = 10000;
   const PROBE_FAILURE_THRESHOLD = 3;
   const PROVIDER_CACHE_KEY = 'ones.host-interface.providers.v1';
@@ -20,8 +20,19 @@
     schema_version: 1, banner_icons: [], banner_tabs: [], attachment_sources: [],
     resource_providers: [], interface_providers: [], conflicts: [],
   });
+  let lastDirectorySignature = null;
+  let lastProvidersJson = null;
   let discovery = null;
   let directoryTimer = null;
+  let visibilityListener = null;
+
+  function isHidden() {
+    try {
+      return typeof document !== 'undefined' && document?.visibilityState === 'hidden';
+    } catch (_) {
+      return false;
+    }
+  }
 
   function assert(condition, message) {
     if (!condition) throw new Error(message);
@@ -93,7 +104,11 @@
     next.forEach((value, key) => providers.set(key, value));
     if (persist) {
       try {
-        global.localStorage?.setItem(PROVIDER_CACHE_KEY, JSON.stringify(items));
+        const serialized = JSON.stringify(items);
+        if (serialized !== lastProvidersJson) {
+          lastProvidersJson = serialized;
+          global.localStorage?.setItem(PROVIDER_CACHE_KEY, serialized);
+        }
       } catch (error) {
         console.warn('[HostInterfaces] provider directory was not persisted', error);
       }
@@ -121,6 +136,11 @@
           && (body.attachment_sources == null || Array.isArray(body.attachment_sources))
           && (body.resource_providers == null || Array.isArray(body.resource_providers)),
       'invalid Host extension directory');
+      const signature = JSON.stringify(body);
+      if (signature === lastDirectorySignature) {
+        return directory;
+      }
+      lastDirectorySignature = signature;
       // Keep the last owner-published provider directory across a Host restart so the
       // generic interface module can reconnect without embedding owner code in the Host.
       if (body.interface_providers.length > 0 || providers.size === 0) {
@@ -330,22 +350,32 @@
       const alreadyScheduled = timers.has(type);
       if (options.schedule !== false && !alreadyScheduled) {
         timers.set(type, global.setInterval(
-          () => { probe(type, provider).catch((error) => {
-            console.warn('[HostInterfaces] scheduled probe failed for ' + type, error);
-          }); }, provider.probeIntervalMs));
+          () => {
+            if (isHidden()) return;
+            probe(type, provider).catch((error) => {
+              console.warn('[HostInterfaces] scheduled probe failed for ' + type, error);
+            });
+          }, provider.probeIntervalMs));
       }
-      // The five-second directory refresh discovers owners and banner contributions. Existing
+      // The directory refresh discovers owners and banner contributions. Existing
       // interface providers keep their own (usually much slower) probe cadence; otherwise every
       // directory refresh also performs a redundant bootstrap tool call.
       if (options.discovered === true && alreadyScheduled) return Promise.resolve(null);
       return probe(type, provider);
     });
     if (options.schedule !== false && directoryTimer == null) {
-      directoryTimer = global.setInterval(() => {
+      const refreshDirectory = () => {
+        if (isHidden()) return;
         discover().then(() => bootstrap({ schedule: true, discovered: true })).catch((error) => {
           console.warn('[HostInterfaces] extension refresh failed', error);
         });
-      }, DIRECTORY_REFRESH_MS);
+      };
+      directoryTimer = global.setInterval(refreshDirectory, DIRECTORY_REFRESH_MS);
+      if (visibilityListener == null && typeof document !== 'undefined'
+          && typeof document.addEventListener === 'function') {
+        visibilityListener = () => { if (!isHidden()) refreshDirectory(); };
+        document.addEventListener('visibilitychange', visibilityListener);
+      }
     }
     return Promise.allSettled(tasks);
   }
@@ -356,6 +386,11 @@
     probeFailures.clear();
     if (directoryTimer != null) global.clearInterval(directoryTimer);
     directoryTimer = null;
+    if (visibilityListener != null && typeof document !== 'undefined'
+        && typeof document.removeEventListener === 'function') {
+      document.removeEventListener('visibilitychange', visibilityListener);
+    }
+    visibilityListener = null;
   }
 
   restoreProviders();

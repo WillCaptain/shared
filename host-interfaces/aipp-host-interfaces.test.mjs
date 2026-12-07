@@ -274,3 +274,20 @@ test('directory refresh does not probe an already scheduled provider again', asy
 
   assert.equal(toolCalls, 1);
 });
+
+test('unchanged directory refresh skips redundant localStorage writes and events', async () => {
+  const api = {
+    apply: async () => {}, unload: async () => {},
+    prepareFallback: async () => {}, applyFallback: async () => {},
+  };
+  let storageWrites = 0;
+  const h = harness(api, async () => ({ ok: false, status: 503 }), directory([PROVIDER]));
+  const origSet = h.window.localStorage.setItem;
+  h.window.localStorage.setItem = (k, v) => { storageWrites += 1; origSet(k, v); };
+
+  await h.window.AippHostInterfaces.discover();
+  await h.window.AippHostInterfaces.discover();
+
+  assert.equal(h.events.filter((e) => e.type === 'aipp-host-extensions-change').length, 1);
+  assert.equal(storageWrites, 1);
+});
