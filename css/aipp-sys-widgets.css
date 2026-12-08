@@ -3257,3 +3257,381 @@ body.session-readonly .nd-footer { pointer-events: none; opacity: .4; }
   .aipp-images-nav,
   .aipp-images-close { opacity: 1; }
 }
+
+/* ── Unified Multi-Account Mail Wall (cap.mail) ── */
+.aipp-task-wall-tab--mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.aipp-task-wall-tab--mail.is-disabled {
+  opacity: 0.58;
+}
+.aipp-mail-tab-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--aipp-accent, #4682B4) 24%, transparent);
+  color: var(--aipp-text);
+}
+.aipp-sting-mail-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.aipp-mail-wall {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+  padding: 12px 16px;
+  overflow: hidden;
+}
+.aipp-mail-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aipp-mail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.aipp-mail-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--aipp-border);
+  background: var(--aipp-surface);
+  color: var(--aipp-text-dim);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.aipp-mail-seg {
+  display: inline-flex;
+  border: 1px solid var(--aipp-border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--aipp-surface);
+}
+.aipp-mail-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--aipp-text-dim);
+  font-size: 12px;
+  font-family: inherit;
+  height: 26px;
+  padding: 0 11px;
+  cursor: pointer;
+}
+.aipp-mail-seg-btn.is-active {
+  background: color-mix(in srgb, var(--aipp-accent, #58a6ff) 20%, transparent);
+  color: var(--aipp-text);
+  font-weight: 600;
+}
+.aipp-mail-acct-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--aipp-surface) 80%, transparent);
+}
+.aipp-mail-sender-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aipp-mail-load-more {
+  align-self: center;
+  margin: 4px 0 8px;
+  font-size: 12px;
+}
+.aipp-sting-mail-source-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.aipp-mail-chip.is-active {
+  border-color: var(--aipp-accent, #58a6ff);
+  background: color-mix(in srgb, var(--aipp-accent, #58a6ff) 16%, var(--aipp-surface));
+  color: var(--aipp-text);
+  font-weight: 600;
+}
+.aipp-mail-chip.has-error {
+  border-color: rgba(210, 153, 34, .55);
+}
+.aipp-mail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.aipp-mail-chip-count {
+  font-size: 10.5px;
+  opacity: 0.78;
+}
+.aipp-mail-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.aipp-mail-search {
+  width: 220px;
+  height: 28px;
+  font-size: 12px;
+}
+.aipp-mail-banner {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.aipp-mail-banner.is-ok {
+  background: rgba(46, 160, 67, .16);
+  border: 1px solid rgba(46, 160, 67, .4);
+  color: #3fb950;
+}
+.aipp-mail-banner.is-err {
+  background: rgba(248, 81, 73, .14);
+  border: 1px solid rgba(248, 81, 73, .42);
+  color: #f85149;
+}
+.aipp-mail-banner.is-warn {
+  background: rgba(210, 153, 34, .14);
+  border: 1px solid rgba(210, 153, 34, .4);
+  color: #d29922;
+}
+.aipp-mail-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 820px) {
+  .aipp-mail-split { grid-template-columns: 1fr; }
+}
+.aipp-mail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.aipp-mail-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--aipp-border);
+  background: var(--aipp-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color .14s, background .14s;
+}
+.aipp-mail-card:hover {
+  border-color: var(--aipp-text-dim);
+}
+.aipp-mail-card.is-selected {
+  border-color: var(--aipp-accent, #58a6ff);
+  background: color-mix(in srgb, var(--aipp-accent, #58a6ff) 10%, var(--aipp-surface));
+}
+.aipp-mail-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.aipp-mail-acct-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--aipp-border);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.aipp-mail-date {
+  font-size: 11px;
+  color: var(--aipp-text-dim);
+}
+.aipp-mail-sender {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--aipp-text);
+  font-weight: 500;
+}
+.aipp-mail-card.is-unread .aipp-mail-sender,
+.aipp-mail-card.is-unread .aipp-mail-subject {
+  font-weight: 700;
+}
+.aipp-mail-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aipp-accent, #58a6ff);
+  flex-shrink: 0;
+}
+.aipp-mail-subject {
+  font-size: 13px;
+  color: var(--aipp-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aipp-mail-snippet {
+  font-size: 11.5px;
+  color: var(--aipp-text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+}
+.aipp-mail-pane {
+  border: 1px solid var(--aipp-border);
+  border-radius: 12px;
+  background: var(--aipp-surface);
+  padding: 16px 18px;
+  overflow-y: auto;
+  min-height: 0;
+}
+.aipp-mail-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.aipp-mail-detail-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.aipp-mail-detail-subject {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--aipp-text);
+}
+.aipp-mail-meta {
+  font-size: 12px;
+  color: var(--aipp-text-dim);
+  line-height: 1.5;
+}
+.aipp-mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--aipp-border);
+  margin-bottom: 14px;
+}
+.aipp-mail-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--aipp-text);
+}
+.aipp-mail-reply-box {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--aipp-border);
+  background: var(--aipp-bg);
+  margin-bottom: 14px;
+}
+.aipp-mail-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aipp-mail-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--aipp-text-dim);
+}
+.aipp-mail-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+.aipp-mail-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.aipp-mail-attachments {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--aipp-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--aipp-text-dim);
+}
+.aipp-mail-att-chip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--aipp-border);
+  background: var(--aipp-bg);
+}
+.aipp-mail-empty {
+  margin: auto;
+  max-width: 420px;
+  text-align: center;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.aipp-mail-empty-icon {
+  font-size: 36px;
+  opacity: 0.55;
+}
+.aipp-mail-empty h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--aipp-text);
+}
+.aipp-mail-empty p {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--aipp-text-dim);
+}
+.aipp-mail-state {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--aipp-text-dim);
+}
