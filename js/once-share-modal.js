@@ -1,0 +1,438 @@
+/**
+ * Shared Universal Share Card Modal (`once.card/v1`).
+ *
+ * Lets any AIPP (Email, Sting, Anna, Note-One) share a `once.card/v1` card to:
+ *   - Myself (Together self-chat + own bound IM channels)
+ *   - Multi-selected Together Contacts (with live S ∩ R external IM channel pills)
+ *   - Multi-selected Together Groups
+ */
+
+import {
+  renderOnceCardHtml,
+  channelLabel,
+  formatCardAsShareText,
+} from './once-card-renderer.js';
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+const COPY = {
+  en: {
+    title: 'Share Card',
+    cancel: 'Cancel',
+    close: 'Done',
+    notePh: 'Add a short note (optional)...',
+    searchPh: 'Search contacts or groups...',
+    myself: 'Myself',
+    myselfHint: 'Saved to your personal Together chat & own connected IMs',
+    contacts: 'Contacts',
+    groups: 'Groups',
+    loading: 'Loading contacts & groups...',
+    emptyContacts: 'No matching contacts',
+    emptyGroups: 'No matching groups',
+    shareBtn: 'Share Card',
+    sharing: 'Sharing...',
+    selectAtLeastOne: 'Select at least one contact or group.',
+    skippedSender: 'Skipped: you have not connected {ch}',
+    skippedRecipient: 'Skipped: recipient has not bound {ch}',
+    wechatCopyHint: 'WeChat: copy card text to paste in WeChat',
+    copyCard: 'Copy for WeChat',
+    copied: 'Copied!',
+    deliveredTitle: 'Delivery Report',
+    togetherOnly: 'Together only',
+  },
+  zh: {
+    title: '分享卡片',
+    cancel: '取消',
+    close: '完成',
+    notePh: '添加附言（可选）...',
+    searchPh: '搜索联系人或群组...',
+    myself: '我自己',
+    myselfHint: '保存到 Together 个人对话并同步至自己已绑定的外部 IM',
+    contacts: '联系人',
+    groups: '群组',
+    loading: '正在加载联系人与群组...',
+    emptyContacts: '没有匹配的联系人',
+    emptyGroups: '没有匹配的群组',
+    shareBtn: '发送分享',
+    sharing: '正在分享...',
+    selectAtLeastOne: '请至少选择一个联系人或群组。',
+    skippedSender: '已跳过：你尚未连接 {ch}',
+    skippedRecipient: '已跳过：对方尚未绑定 {ch}',
+    wechatCopyHint: '微信：复制卡片文本后粘贴到微信发送',
+    copyCard: '复制发送到微信',
+    copied: '已复制！',
+    deliveredTitle: '分享结果',
+    togetherOnly: '仅 Together',
+  },
+};
+
+function makeT(lang) {
+  const isZh = String(lang || 'en').toLowerCase().startsWith('zh');
+  const d = isZh ? COPY.zh : COPY.en;
+  return (k, vars) => {
+    let s = d[k] || COPY.en[k] || k;
+    if (vars) {
+      for (const [vk, vv] of Object.entries(vars)) {
+        s = s.replace(new RegExp(`\\{${vk}\\}`, 'g'), String(vv));
+      }
+    }
+    return s;
+  };
+}
+
+async function apiJson(url, opts = {}) {
+  const res = await fetch(url, {
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+    ...opts,
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || body.message || `HTTP ${res.status}`);
+  return body;
+}
+
+export async function openOnceShareModal(card, hostApi, opts = {}) {
+  if (typeof document === 'undefined' || !card) return;
+  const lang = opts.lang || hostApi?.getLanguage?.() || 'en';
+  const T = makeT(lang);
+  const resolveUrl = typeof opts.resolveUrl === 'function'
+    ? opts.resolveUrl
+    : (p) => String(p || '').replace(/^\/+/, '');
+
+  const existing = document.getElementById('aipp-once-share-overlay');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.id = 'aipp-once-share-overlay';
+  overlay.className = 'aipp-share-overlay';
+  document.body.appendChild(overlay);
+
+  const state = {
+    loading: true,
+    sending: false,
+    error: '',
+    search: '',
+    comment: '',
+    selfUser: null,
+    contacts: [],
+    groups: [],
+    selectedContacts: new Set(),
+    selectedGroups: new Set(),
+    // userId -> { deliverable: string[], skipped_sender: string[], skipped_recipient: string[], wechat_assist: boolean }
+    previewByUser: {},
+    // userId -> Set<string> of unchecked channels (user overrode)
+    disabledChannelsByUser: {},
+    senderChannels: [],
+    receipt: null,
+  };
+
+  const close = () => overlay.remove();
+
+  async function refreshPreview() {
+    const userIds = Array.from(state.selectedContacts);
+    if (!userIds.length) {
+      state.previewByUser = {};
+      render();
+      return;
+    }
+    try {
+      const resp = await apiJson(resolveUrl('/api/capabilities/slots/share-preview'), {
+        method: 'POST',
+        body: JSON.stringify({ contact_user_ids: userIds }),
+      });
+      state.senderChannels = Array.isArray(resp.sender_channels) ? resp.sender_channels : [];
+      state.previewByUser = resp.recipients && typeof resp.recipients === 'object' ? resp.recipients : {};
+    } catch (_) {
+      // Non-fatal: Together delivery still works
+    }
+    render();
+  }
+
+  async function loadDirectory() {
+    state.loading = true;
+    render();
+    try {
+      const [meRes, contactsRes, convRes] = await Promise.allSettled([
+        apiJson(resolveUrl('/api/auth/me')),
+        apiJson(resolveUrl('/api/proxy/app/chat-one/api/collaboration/contacts')),
+        apiJson(resolveUrl('/api/proxy/app/chat-one/api/collaboration/conversations')),
+      ]);
+
+      if (meRes.status === 'fulfilled') {
+        const u = meRes.value?.user || meRes.value || {};
+        const uid = String(u.id || u.user_id || '').trim();
+        if (uid) {
+          state.selfUser = {
+            user_id: uid,
+            display_name: String(u.display_name || u.name || u.username || T('myself')).trim(),
+            isSelf: true,
+          };
+        }
+      }
+
+      if (contactsRes.status === 'fulfilled') {
+        const raw = Array.isArray(contactsRes.value?.contacts) ? contactsRes.value.contacts : [];
+        state.contacts = raw.map((c) => ({
+          user_id: String(c.peer_id || c.user_id || c.id || '').trim(),
+          display_name: String(c.peer_name || c.display_name || c.name || c.peer_id || '').trim(),
+          isSelf: false,
+        })).filter((c) => c.user_id && c.user_id !== state.selfUser?.user_id);
+      }
+
+      if (convRes.status === 'fulfilled') {
+        const raw = Array.isArray(convRes.value?.conversations) ? convRes.value.conversations : [];
+        state.groups = raw
+          .filter((cv) => {
+            if (!cv || cv.archived || cv.is_self) return false;
+            const kind = String(cv.kind || '').toLowerCase();
+            if (kind === 'chat_one_topic') return false;
+            if (kind === 'group' || Boolean(cv.is_group)) return true;
+            if (cv.direct_pair === false) return true;
+            return Array.isArray(cv.members) && cv.members.length > 2;
+          })
+          .map((cv) => ({
+            conversation_id: String(cv.id || cv.conversation_id || '').trim(),
+            name: String(cv.display_name || cv.title || cv.name || 'Group').trim(),
+            member_count: Number(cv.member_count || (Array.isArray(cv.members) ? cv.members.length : 0)),
+          }))
+          .filter((g) => g.conversation_id);
+      }
+    } catch (err) {
+      state.error = err?.message || String(err);
+    } finally {
+      state.loading = false;
+      render();
+    }
+  }
+
+  function renderChannelPills(userId) {
+    const info = state.previewByUser[userId];
+    const disabledSet = state.disabledChannelsByUser[userId] || new Set();
+    const pills = [`<span class="aipp-share-ch-pill is-on">✓ Together</span>`];
+    if (info) {
+      for (const ch of (info.deliverable || [])) {
+        const isOn = !disabledSet.has(ch);
+        pills.push(`<button type="button" class="aipp-share-ch-pill${isOn ? ' is-on' : ' is-off'}" data-share-ch-toggle="${esc(userId)}:${esc(ch)}" title="${esc(channelLabel(ch, lang))}">${isOn ? '✓' : '+'} ${esc(channelLabel(ch, lang))}</button>`);
+      }
+      if (info.wechat_assist) {
+        pills.push(`<span class="aipp-share-ch-pill is-assist" title="${esc(T('wechatCopyHint'))}">📋 ${esc(channelLabel('wechat', lang))}</span>`);
+      }
+      for (const ch of (info.skipped_sender || [])) {
+        pills.push(`<span class="aipp-share-ch-pill is-skip" title="${esc(T('skippedSender', { ch: channelLabel(ch, lang) }))}">${esc(channelLabel(ch, lang))}</span>`);
+      }
+    }
+    return `<div class="aipp-share-ch-row">${pills.join('')}</div>`;
+  }
+
+  function render() {
+    if (!overlay.isConnected) return;
+    const q = state.search.trim().toLowerCase();
+    const matchText = (s) => !q || String(s || '').toLowerCase().includes(q);
+    const allContacts = state.selfUser ? [state.selfUser, ...state.contacts] : state.contacts;
+    const shownContacts = allContacts.filter((c) => matchText(c.display_name) || (c.isSelf && matchText(T('myself'))));
+    const shownGroups = state.groups.filter((g) => matchText(g.name));
+    const totalSelected = state.selectedContacts.size + state.selectedGroups.size;
+
+    let bodyHtml = '';
+    if (state.receipt) {
+      const items = Array.isArray(state.receipt.deliveries) ? state.receipt.deliveries : [];
+      const anyWechatAssist = items.some((d) => d.wechat_assist);
+      bodyHtml = `<div class="aipp-share-receipt">
+        <h4>${esc(T('deliveredTitle'))}</h4>
+        <div class="aipp-share-receipt-list">
+          ${items.map((d) => {
+            const chBadges = (d.channels || []).map((c) => (
+              `<span class="aipp-share-ch-pill ${c.ok ? 'is-on' : 'is-err'}" title="${esc(c.error || '')}">${c.ok ? '✓' : '✕'} ${esc(channelLabel(c.channel, lang))}</span>`
+            )).join('');
+            return `<div class="aipp-share-receipt-row">
+              <strong>${esc(d.label || d.target_id)}</strong>
+              <div class="aipp-share-ch-row">${chBadges}</div>
+            </div>`;
+          }).join('')}
+        </div>
+        ${anyWechatAssist ? `<div class="aipp-share-wechat-box">
+          <span>${esc(T('wechatCopyHint'))}</span>
+          <button type="button" class="aipp-btn aipp-btn--secondary" data-share-copy-wechat>${esc(T('copyCard'))}</button>
+        </div>` : ''}
+      </div>`;
+    } else {
+      bodyHtml = `<div class="aipp-share-preview">
+          ${renderOnceCardHtml(card, { lang, compact: true, interactive: false })}
+        </div>
+        <textarea class="aipp-input aipp-share-note" rows="2" data-share-note placeholder="${esc(T('notePh'))}" ${state.sending ? 'disabled' : ''}>${esc(state.comment)}</textarea>
+        <input type="search" class="aipp-input aipp-share-search" data-share-search value="${esc(state.search)}" placeholder="${esc(T('searchPh'))}" ${state.sending ? 'disabled' : ''} />
+        ${state.error ? `<div class="aipp-mail-banner is-err">${esc(state.error)}</div>` : ''}
+        ${state.loading
+          ? `<div class="aipp-share-loading"><span class="aipp-spinner" aria-hidden="true"></span><span>${esc(T('loading'))}</span></div>`
+          : `<div class="aipp-share-lists">
+              <div class="aipp-share-section-label">${esc(T('contacts'))}</div>
+              ${!shownContacts.length
+                ? `<div class="aipp-share-empty">${esc(T('emptyContacts'))}</div>`
+                : shownContacts.map((c) => {
+                  const checked = state.selectedContacts.has(c.user_id);
+                  return `<div class="aipp-share-item${checked ? ' is-selected' : ''}" data-share-contact="${esc(c.user_id)}">
+                    <div class="aipp-share-item-main">
+                      <input type="checkbox" ${checked ? 'checked' : ''} tabindex="-1" aria-hidden="true" />
+                      <span class="aipp-share-item-name">${esc(c.isSelf ? `${T('myself')} (${c.display_name})` : c.display_name)}</span>
+                      ${c.isSelf ? `<span class="aipp-share-item-hint">${esc(T('myselfHint'))}</span>` : ''}
+                    </div>
+                    ${checked ? renderChannelPills(c.user_id) : ''}
+                  </div>`;
+                }).join('')}
+              <div class="aipp-share-section-label">${esc(T('groups'))}</div>
+              ${!shownGroups.length
+                ? `<div class="aipp-share-empty">${esc(T('emptyGroups'))}</div>`
+                : shownGroups.map((g) => {
+                  const checked = state.selectedGroups.has(g.conversation_id);
+                  return `<div class="aipp-share-item${checked ? ' is-selected' : ''}" data-share-group="${esc(g.conversation_id)}">
+                    <div class="aipp-share-item-main">
+                      <input type="checkbox" ${checked ? 'checked' : ''} tabindex="-1" aria-hidden="true" />
+                      <span class="aipp-share-item-name"># ${esc(g.name)}</span>
+                      ${g.member_count ? `<span class="aipp-share-item-hint">${g.member_count}</span>` : ''}
+                    </div>
+                    ${checked ? `<div class="aipp-share-ch-row"><span class="aipp-share-ch-pill is-on">✓ Together</span></div>` : ''}
+                  </div>`;
+                }).join('')}
+            </div>`}`;
+    }
+
+    overlay.innerHTML = `<div class="aipp-share-dialog" role="dialog" aria-modal="true">
+      <div class="aipp-share-head">
+        <h3>${esc(T('title'))}</h3>
+        <button type="button" class="aipp-btn aipp-btn--secondary" data-share-close ${state.sending ? 'disabled' : ''}>${esc(state.receipt ? T('close') : T('cancel'))}</button>
+      </div>
+      <div class="aipp-share-body">${bodyHtml}</div>
+      ${state.receipt ? '' : `<div class="aipp-share-foot">
+        <span class="aipp-share-count">${totalSelected > 0 ? `${totalSelected} selected` : ''}</span>
+        <button type="button" class="aipp-btn aipp-btn--primary${state.sending ? ' aipp-btn--busy' : ''}" data-share-submit ${state.sending || totalSelected === 0 ? 'disabled' : ''}>
+          <span class="aipp-btn__spinner" aria-hidden="true"></span>
+          <span>${esc(state.sending ? T('sharing') : T('shareBtn'))}</span>
+        </button>
+      </div>`}
+    </div>`;
+
+    bind();
+  }
+
+  function bind() {
+    overlay.onclick = (ev) => {
+      if (ev.target === overlay && !state.sending) close();
+    };
+    overlay.querySelector('[data-share-close]')?.addEventListener('click', () => {
+      if (!state.sending) close();
+    });
+
+    const noteEl = overlay.querySelector('[data-share-note]');
+    noteEl?.addEventListener('input', () => { state.comment = noteEl.value; });
+
+    const searchEl = overlay.querySelector('[data-share-search]');
+    searchEl?.addEventListener('input', () => {
+      state.search = searchEl.value;
+      render();
+      const refocused = overlay.querySelector('[data-share-search]');
+      if (refocused) {
+        refocused.focus();
+        refocused.setSelectionRange(refocused.value.length, refocused.value.length);
+      }
+    });
+
+    overlay.querySelectorAll('[data-share-ch-toggle]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const [uid, ch] = (btn.getAttribute('data-share-ch-toggle') || '').split(':');
+        if (!uid || !ch) return;
+        if (!state.disabledChannelsByUser[uid]) state.disabledChannelsByUser[uid] = new Set();
+        const set = state.disabledChannelsByUser[uid];
+        if (set.has(ch)) set.delete(ch);
+        else set.add(ch);
+        render();
+      });
+    });
+
+    overlay.querySelectorAll('[data-share-contact]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const uid = row.getAttribute('data-share-contact') || '';
+        if (!uid) return;
+        if (state.selectedContacts.has(uid)) state.selectedContacts.delete(uid);
+        else state.selectedContacts.add(uid);
+        render();
+        void refreshPreview();
+      });
+    });
+
+    overlay.querySelectorAll('[data-share-group]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const cid = row.getAttribute('data-share-group') || '';
+        if (!cid) return;
+        if (state.selectedGroups.has(cid)) state.selectedGroups.delete(cid);
+        else state.selectedGroups.add(cid);
+        render();
+      });
+    });
+
+    overlay.querySelector('[data-share-copy-wechat]')?.addEventListener('click', async (ev) => {
+      const btn = ev.currentTarget;
+      try {
+        await navigator.clipboard.writeText(formatCardAsShareText(card, state.comment));
+        btn.textContent = T('copied');
+      } catch (_) {}
+    });
+
+    overlay.querySelector('[data-share-submit]')?.addEventListener('click', async () => {
+      if (!state.selectedContacts.size && !state.selectedGroups.size) {
+        state.error = T('selectAtLeastOne');
+        render();
+        return;
+      }
+      state.sending = true;
+      state.error = '';
+      render();
+      try {
+        const contacts = Array.from(state.selectedContacts).map((uid) => {
+          const info = state.previewByUser[uid];
+          const disabled = state.disabledChannelsByUser[uid] || new Set();
+          const channels = (info?.deliverable || []).filter((ch) => !disabled.has(ch));
+          const cObj = (state.selfUser?.user_id === uid ? state.selfUser : state.contacts.find((x) => x.user_id === uid));
+          return {
+            user_id: uid,
+            label: cObj?.isSelf ? T('myself') : (cObj?.display_name || uid),
+            channels,
+          };
+        });
+        const groups = Array.from(state.selectedGroups).map((cid) => {
+          const gObj = state.groups.find((x) => x.conversation_id === cid);
+          return {
+            conversation_id: cid,
+            label: gObj?.name || cid,
+          };
+        });
+        const resp = await apiJson(resolveUrl('/api/capabilities/slots/share-card'), {
+          method: 'POST',
+          body: JSON.stringify({
+            card,
+            comment: state.comment.trim(),
+            self_name: state.selfUser?.display_name || '',
+            contacts,
+            groups,
+            confirmed: true,
+          }),
+        });
+        state.receipt = resp;
+        if (typeof opts.onShared === 'function') opts.onShared(resp);
+      } catch (err) {
+        state.error = err?.message || String(err);
+      } finally {
+        state.sending = false;
+        render();
+      }
+    });
+  }
+
+  void loadDirectory();
+}

@@ -26,6 +26,8 @@ public final class HostSkillExtensionSpec {
     public static final String PROVIDER_CUSTOM_TOOL_INVOKE = PROVIDER_PREFIX + "/custom-tools/invoke";
     public static final String PROVIDER_LIBRARY_LIST = PROVIDER_PREFIX + "/library";
     public static final String PROVIDER_LIBRARY_SAVE = PROVIDER_PREFIX + "/library/save";
+    public static final String PROVIDER_IM_CHANNELS = PROVIDER_PREFIX + "/im/channels";
+    public static final String PROVIDER_IM_SEND_CARD = PROVIDER_PREFIX + "/im/send-card";
 
     // ── Host integration endpoints called by any authorized extension AIPP ───────────────────
     public static final String HOST_INTEGRATIONS_PREFIX = "/api/host/integrations/extensions";
