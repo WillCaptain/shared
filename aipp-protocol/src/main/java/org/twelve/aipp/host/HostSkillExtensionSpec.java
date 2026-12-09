@@ -34,6 +34,7 @@ public final class HostSkillExtensionSpec {
     public static final String HOST_CATALOG_RELOAD = HOST_INTEGRATIONS_PREFIX + "/reload-catalog";
     public static final String HOST_CAPABILITY_SLOTS = HOST_INTEGRATIONS_PREFIX + "/capability-slots";
     public static final String HOST_CAPABILITY_TREES = HOST_INTEGRATIONS_PREFIX + "/capability-trees";
+    public static final String HOST_EXTENSION_PACKS = HOST_INTEGRATIONS_PREFIX + "/packs";
     public static final String HOST_OVERLAY_PREFIX = HOST_INTEGRATIONS_PREFIX + "/overlay/";
 
     private HostSkillExtensionSpec() {}

@@ -16,7 +16,7 @@ Operators publish **extension packs** that attach to a `target_app`. Without a d
 
 ---
 
-## 2. Three pack surfaces
+## 2. Pack surfaces
 
 An extension pack **MAY** ship any combination of:
 
@@ -24,16 +24,20 @@ An extension pack **MAY** ship any combination of:
 |---------|---------|------------------|
 | **`skills/`** | Target AIPP playbooks (`GET /api/skills` overlay) | Host `SkillCatalog` |
 | **`client/`** | Once local capability (`client_package` + tools / `host-handler.js`) | Desktop shell |
+| **`connector/`** | Connector adapter descriptor + optional loopback runner (`target_app: "builder-one"`) | Connector-capable AIPP (`builder-one`) |
 | **`capability_extension`** | Effective **AIPP summary** used for Tier‑1 routing / root recall | Host merge into `target_app` |
 
 ```text
 {pack-id}/
   package.json              # id, version, title, target_app, description, capability_extension
   skills/{skill_id}/SKILL.md
-  client/
+  client/                   # optional desktop client capability
     client-package.json
     tools.json
     app.jar | host-handler.js
+  connector/                # optional connector adapter plugin (e.g. target_app: "builder-one")
+    adapter.json            # id, name, category, icon_svg, protocol ("mcp" | "exec"), fields[], fulfills[], setup_skill
+    server.js | server.jar  # only when protocol == "exec" (GET /health, POST /verify, POST /invoke)
 ```
 
 | Field | Audience | Normative role |
@@ -93,6 +97,15 @@ When `client/` is present, the Host **MUST** publish its `client_package` into t
 `platforms` **SHOULD** be set on every pack that cannot run on every desktop OS. A Mac-only pack that omits `platforms` is offered to Windows Once.
 
 A skill-only pack has no `client/` directory. Once downloads nothing for it. The skill is indexed when the pack is published.
+
+## 4.2 Connector adapter inside a pack
+
+When `connector/adapter.json` is present (typically with `target_app: "builder-one"`), the pack registers a pluggable **ConnectorAdapter** into the target AIPP:
+
+- `protocol: "mcp"` — metadata-only preset (`default_url` / `default_command`, `icon_svg`, `fields[]`, `fulfills[]`, `setup_skill`) backed by the generic MCP protocol adapter (no executable code needed in the pack).
+- `protocol: "exec"` — ships a loopback runner (`runtime: "node"` with `server.js` or `runtime: "jar"` with `server.jar`) exposing `GET /health`, `POST /verify`, and `POST /invoke` on `127.0.0.1:${PORT}`.
+
+The Host exposes active connector packs targeting an AIPP over the Host integration endpoint `POST /api/host/integrations/extensions/packs`. Once published, the target AIPP surfaces the adapter as a new `draft` entry in **My Connectors** alongside its auto-merged `skills/` setup playbook — with zero code changes to the Host or target AIPP.
 
 ## 5. Authoring guidance
 
