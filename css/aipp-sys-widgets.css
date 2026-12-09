@@ -3516,6 +3516,14 @@ body.session-readonly .nd-footer { pointer-events: none; opacity: .4; }
   padding: 16px 18px;
   overflow-y: auto;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.aipp-mail-detail {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 .aipp-mail-detail-head {
   display: flex;
@@ -3523,6 +3531,7 @@ body.session-readonly .nd-footer { pointer-events: none; opacity: .4; }
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 12px;
+  flex-shrink: 0;
 }
 .aipp-mail-detail-badges {
   display: flex;
@@ -3547,13 +3556,22 @@ body.session-readonly .nd-footer { pointer-events: none; opacity: .4; }
   padding: 10px 0 14px;
   border-bottom: 1px solid var(--aipp-border);
   margin-bottom: 14px;
+  flex-shrink: 0;
 }
 .aipp-mail-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   white-space: pre-wrap;
   word-break: break-word;
   font-size: 13px;
   line-height: 1.65;
   color: var(--aipp-text);
+}
+.aipp-mail-body--html {
+  white-space: normal;
+  overflow: hidden;
 }
 .aipp-mail-reply-box {
   padding: 12px;
@@ -3561,6 +3579,7 @@ body.session-readonly .nd-footer { pointer-events: none; opacity: .4; }
   border: 1px solid var(--aipp-border);
   background: var(--aipp-bg);
   margin-bottom: 14px;
+  flex-shrink: 0;
 }
 .aipp-mail-form {
   display: flex;
@@ -3597,6 +3616,7 @@ body.session-readonly .nd-footer { pointer-events: none; opacity: .4; }
   gap: 6px;
   font-size: 12px;
   color: var(--aipp-text-dim);
+  flex-shrink: 0;
 }
 .aipp-mail-att-chip {
   padding: 2px 8px;
@@ -3638,10 +3658,11 @@ body.session-readonly .nd-footer { pointer-events: none; opacity: .4; }
 
 .aipp-mail-html-frame {
   width: 100%;
+  height: 100%;
   flex: 1;
-  min-height: 440px;
-  border: 1px solid var(--aipp-border);
-  border-radius: 8px;
-  background: #ffffff;
+  min-height: 220px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
   display: block;
 }
