@@ -74,6 +74,21 @@
   flex-shrink: 0;
 }
 
+.aipp-gradient-rule {
+  height: 2px;
+  margin: 6px 0 8px;
+  flex-shrink: 0;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--aipp-accent) 45%, transparent) 14%,
+    var(--aipp-accent) 50%,
+    color-mix(in srgb, var(--aipp-accent) 45%, transparent) 86%,
+    transparent 100%
+  );
+}
+
 .aipp-popup-title {
   margin: 0 0 6px;
   padding-right: 28px;
