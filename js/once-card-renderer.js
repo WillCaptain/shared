@@ -147,6 +147,66 @@ export function renderOnceCardHtml(card, { lang = 'en', compact = false, interac
   </article>`;
 }
 
+function shortenUrlLabel(rawUrl) {
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.replace(/^www\./i, '');
+    const path = parsed.pathname && parsed.pathname !== '/' ? parsed.pathname : '';
+    const combined = host + path;
+    if (combined.length <= 44) return combined;
+    return `${host}/…`;
+  } catch (_) {
+    return rawUrl.length <= 44 ? rawUrl : `${rawUrl.slice(0, 41)}…`;
+  }
+}
+
+function linkifyEscapedText(raw) {
+  // Replace angle-bracketed <https://...> or bare https://... URLs with compact clickable links.
+  const pattern = /<(https?:\/\/[^\s<>]+)>|(https?:\/\/[^\s<>]+)/gi;
+  let out = '';
+  let lastIndex = 0;
+  let match;
+  while ((match = pattern.exec(raw)) !== null) {
+    out += esc(raw.slice(lastIndex, match.index));
+    const url = (match[1] || match[2] || '').replace(/[.,;:!?)}\]]+$/, '');
+    const trailing = (match[1] ? '' : (match[2] || '').slice(url.length));
+    if (/^https?:\/\//i.test(url)) {
+      out += `<a class="aipp-scard__link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(url)}">${esc(shortenUrlLabel(url))} ↗</a>${esc(trailing)}`;
+    } else {
+      out += esc(match[0]);
+    }
+    lastIndex = pattern.lastIndex;
+  }
+  out += esc(raw.slice(lastIndex));
+  return out;
+}
+
+function formatCardBodyHtml(rawText) {
+  const normalized = String(rawText || '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+$/g, ''))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (!normalized) return '';
+  const blocks = normalized.split(/\n{2,}/);
+  return blocks.map((block) => {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) return '';
+    // Pattern: short CTA label followed immediately by <https://...> or https://...
+    if (lines.length === 2 && lines[0].length <= 64 && !/https?:\/\//i.test(lines[0])) {
+      const urlMatch = lines[1].match(/^<?(https?:\/\/[^\s<>]+)>?$/i);
+      if (urlMatch) {
+        const href = urlMatch[1];
+        return `<p class="aipp-scard__p"><a class="aipp-scard__cta-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(href)}">${esc(lines[0])} ↗</a></p>`;
+      }
+    }
+    const htmlLines = lines.map((line) => linkifyEscapedText(line));
+    return `<p class="aipp-scard__p">${htmlLines.join('<br>')}</p>`;
+  }).filter(Boolean).join('');
+}
+
 export function openOnceCardPreviewModal(card, { lang = 'en' } = {}) {
   if (typeof document === 'undefined') return;
   const c = card && typeof card === 'object' ? card : {};
@@ -160,6 +220,13 @@ export function openOnceCardPreviewModal(card, { lang = 'en' } = {}) {
   const metaRows = Array.isArray(c.meta) ? c.meta : [];
   const bodyText = String(c.body_preview || c.summary || '').trim();
   const atts = Array.isArray(c.attachments) ? c.attachments : [];
+  const subtitle = String(c.subtitle || '').trim();
+  const subtitleRedundant = subtitle && metaRows.some((m) => {
+    const val = String(m?.value || '').trim();
+    return val && subtitle.toLowerCase().includes(val.toLowerCase());
+  });
+  const bodyHtml = formatCardBodyHtml(bodyText)
+    || `<p class="aipp-scard__p aipp-scard__p--empty">${esc(isZh ? '(无正文内容)' : '(No body content)')}</p>`;
 
   overlay.innerHTML = `<div class="aipp-share-dialog" role="dialog" aria-modal="true">
     <div class="aipp-share-head">
@@ -167,11 +234,11 @@ export function openOnceCardPreviewModal(card, { lang = 'en' } = {}) {
       <button type="button" class="aipp-btn aipp-btn--secondary" data-scard-close>${esc(isZh ? '关闭' : 'Close')}</button>
     </div>
     <div class="aipp-share-body">
-      ${c.subtitle ? `<div class="aipp-scard__subtitle" style="margin-bottom:8px">${esc(c.subtitle)}</div>` : ''}
+      ${subtitle && !subtitleRedundant ? `<div class="aipp-scard__subtitle" style="margin-bottom:8px">${esc(subtitle)}</div>` : ''}
       ${metaRows.length ? `<div class="aipp-scard__meta" style="margin-bottom:12px">${metaRows.map((m) => (
         `<div class="aipp-scard__meta-row"><span class="aipp-scard__meta-label">${esc(m.label)}</span><span class="aipp-scard__meta-val">${esc(m.value)}</span></div>`
       )).join('')}</div>` : ''}
-      <div class="aipp-scard__full-body">${esc(bodyText || (isZh ? '(无正文内容)' : '(No body content)'))}</div>
+      <div class="aipp-scard__full-body">${bodyHtml}</div>
       ${atts.length ? `<div class="aipp-scard__atts" style="margin-top:12px">${atts.map((a) => (
         `<span class="aipp-scard__att-chip">📎 ${esc(a.filename || 'file')}${formatSize(a.size) ? ` (${esc(formatSize(a.size))})` : ''}</span>`
       )).join('')}</div>` : ''}
