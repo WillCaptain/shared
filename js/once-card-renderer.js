@@ -68,10 +68,105 @@ export function formatCardAsShareText(card, comment = '') {
   return lines.join('\n');
 }
 
+function safeThumbUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,/i.test(s)) return s;
+  if (/^https?:\/\//i.test(s)) return s;
+  return '';
+}
+
+function parseChatBundleEntries(card) {
+  const c = card && typeof card === 'object' ? card : {};
+  const rawEntries = Array.isArray(c.fields?.entries) ? c.fields.entries : [];
+  if (rawEntries.length) {
+    return rawEntries
+      .map((e) => ({
+        who: String(e?.who || e?.sender || '').trim(),
+        content: String(e?.content || e?.text || '').trim(),
+        kind: String(e?.kind || 'text').trim(),
+      }))
+      .filter((e) => e.content || e.who);
+  }
+  const body = String(c.body_preview || '').replace(/\r\n?/g, '\n').trim();
+  if (body) {
+    const blocks = body.split(/\n{2,}/);
+    const parsed = [];
+    for (const block of blocks) {
+      const idx = block.indexOf(':\n');
+      if (idx > 0 && idx <= 60) {
+        parsed.push({
+          who: block.slice(0, idx).trim(),
+          content: block.slice(idx + 2).trim(),
+          kind: 'text',
+        });
+      } else if (block.trim()) {
+        parsed.push({ who: '', content: block.trim(), kind: 'text' });
+      }
+    }
+    if (parsed.length) return parsed;
+  }
+  const summaryLines = String(c.summary || '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  return summaryLines.map((line) => ({ who: '', content: line, kind: 'text' }));
+}
+
+function renderChatBundleCardHtml(c, { lang = 'en', compact = false, interactive = true } = {}) {
+  const isZh = String(lang || 'en').toLowerCase().startsWith('zh');
+  const entries = parseChatBundleEntries(c);
+  const totalCount = Number(c.fields?.count) || entries.length || 0;
+  const maxLines = compact ? 3 : 4;
+  const lines = entries.slice(0, maxLines).map((e) => {
+    const oneLine = String(e.content || '').replace(/\s+/g, ' ').trim();
+    const text = e.who ? `${e.who}: ${oneLine}` : oneLine;
+    return text.length > 96 ? `${text.slice(0, 95)}…` : text;
+  }).filter(Boolean);
+
+  const channels = Array.isArray(c.delivery_channels) ? c.delivery_channels : [];
+  const channelsHtml = channels.length
+    ? `<div class="aipp-scard__channels">${channels.map((ch) => (
+      `<span class="aipp-scard__ch-pill">${esc(channelLabel(ch, lang))}</span>`
+    )).join('')}</div>`
+    : '';
+
+  const footerLabel = isZh
+    ? `聊天记录${totalCount ? ` · 共 ${totalCount} 条` : ''}`
+    : `Chat History${totalCount ? ` · ${totalCount} ${totalCount === 1 ? 'message' : 'messages'}` : ''}`;
+  const viewLabel = isZh ? '查看' : 'View';
+  const shareLabel = isZh ? '转发' : 'Share';
+
+  const actionsHtml = interactive && !compact
+    ? `<div class="aipp-scard__chat-actions">
+        <button type="button" class="aipp-btn aipp-btn--secondary aipp-scard__act-btn" data-scard-action="preview">${esc(viewLabel)}</button>
+        <button type="button" class="aipp-btn aipp-btn--secondary aipp-scard__act-btn" data-scard-action="reshare">↗ ${esc(shareLabel)}</button>
+      </div>`
+    : '';
+
+  return `<article class="aipp-scard aipp-scard--info aipp-scard--chat-bundle${compact ? ' aipp-scard--compact' : ''}${interactive && !compact ? ' is-clickable' : ''}" data-once-card data-once-card-kind="chat_bundle">
+    <div class="aipp-scard__head">
+      <h4 class="aipp-scard__title">${esc(c.title || (isZh ? '聊天记录' : 'Chat History'))}</h4>
+      ${channelsHtml}
+    </div>
+    ${lines.length ? `<div class="aipp-scard__chat-lines">${lines.map((line) => (
+      `<div class="aipp-scard__chat-line">${esc(line)}</div>`
+    )).join('')}</div>` : ''}
+    <div class="aipp-scard__chat-footer">
+      <span class="aipp-scard__kind"><span aria-hidden="true">💬</span><span>${esc(footerLabel)}</span></span>
+      ${actionsHtml}
+    </div>
+  </article>`;
+}
+
 export function renderOnceCardHtml(card, { lang = 'en', compact = false, interactive = true } = {}) {
   const c = card && typeof card === 'object' ? card : {};
   const isZh = String(lang || 'en').toLowerCase().startsWith('zh');
   const kind = String(c.kind || 'notice').toLowerCase();
+  if (kind === 'chat_bundle') {
+    return renderChatBundleCardHtml(c, { lang, compact, interactive });
+  }
   const km = KIND_META[kind] || KIND_META.notice;
   const kindText = isZh ? km.zh : km.en;
   const providerName = String(c.source?.provider_name || '').trim();
@@ -84,6 +179,7 @@ export function renderOnceCardHtml(card, { lang = 'en', compact = false, interac
   const atts = Array.isArray(c.attachments) ? c.attachments.slice(0, 6) : [];
   const channels = Array.isArray(c.delivery_channels) ? c.delivery_channels : [];
   const summary = String(c.summary || '').trim();
+  const thumbUrl = safeThumbUrl(c.fields?.thumbnail_ref || c.thumbnail_ref);
   const hasFull = Boolean(String(c.body_preview || '').trim() || String(c.source?.url || '').trim());
   const actions = Array.isArray(c.actions) ? c.actions : [];
 
@@ -140,6 +236,7 @@ export function renderOnceCardHtml(card, { lang = 'en', compact = false, interac
     </div>
     <h4 class="aipp-scard__title">${esc(c.title || 'Once Card')}</h4>
     ${c.subtitle ? `<div class="aipp-scard__subtitle">${esc(c.subtitle)}</div>` : ''}
+    ${thumbUrl ? `<div class="aipp-scard__thumb"><img src="${esc(thumbUrl)}" alt="${esc(c.title || 'Preview')}" /></div>` : ''}
     ${metaHtml}
     ${summary ? `<div class="aipp-scard__summary">${esc(summary)}</div>` : ''}
     ${attHtml}
@@ -217,20 +314,35 @@ export function openOnceCardPreviewModal(card, { lang = 'en' } = {}) {
   const overlay = document.createElement('div');
   overlay.id = 'aipp-scard-preview-overlay';
   overlay.className = 'aipp-share-overlay';
-  const metaRows = Array.isArray(c.meta) ? c.meta : [];
+  const kind = String(c.kind || 'notice').toLowerCase();
+  const metaRows = kind === 'chat_bundle' ? [] : (Array.isArray(c.meta) ? c.meta : []);
   const bodyText = String(c.body_preview || c.summary || '').trim();
   const atts = Array.isArray(c.attachments) ? c.attachments : [];
   const subtitle = String(c.subtitle || '').trim();
-  const subtitleRedundant = subtitle && metaRows.some((m) => {
+  const subtitleRedundant = kind === 'chat_bundle' || (subtitle && metaRows.some((m) => {
     const val = String(m?.value || '').trim();
     return val && subtitle.toLowerCase().includes(val.toLowerCase());
-  });
-  const bodyHtml = formatCardBodyHtml(bodyText)
-    || `<p class="aipp-scard__p aipp-scard__p--empty">${esc(isZh ? '(无正文内容)' : '(No body content)')}</p>`;
+  }));
+
+  let bodyHtml = '';
+  if (kind === 'chat_bundle') {
+    const entries = parseChatBundleEntries(c);
+    bodyHtml = entries.length
+      ? `<div class="aipp-scard__chat-list">${entries.map((entry) => (
+        `<div class="aipp-scard__chat-entry">
+          ${entry.who ? `<div class="aipp-scard__chat-who">${esc(entry.who)}</div>` : ''}
+          <div class="aipp-scard__chat-msg">${formatCardBodyHtml(entry.content) || esc(entry.content)}</div>
+        </div>`
+      )).join('')}</div>`
+      : `<p class="aipp-scard__p aipp-scard__p--empty">${esc(isZh ? '(无聊天内容)' : '(No messages)')}</p>`;
+  } else {
+    bodyHtml = formatCardBodyHtml(bodyText)
+      || `<p class="aipp-scard__p aipp-scard__p--empty">${esc(isZh ? '(无正文内容)' : '(No body content)')}</p>`;
+  }
 
   overlay.innerHTML = `<div class="aipp-share-dialog" role="dialog" aria-modal="true">
     <div class="aipp-share-head">
-      <h3>${esc(c.title || 'Once Card')}</h3>
+      <h3>${esc(c.title || (kind === 'chat_bundle' ? (isZh ? '聊天记录' : 'Chat History') : 'Once Card'))}</h3>
       <button type="button" class="aipp-btn aipp-btn--secondary" data-scard-close>${esc(isZh ? '关闭' : 'Close')}</button>
     </div>
     <div class="aipp-share-body">
@@ -252,6 +364,13 @@ export function openOnceCardPreviewModal(card, { lang = 'en' } = {}) {
   document.body.appendChild(overlay);
 }
 
+function cleanCardForReshare(card) {
+  if (!card || typeof card !== 'object') return card;
+  const copy = { ...card };
+  delete copy.delivery_channels;
+  return copy;
+}
+
 export function bindOnceCardInteractions(containerEl, card, opts = {}) {
   if (!containerEl) return;
   const hostApi = opts.hostApi || null;
@@ -265,6 +384,14 @@ export function bindOnceCardInteractions(containerEl, card, opts = {}) {
     });
   });
 
+  containerEl.querySelectorAll('[data-once-card-kind="chat_bundle"].is-clickable').forEach((cardEl) => {
+    cardEl.addEventListener('click', (ev) => {
+      if (ev.target?.closest?.('a, button')) return;
+      ev.preventDefault();
+      openOnceCardPreviewModal(card, opts);
+    });
+  });
+
   containerEl.querySelectorAll('[data-scard-action="reshare"]').forEach((btn) => {
     if (typeof hostApi?.openShareCardModal !== 'function') {
       btn.remove();
@@ -273,7 +400,11 @@ export function bindOnceCardInteractions(containerEl, card, opts = {}) {
     btn.addEventListener('click', (ev) => {
       ev.preventDefault();
       ev.stopPropagation();
-      void hostApi.openShareCardModal(card, { lang: opts.lang });
+      const reshareCard = cleanCardForReshare(card);
+      const reshareOpts = { lang: opts.lang };
+      if (reshareCard?.fields?.anna_graph) reshareOpts.annaGraph = reshareCard.fields.anna_graph;
+      if (reshareCard?.fields?.sting_card) reshareOpts.stingCard = reshareCard.fields.sting_card;
+      void hostApi.openShareCardModal(reshareCard, reshareOpts);
     });
   });
 

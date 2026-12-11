@@ -3108,6 +3108,84 @@ body.session-readonly .aipp-card__actions {
   text-decoration: none;
 }
 
+.aipp-scard__thumb {
+  margin: 4px 0 2px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--aipp-border);
+  background: var(--aipp-bg);
+  max-height: 112px;
+}
+.aipp-scard__thumb img {
+  display: block;
+  width: 100%;
+  max-height: 112px;
+  object-fit: cover;
+}
+.aipp-scard--chat-bundle {
+  gap: 8px;
+}
+.aipp-scard--chat-bundle.is-clickable {
+  cursor: pointer;
+}
+.aipp-scard--chat-bundle.is-clickable:hover {
+  border-color: color-mix(in srgb, var(--aipp-accent) 55%, var(--aipp-border));
+}
+.aipp-scard__chat-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--aipp-text-dim);
+}
+.aipp-scard__chat-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aipp-scard__chat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--aipp-border);
+}
+.aipp-scard__chat-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.aipp-scard__chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aipp-scard__chat-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--aipp-border) 65%, transparent);
+}
+.aipp-scard__chat-entry:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.aipp-scard__chat-who {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--aipp-text-dim);
+}
+.aipp-scard__chat-msg {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--aipp-text);
+  word-break: break-word;
+}
+
 .aipp-share-overlay {
   position: fixed;
   inset: 0;
@@ -3120,8 +3198,8 @@ body.session-readonly .aipp-card__actions {
   padding: 16px;
 }
 .aipp-share-dialog {
-  width: min(560px, 100%);
-  max-height: min(84vh, 720px);
+  width: min(600px, 100%);
+  max-height: min(86vh, 760px);
   display: flex;
   flex-direction: column;
   background: var(--aipp-surface);
@@ -3145,18 +3223,80 @@ body.session-readonly .aipp-card__actions {
 }
 .aipp-share-body {
   padding: 12px 16px;
-  overflow-y: auto;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 10px;
   flex: 1;
   min-height: 0;
 }
+.aipp-share-preview {
+  flex-shrink: 0;
+  max-height: 185px;
+  overflow-y: auto;
+}
+.aipp-share-items-preview {
+  border: 1px solid var(--aipp-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--aipp-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aipp-share-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.aipp-share-items-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--aipp-text);
+}
+.aipp-share-items-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--aipp-accent) 14%, transparent);
+  color: var(--aipp-accent);
+  flex-shrink: 0;
+}
+.aipp-share-items-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+.aipp-share-items-more,
+.aipp-share-items-hint {
+  font-size: 11.5px;
+  color: var(--aipp-text-dim);
+}
 .aipp-share-note,
 .aipp-share-search {
   width: 100%;
   box-sizing: border-box;
   font-family: inherit;
+  flex-shrink: 0;
+}
+.aipp-share-note {
+  min-height: 52px;
+  resize: vertical;
+}
+.aipp-share-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 210px;
+  min-height: 190px;
+  overflow: hidden;
 }
 .aipp-share-loading {
   display: flex;
@@ -3167,10 +3307,26 @@ body.session-readonly .aipp-card__actions {
   font-size: 12.5px;
   color: var(--aipp-text-dim);
 }
+.aipp-share-error-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--aipp-danger, #f85149) 45%, transparent);
+  background: color-mix(in srgb, var(--aipp-danger, #f85149) 10%, var(--aipp-bg));
+  font-size: 12.5px;
+  color: var(--aipp-text);
+}
 .aipp-share-lists {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  flex: 1 1 auto;
+  min-height: 130px;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 .aipp-share-section-label {
   font-size: 11px;
@@ -3256,7 +3412,14 @@ button.aipp-share-ch-pill { cursor: pointer; }
   flex-shrink: 0;
 }
 .aipp-share-count { font-size: 12px; color: var(--aipp-text-dim); }
-.aipp-share-receipt { display: flex; flex-direction: column; gap: 10px; }
+.aipp-share-receipt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
 .aipp-share-receipt h4 { margin: 0; font-size: 13.5px; color: var(--aipp-text); }
 .aipp-share-receipt-list { display: flex; flex-direction: column; gap: 8px; }
 .aipp-share-receipt-row {

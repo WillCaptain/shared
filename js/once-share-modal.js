@@ -1,17 +1,20 @@
 /**
- * Shared Universal Share Card Modal (`once.card/v1`).
+ * Shared Universal Share Modal (`once.card/v1` + individual message forwarding + WeChat-style chat history).
  *
- * Lets any AIPP (Email, Sting, Anna, Note-One) share a `once.card/v1` card to:
- *   - Myself (Together self-chat + own bound IM channels)
- *   - Multi-selected Together Contacts (with live S ∩ R external IM channel pills)
- *   - Multi-selected Together Groups
+ * Lets any AIPP or Host surface (Email, Sting, Anna, Note-One, Together, AI Chat) share:
+ *   - A single card (`deliveryMode: 'card'`), including native Anna preview cards (never double-wrapped)
+ *   - One or more messages/cards sent one by one (`deliveryMode: 'individual'`)
+ *   - Combined messages as a WeChat-style Chat History box (`deliveryMode: 'combined'`)
+ *
+ * Always renders: Preview (card / messages) + Optional Message + Contacts & Groups
+ * (Myself + Together Contacts with live S ∩ R external IM channel pills + Together Groups).
  */
 
 import {
   renderOnceCardHtml,
   channelLabel,
   formatCardAsShareText,
-} from './once-card-renderer.js';
+} from './once-card-renderer.js?v=20261211-share-v2';
 
 function esc(s) {
   return String(s ?? '')
@@ -23,52 +26,72 @@ function esc(s) {
 
 const COPY = {
   en: {
-    title: 'Share Card',
+    titleCard: 'Share',
+    titleSingleMsg: 'Share Message',
+    titleIndividual: 'Share One by One ({n})',
+    titleCombined: 'Share Chat History',
     cancel: 'Cancel',
     close: 'Done',
-    notePh: 'Add a short note (optional)...',
+    retry: 'Retry',
+    notePh: 'Leave a message (optional)...',
     searchPh: 'Search contacts or groups...',
     myself: 'Myself',
-    myselfHint: 'Saved to your personal Together chat & own connected IMs',
+    myselfHint: 'Personal Together chat & bound IMs',
     contacts: 'Contacts',
     groups: 'Groups',
     loading: 'Loading contacts & groups...',
+    loadFailed: 'Could not load contacts. Check connection and retry.',
     emptyContacts: 'No matching contacts',
     emptyGroups: 'No matching groups',
-    shareBtn: 'Share Card',
-    sharing: 'Sharing...',
+    shareBtn: 'Send',
+    sharing: 'Sending...',
     selectAtLeastOne: 'Select at least one contact or group.',
+    selectedCount: '{n} selected',
     skippedSender: 'Skipped: you have not connected {ch}',
     skippedRecipient: 'Skipped: recipient has not bound {ch}',
-    wechatCopyHint: 'WeChat: copy card text to paste in WeChat',
+    wechatCopyHint: 'WeChat: copy text to paste in WeChat',
     copyCard: 'Copy for WeChat',
     copied: 'Copied!',
     deliveredTitle: 'Delivery Report',
     togetherOnly: 'Together only',
+    individualSingleHint: 'Will be sent as a message',
+    individualMultiHint: 'Will be sent one by one ({n} messages)',
+    kindAnna: 'Anna Preview Card',
+    kindCard: 'Card',
   },
   zh: {
-    title: '分享卡片',
+    titleCard: '分享',
+    titleSingleMsg: '转发消息',
+    titleIndividual: '逐条转发（{n} 条）',
+    titleCombined: '合并转发聊天记录',
     cancel: '取消',
     close: '完成',
-    notePh: '添加附言（可选）...',
+    retry: '重试',
+    notePh: '给对方留言（可选）...',
     searchPh: '搜索联系人或群组...',
     myself: '我自己',
-    myselfHint: '保存到 Together 个人对话并同步至自己已绑定的外部 IM',
+    myselfHint: 'Together 个人对话及已绑定的外部 IM',
     contacts: '联系人',
     groups: '群组',
     loading: '正在加载联系人与群组...',
+    loadFailed: '联系人加载失败，请检查网络后重试。',
     emptyContacts: '没有匹配的联系人',
     emptyGroups: '没有匹配的群组',
-    shareBtn: '发送分享',
-    sharing: '正在分享...',
+    shareBtn: '发送',
+    sharing: '正在发送...',
     selectAtLeastOne: '请至少选择一个联系人或群组。',
+    selectedCount: '已选 {n} 个',
     skippedSender: '已跳过：你尚未连接 {ch}',
     skippedRecipient: '已跳过：对方尚未绑定 {ch}',
-    wechatCopyHint: '微信：复制卡片文本后粘贴到微信发送',
+    wechatCopyHint: '微信：复制内容后粘贴到微信发送',
     copyCard: '复制发送到微信',
     copied: '已复制！',
-    deliveredTitle: '分享结果',
+    deliveredTitle: '发送结果',
     togetherOnly: '仅 Together',
+    individualSingleHint: '将作为普通消息发送',
+    individualMultiHint: '将逐条发送（共 {n} 条）',
+    kindAnna: 'Anna 预览卡片',
+    kindCard: '卡片',
   },
 };
 
@@ -86,24 +109,90 @@ function makeT(lang) {
   };
 }
 
-async function apiJson(url, opts = {}) {
-  const res = await fetch(url, {
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
-    ...opts,
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(body.error || body.message || `HTTP ${res.status}`);
-  return body;
+async function apiJson(url, opts = {}, retries = 0) {
+  let lastErr = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(url, {
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok) return body;
+      const err = new Error(body.error || body.message || `HTTP ${res.status}`);
+      if (![502, 503, 504].includes(res.status) || attempt === retries) {
+        throw err;
+      }
+      lastErr = err;
+    } catch (err) {
+      if (attempt === retries) throw err;
+      lastErr = err;
+    }
+    await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
+  }
+  throw lastErr || new Error('Request failed');
+}
+
+function formatIndividualItemsAsText(items, comment = '') {
+  const lines = [];
+  for (const item of items) {
+    if (!item || typeof item !== 'object') continue;
+    if (item.kind === 'text') {
+      const txt = String(item.text || '').trim();
+      if (txt) lines.push(txt);
+    } else if (item.card) {
+      lines.push(formatCardAsShareText(item.card, ''));
+    } else if (item.anna_graph?.title) {
+      lines.push(`[Anna] ${item.anna_graph.title}`);
+    }
+  }
+  if (comment && String(comment).trim()) {
+    if (lines.length) lines.push('');
+    lines.push(String(comment).trim());
+  }
+  return lines.join('\n\n').trim();
+}
+
+function renderIndividualPreviewHtml(items, T) {
+  const count = items.length;
+  const shown = items.slice(0, 4);
+  const rowsHtml = shown.map((item) => {
+    if (item.kind === 'anna_graph') {
+      const title = String(item.anna_graph?.title || item.card?.title || 'Anna').trim();
+      return `<div class="aipp-share-items-row"><span class="aipp-share-items-badge">🎨 ${esc(T('kindAnna'))}</span><span class="aipp-share-items-text">${esc(title)}</span></div>`;
+    }
+    if (item.kind === 'once_card' && item.card) {
+      const title = String(item.card.title || T('kindCard')).trim();
+      return `<div class="aipp-share-items-row"><span class="aipp-share-items-badge">✦ ${esc(T('kindCard'))}</span><span class="aipp-share-items-text">${esc(title)}</span></div>`;
+    }
+    const raw = String(item.text || '').replace(/\s+/g, ' ').trim();
+    const snippet = raw.length > 140 ? `${raw.slice(0, 139)}…` : raw;
+    const prefix = count > 1 && item.sender ? `${item.sender}: ` : '';
+    return `<div class="aipp-share-items-row"><span class="aipp-share-items-text">${esc(prefix + snippet)}</span></div>`;
+  }).join('');
+  const more = count > shown.length ? `<div class="aipp-share-items-more">+${count - shown.length}…</div>` : '';
+  const hint = count === 1 ? T('individualSingleHint') : T('individualMultiHint', { n: count });
+  return `<div class="aipp-share-items-preview">
+    <div class="aipp-share-items-list">${rowsHtml}${more}</div>
+    <div class="aipp-share-items-hint">${esc(hint)}</div>
+  </div>`;
 }
 
 export async function openOnceShareModal(card, hostApi, opts = {}) {
-  if (typeof document === 'undefined' || !card) return;
+  if (typeof document === 'undefined') return;
+  const rawItems = Array.isArray(opts.items) ? opts.items.filter(Boolean) : [];
+  const deliveryMode = String(opts.deliveryMode || (rawItems.length && !card ? 'individual' : 'card')).trim().toLowerCase();
+  if (!card && !rawItems.length) return;
+
   const lang = opts.lang || hostApi?.getLanguage?.() || 'en';
   const T = makeT(lang);
   const resolveUrl = typeof opts.resolveUrl === 'function'
     ? opts.resolveUrl
     : (p) => String(p || '').replace(/^\/+/, '');
+
+  const annaGraph = opts.annaGraph || card?.fields?.anna_graph || null;
+  const stingCard = opts.stingCard || card?.fields?.sting_card || null;
 
   const existing = document.getElementById('aipp-once-share-overlay');
   if (existing) existing.remove();
@@ -117,6 +206,7 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     loading: true,
     sending: false,
     error: '',
+    directoryError: false,
     search: '',
     comment: '',
     selfUser: null,
@@ -132,10 +222,36 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     receipt: null,
   };
 
-  const close = () => overlay.remove();
+  const onKeyDown = (ev) => {
+    if (ev.key === 'Escape' && !state.sending) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      close();
+    }
+  };
+  document.addEventListener('keydown', onKeyDown, true);
+
+  function close() {
+    document.removeEventListener('keydown', onKeyDown, true);
+    overlay.remove();
+  }
+
+  function dialogTitle() {
+    if (deliveryMode === 'individual') {
+      return rawItems.length <= 1 ? T('titleSingleMsg') : T('titleIndividual', { n: rawItems.length });
+    }
+    if (deliveryMode === 'combined') {
+      return T('titleCombined');
+    }
+    return T('titleCard');
+  }
 
   async function refreshPreview() {
-    const userIds = Array.from(state.selectedContacts);
+    const userIds = Array.from(state.selectedContacts).filter((uid) => {
+      if (state.selfUser?.user_id === uid) return true;
+      const c = state.contacts.find((x) => x.user_id === uid);
+      return c && !c.conversationOnly;
+    });
     if (!userIds.length) {
       state.previewByUser = {};
       render();
@@ -156,12 +272,14 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
 
   async function loadDirectory() {
     state.loading = true;
+    state.directoryError = false;
+    state.error = '';
     render();
     try {
       const [meRes, contactsRes, convRes] = await Promise.allSettled([
-        apiJson(resolveUrl('/api/auth/me')),
-        apiJson(resolveUrl('/api/proxy/app/chat-one/api/collaboration/contacts')),
-        apiJson(resolveUrl('/api/proxy/app/chat-one/api/collaboration/conversations')),
+        apiJson(resolveUrl('/api/auth/me'), {}, 1),
+        apiJson(resolveUrl('/api/proxy/app/chat-one/api/collaboration/contacts'), {}, 1),
+        apiJson(resolveUrl('/api/proxy/app/chat-one/api/collaboration/conversations'), {}, 1),
       ]);
 
       if (meRes.status === 'fulfilled') {
@@ -176,17 +294,54 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
         }
       }
 
+      const contactById = new Map();
+      const addContact = (uid, name, extra = {}) => {
+        const cleanId = String(uid || '').trim();
+        if (!cleanId || cleanId === state.selfUser?.user_id) return;
+        if (!contactById.has(cleanId)) {
+          contactById.set(cleanId, {
+            user_id: cleanId,
+            display_name: String(name || cleanId).trim() || cleanId,
+            isSelf: false,
+            ...extra,
+          });
+        }
+      };
+
       if (contactsRes.status === 'fulfilled') {
         const raw = Array.isArray(contactsRes.value?.contacts) ? contactsRes.value.contacts : [];
-        state.contacts = raw.map((c) => ({
-          user_id: String(c.peer_id || c.user_id || c.id || '').trim(),
-          display_name: String(c.peer_name || c.display_name || c.name || c.peer_id || '').trim(),
-          isSelf: false,
-        })).filter((c) => c.user_id && c.user_id !== state.selfUser?.user_id);
+        for (const c of raw) {
+          addContact(
+            c.peer_id || c.user_id || c.id,
+            c.peer_name || c.display_name || c.name || c.peer_id || c.id,
+          );
+        }
+      } else if (typeof opts.listContacts === 'function' || typeof hostApi?.listShareContacts === 'function') {
+        try {
+          const fallback = await (opts.listContacts || hostApi.listShareContacts)();
+          for (const c of (Array.isArray(fallback) ? fallback : [])) {
+            addContact(c.user_id || c.id || c.peer_id, c.display_name || c.name || c.peer_name);
+          }
+        } catch (_) { /* handled below */ }
       }
 
       if (convRes.status === 'fulfilled') {
         const raw = Array.isArray(convRes.value?.conversations) ? convRes.value.conversations : [];
+        // Fallback: also include any 1:1 direct conversation peer missing from contacts list.
+        for (const cv of raw) {
+          if (!cv || cv.archived || cv.is_self) continue;
+          const kind = String(cv.kind || '').toLowerCase();
+          if (kind === 'chat_one_topic') continue;
+          const isGroup = kind === 'group' || Boolean(cv.is_group)
+            || cv.direct_pair === false
+            || (Array.isArray(cv.members) && cv.members.length > 2);
+          if (!isGroup && cv.peer_id && !contactById.has(String(cv.peer_id).trim())) {
+            addContact(cv.peer_id, cv.peer_name || cv.display_name || cv.peer_id, {
+              conversation_id: String(cv.id || cv.conversation_id || '').trim(),
+              conversationOnly: true,
+            });
+          }
+        }
         state.groups = raw
           .filter((cv) => {
             if (!cv || cv.archived || cv.is_self) return false;
@@ -203,8 +358,14 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
           }))
           .filter((g) => g.conversation_id);
       }
+
+      state.contacts = Array.from(contactById.values());
+      if (contactsRes.status === 'rejected' && convRes.status === 'rejected' && !state.contacts.length && !state.selfUser) {
+        state.directoryError = true;
+      }
     } catch (err) {
       state.error = err?.message || String(err);
+      state.directoryError = !state.contacts.length && !state.groups.length;
     } finally {
       state.loading = false;
       render();
@@ -230,8 +391,16 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     return `<div class="aipp-share-ch-row">${pills.join('')}</div>`;
   }
 
+  function renderPreviewBlock() {
+    if (deliveryMode === 'individual' && rawItems.length) {
+      return renderIndividualPreviewHtml(rawItems, T);
+    }
+    return renderOnceCardHtml(card, { lang, compact: true, interactive: false });
+  }
+
   function render() {
     if (!overlay.isConnected) return;
+    const prevListScroll = overlay.querySelector('.aipp-share-lists')?.scrollTop || 0;
     const q = state.search.trim().toLowerCase();
     const matchText = (s) => !q || String(s || '').toLowerCase().includes(q);
     const allContacts = state.selfUser ? [state.selfUser, ...state.contacts] : state.contacts;
@@ -262,60 +431,72 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
         </div>` : ''}
       </div>`;
     } else {
+      const contactsCountSuffix = shownContacts.length ? ` (${shownContacts.length})` : '';
+      const groupsCountSuffix = shownGroups.length ? ` (${shownGroups.length})` : '';
       bodyHtml = `<div class="aipp-share-preview">
-          ${renderOnceCardHtml(card, { lang, compact: true, interactive: false })}
+          ${renderPreviewBlock()}
         </div>
         <textarea class="aipp-input aipp-share-note" rows="2" data-share-note placeholder="${esc(T('notePh'))}" ${state.sending ? 'disabled' : ''}>${esc(state.comment)}</textarea>
-        <input type="search" class="aipp-input aipp-share-search" data-share-search value="${esc(state.search)}" placeholder="${esc(T('searchPh'))}" ${state.sending ? 'disabled' : ''} />
-        ${state.error ? `<div class="aipp-mail-banner is-err">${esc(state.error)}</div>` : ''}
-        ${state.loading
-          ? `<div class="aipp-share-loading"><span class="aipp-spinner" aria-hidden="true"></span><span>${esc(T('loading'))}</span></div>`
-          : `<div class="aipp-share-lists">
-              <div class="aipp-share-section-label">${esc(T('contacts'))}</div>
-              ${!shownContacts.length
-                ? `<div class="aipp-share-empty">${esc(T('emptyContacts'))}</div>`
-                : shownContacts.map((c) => {
-                  const checked = state.selectedContacts.has(c.user_id);
-                  return `<div class="aipp-share-item${checked ? ' is-selected' : ''}" data-share-contact="${esc(c.user_id)}">
-                    <div class="aipp-share-item-main">
-                      <input type="checkbox" ${checked ? 'checked' : ''} tabindex="-1" aria-hidden="true" />
-                      <span class="aipp-share-item-name">${esc(c.isSelf ? `${T('myself')} (${c.display_name})` : c.display_name)}</span>
-                      ${c.isSelf ? `<span class="aipp-share-item-hint">${esc(T('myselfHint'))}</span>` : ''}
-                    </div>
-                    ${checked ? renderChannelPills(c.user_id) : ''}
-                  </div>`;
-                }).join('')}
-              <div class="aipp-share-section-label">${esc(T('groups'))}</div>
-              ${!shownGroups.length
-                ? `<div class="aipp-share-empty">${esc(T('emptyGroups'))}</div>`
-                : shownGroups.map((g) => {
-                  const checked = state.selectedGroups.has(g.conversation_id);
-                  return `<div class="aipp-share-item${checked ? ' is-selected' : ''}" data-share-group="${esc(g.conversation_id)}">
-                    <div class="aipp-share-item-main">
-                      <input type="checkbox" ${checked ? 'checked' : ''} tabindex="-1" aria-hidden="true" />
-                      <span class="aipp-share-item-name"># ${esc(g.name)}</span>
-                      ${g.member_count ? `<span class="aipp-share-item-hint">${g.member_count}</span>` : ''}
-                    </div>
-                    ${checked ? `<div class="aipp-share-ch-row"><span class="aipp-share-ch-pill is-on">✓ Together</span></div>` : ''}
-                  </div>`;
-                }).join('')}
-            </div>`}`;
+        <div class="aipp-share-directory">
+          <input type="search" class="aipp-input aipp-share-search" data-share-search value="${esc(state.search)}" placeholder="${esc(T('searchPh'))}" ${state.sending ? 'disabled' : ''} />
+          ${state.error ? `<div class="aipp-mail-banner is-err">${esc(state.error)}</div>` : ''}
+          ${state.loading
+            ? `<div class="aipp-share-loading"><span class="aipp-spinner" aria-hidden="true"></span><span>${esc(T('loading'))}</span></div>`
+            : state.directoryError
+              ? `<div class="aipp-share-error-box">
+                  <span>${esc(T('loadFailed'))}</span>
+                  <button type="button" class="aipp-btn aipp-btn--secondary" data-share-retry>${esc(T('retry'))}</button>
+                </div>`
+              : `<div class="aipp-share-lists">
+                  <div class="aipp-share-section-label">${esc(T('contacts') + contactsCountSuffix)}</div>
+                  ${!shownContacts.length
+                    ? `<div class="aipp-share-empty">${esc(T('emptyContacts'))}</div>`
+                    : shownContacts.map((c) => {
+                      const checked = state.selectedContacts.has(c.user_id);
+                      return `<div class="aipp-share-item${checked ? ' is-selected' : ''}" data-share-contact="${esc(c.user_id)}">
+                        <div class="aipp-share-item-main">
+                          <input type="checkbox" ${checked ? 'checked' : ''} tabindex="-1" aria-hidden="true" />
+                          <span class="aipp-share-item-name">${esc(c.isSelf ? `${T('myself')} (${c.display_name})` : c.display_name)}</span>
+                          ${c.isSelf ? `<span class="aipp-share-item-hint">${esc(T('myselfHint'))}</span>` : ''}
+                        </div>
+                        ${checked ? renderChannelPills(c.user_id) : ''}
+                      </div>`;
+                    }).join('')}
+                  <div class="aipp-share-section-label">${esc(T('groups') + groupsCountSuffix)}</div>
+                  ${!shownGroups.length
+                    ? `<div class="aipp-share-empty">${esc(T('emptyGroups'))}</div>`
+                    : shownGroups.map((g) => {
+                      const checked = state.selectedGroups.has(g.conversation_id);
+                      return `<div class="aipp-share-item${checked ? ' is-selected' : ''}" data-share-group="${esc(g.conversation_id)}">
+                        <div class="aipp-share-item-main">
+                          <input type="checkbox" ${checked ? 'checked' : ''} tabindex="-1" aria-hidden="true" />
+                          <span class="aipp-share-item-name"># ${esc(g.name)}</span>
+                          ${g.member_count ? `<span class="aipp-share-item-hint">${g.member_count}</span>` : ''}
+                        </div>
+                        ${checked ? `<div class="aipp-share-ch-row"><span class="aipp-share-ch-pill is-on">✓ Together</span></div>` : ''}
+                      </div>`;
+                    }).join('')}
+                </div>`}
+        </div>`;
     }
 
     overlay.innerHTML = `<div class="aipp-share-dialog" role="dialog" aria-modal="true">
       <div class="aipp-share-head">
-        <h3>${esc(T('title'))}</h3>
+        <h3>${esc(dialogTitle())}</h3>
         <button type="button" class="aipp-btn aipp-btn--secondary" data-share-close ${state.sending ? 'disabled' : ''}>${esc(state.receipt ? T('close') : T('cancel'))}</button>
       </div>
       <div class="aipp-share-body">${bodyHtml}</div>
       ${state.receipt ? '' : `<div class="aipp-share-foot">
-        <span class="aipp-share-count">${totalSelected > 0 ? `${totalSelected} selected` : ''}</span>
+        <span class="aipp-share-count">${totalSelected > 0 ? esc(T('selectedCount', { n: totalSelected })) : ''}</span>
         <button type="button" class="aipp-btn aipp-btn--primary${state.sending ? ' aipp-btn--busy' : ''}" data-share-submit ${state.sending || totalSelected === 0 ? 'disabled' : ''}>
           <span class="aipp-btn__spinner" aria-hidden="true"></span>
           <span>${esc(state.sending ? T('sharing') : T('shareBtn'))}</span>
         </button>
       </div>`}
     </div>`;
+
+    const newListEl = overlay.querySelector('.aipp-share-lists');
+    if (newListEl && prevListScroll > 0) newListEl.scrollTop = prevListScroll;
 
     bind();
   }
@@ -326,6 +507,9 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     };
     overlay.querySelector('[data-share-close]')?.addEventListener('click', () => {
       if (!state.sending) close();
+    });
+    overlay.querySelector('[data-share-retry]')?.addEventListener('click', () => {
+      void loadDirectory();
     });
 
     const noteEl = overlay.querySelector('[data-share-note]');
@@ -379,7 +563,10 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     overlay.querySelector('[data-share-copy-wechat]')?.addEventListener('click', async (ev) => {
       const btn = ev.currentTarget;
       try {
-        await navigator.clipboard.writeText(formatCardAsShareText(card, state.comment));
+        const text = deliveryMode === 'individual' && rawItems.length
+          ? formatIndividualItemsAsText(rawItems, state.comment)
+          : formatCardAsShareText(card, state.comment);
+        await navigator.clipboard.writeText(text);
         btn.textContent = T('copied');
       } catch (_) {}
     });
@@ -394,17 +581,7 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
       state.error = '';
       render();
       try {
-        const contacts = Array.from(state.selectedContacts).map((uid) => {
-          const info = state.previewByUser[uid];
-          const disabled = state.disabledChannelsByUser[uid] || new Set();
-          const channels = (info?.deliverable || []).filter((ch) => !disabled.has(ch));
-          const cObj = (state.selfUser?.user_id === uid ? state.selfUser : state.contacts.find((x) => x.user_id === uid));
-          return {
-            user_id: uid,
-            label: cObj?.isSelf ? T('myself') : (cObj?.display_name || uid),
-            channels,
-          };
-        });
+        const contacts = [];
         const groups = Array.from(state.selectedGroups).map((cid) => {
           const gObj = state.groups.find((x) => x.conversation_id === cid);
           return {
@@ -412,16 +589,42 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
             label: gObj?.name || cid,
           };
         });
+        for (const uid of state.selectedContacts) {
+          const cObj = state.selfUser?.user_id === uid
+            ? state.selfUser
+            : state.contacts.find((x) => x.user_id === uid);
+          if (cObj?.conversationOnly && cObj.conversation_id) {
+            groups.push({
+              conversation_id: cObj.conversation_id,
+              label: cObj.display_name || uid,
+            });
+            continue;
+          }
+          const info = state.previewByUser[uid];
+          const disabled = state.disabledChannelsByUser[uid] || new Set();
+          const channels = (info?.deliverable || []).filter((ch) => !disabled.has(ch));
+          contacts.push({
+            user_id: uid,
+            label: cObj?.isSelf ? T('myself') : (cObj?.display_name || uid),
+            channels,
+          });
+        }
+        const reqPayload = {
+          delivery_mode: deliveryMode,
+          comment: state.comment.trim(),
+          self_name: state.selfUser?.display_name || '',
+          contacts,
+          groups,
+          confirmed: true,
+        };
+        if (card) reqPayload.card = card;
+        if (deliveryMode === 'individual' && rawItems.length) reqPayload.items = rawItems;
+        if (annaGraph && annaGraph.graph_id) reqPayload.anna_graph = annaGraph;
+        if (stingCard) reqPayload.sting_card = stingCard;
+
         const resp = await apiJson(resolveUrl('/api/capabilities/slots/share-card'), {
           method: 'POST',
-          body: JSON.stringify({
-            card,
-            comment: state.comment.trim(),
-            self_name: state.selfUser?.display_name || '',
-            contacts,
-            groups,
-            confirmed: true,
-          }),
+          body: JSON.stringify(reqPayload),
         });
         state.receipt = resp;
         if (typeof opts.onShared === 'function') opts.onShared(resp);
