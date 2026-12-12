@@ -222,28 +222,28 @@
     {
       "id": "celadon-tea",
       "label": {
-        "en": "Celadon Misty Rain",
-        "zh": "天青烟雨"
+        "en": "Rain-Cleared Celadon",
+        "zh": "天青茶席"
       },
       "description": {
-        "en": "Ru-ware ice-crackle teacup steaming quietly beneath misty Jiangnan hills and silver drizzle.",
-        "zh": "天青色等烟雨：远山黛瓦细雨微澜，汝窑开片茶盏轻烟袅袅。"
+        "en": "A Ru-ware celadon teacup with warm golden tea, fresh green tea leaves, and curling tea steam beneath willow blossoms.",
+        "zh": "天青汝窑茶盏金汤微漾、嫩芽相伴、茶气袅袅，枝头素花与远山薄雾相映。"
       },
       "builtin": true,
       "previewClass": "",
       "runtime": {
         "asset": "css/themes/celadon-tea/resources/background.jpg",
         "preview_asset": "css/themes/celadon-tea/resources/preview.png",
-        "opacity": 0.74,
-        "overlay": 0.03,
-        "focal_x": 0.55,
-        "focal_y": 0.55
+        "opacity": 0.7,
+        "overlay": 0.04,
+        "focal_x": 0.62,
+        "focal_y": 0.56
       },
       "package": {
-        "opacity": 0.74,
-        "overlay": 0.03,
-        "focal_x": 0.55,
-        "focal_y": 0.55
+        "opacity": 0.7,
+        "overlay": 0.04,
+        "focal_x": 0.62,
+        "focal_y": 0.56
       }
     },
     {

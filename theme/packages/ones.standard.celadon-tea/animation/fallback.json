@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "fps": 16,
-  "max_particles": 16,
+  "max_particles": 14,
   "layers": [
     {
       "id": "gentle_tea_vapor",
       "blend": "source-over",
-      "opacity": 0.62,
+      "opacity": 0.64,
       "nodes": [
         {
           "id": "calm_tea_vapor",
           "type": "sprite_overlay",
           "params": {
             "asset": "animation/assets/tea-vapor-a.png",
-            "x": 0.715,
-            "y": 0.11,
-            "width_min": 110,
+            "x": 0.733,
+            "y": 0.16,
+            "width_min": 115,
             "width_vw": 14.5,
             "width_max": 280,
-            "opacity": 0.56,
+            "opacity": 0.58,
             "blend": "source-over",
             "rotation_seconds": 0,
             "drift_seconds": 26,
@@ -32,9 +32,9 @@
           "id": "gentle_tea_puffs",
           "type": "particle_emitter",
           "params": {
-            "count": 16,
+            "count": 14,
             "shape": "petal",
-            "color": "rgba(255,255,252,0.48)",
+            "color": "rgba(255,255,252,0.50)",
             "size_min": 3.2,
             "size_max": 7.5,
             "speed_min": 0.6,

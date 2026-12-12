@@ -14,11 +14,11 @@
     "darkMode": false,
     "label": {
       "en": "Song Celadon",
-      "zh": "天青烟雨"
+      "zh": "汝窑天青"
     },
     "description": {
-      "en": "Ru-ware sky-after-rain celadon waiting for misty Jiangnan drizzle, with curling warm tea vapor and fragrant aroma.",
-      "zh": "天青色等烟雨，汝窑冰裂茶盏茶气袅袅、茶香浮散的宋韵江南茶席。"
+      "en": "Rain-cleared sky-celadon porcelain warmth with curling tea vapor, golden tea infusion, and serene Song elegance.",
+      "zh": "雨过天青云破处，汝窑茶盏茶气袅袅、茶香浮散，清雅专注的宋风茶室。"
     },
     "atmosphere": "paper-soft",
     "fx": {
@@ -34,27 +34,27 @@
       "id": "celadon-tea",
       "src": "css/themes/celadon-tea/resources/icon.png"
     },
-    "bg": "#e2eef0",
-    "surface": "#f3f8f9",
-    "surface2": "#d5e6ea",
-    "assistantSurface": "#dfeef1",
-    "surface3": "#c0d9de",
-    "text": "#152a32",
-    "textDim": "#34525d",
-    "textMuted": "#4c6b75",
-    "border": "#bdd6dc",
-    "border2": "#8fb6c0",
-    "accent": "#236d7c",
-    "accentHover": "#195663",
-    "accentGlow": "rgba(35,109,124,0.18)",
-    "active": "rgba(35,109,124,0.12)",
+    "bg": "#ebf3f4",
+    "surface": "#f7fbfc",
+    "surface2": "#dcebed",
+    "assistantSurface": "#e6f2f4",
+    "surface3": "#c8dfe2",
+    "text": "#1a3038",
+    "textDim": "#3b5963",
+    "textMuted": "#597780",
+    "border": "#c2d9dd",
+    "border2": "#94bcc3",
+    "accent": "#277583",
+    "accentHover": "#1d5e6a",
+    "accentGlow": "rgba(39,117,131,0.18)",
+    "active": "rgba(39,117,131,0.12)",
     "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
     "bottomNavBlur": "2px",
     "bottomNavActive": "var(--aipp-accent-hover)",
-    "danger": "#bd3d4f",
-    "success": "#237860",
-    "warning": "#996418",
-    "info": "#2a6b9e",
+    "danger": "#c24153",
+    "success": "#267a63",
+    "warning": "#9e681c",
+    "info": "#2d6ea3",
     "radius": 10,
     "radiusSm": 6,
     "radiusLg": 14
@@ -66,34 +66,34 @@
   },
   "background": {
     "label": {
-      "en": "Celadon Misty Rain",
-      "zh": "天青烟雨"
+      "en": "Rain-Cleared Celadon",
+      "zh": "天青茶席"
     },
     "description": {
-      "en": "Ru-ware ice-crackle teacup steaming quietly beneath misty Jiangnan hills and silver drizzle.",
-      "zh": "天青色等烟雨：远山黛瓦细雨微澜，汝窑开片茶盏轻烟袅袅。"
+      "en": "A Ru-ware celadon teacup with warm golden tea, fresh green tea leaves, and curling tea steam beneath willow blossoms.",
+      "zh": "天青汝窑茶盏金汤微漾、嫩芽相伴、茶气袅袅，枝头素花与远山薄雾相映。"
     },
-    "opacity": 0.74,
-    "overlay": 0.03,
-    "focal_x": 0.55,
-    "focal_y": 0.55
+    "opacity": 0.70,
+    "overlay": 0.04,
+    "focal_x": 0.62,
+    "focal_y": 0.56
   },
   "animation": {
     "id": "celadon-tea-mist",
     "label": {
-      "en": "Tea Steam & Misty Rain",
-      "zh": "茶气烟雨"
+      "en": "Curling Tea Aroma",
+      "zh": "茶气袅袅"
     },
     "description": {
-      "en": "Curling translucent tea vapor and fragrant aroma rising gently through fine Jiangnan drizzle and water ripples.",
-      "zh": "袅袅茶气升腾、茶香随风浮散，伴以江南细密烟雨与水面微澜。"
+      "en": "Silky curling tea steam rising from the celadon cup, floating tea aroma waves, and whisper-light blossom petals.",
+      "zh": "汝窑茶盏升起袅袅茶气，清雅茶香随风浮散，伴以零星素瓣轻落。"
     },
     "opacity": 0.86,
     "preview": {
-      "from": "#e2eef0",
-      "to": "#c6dfe4",
-      "left": "rgba(35,109,124,0.28)",
-      "right": "rgba(248,253,252,0.62)",
+      "from": "#ebf3f4",
+      "to": "#d2e6e9",
+      "left": "rgba(39,117,131,0.28)",
+      "right": "rgba(248,253,252,0.58)",
       "focus_y": 0.44
     },
     "program": "animation/program.json",

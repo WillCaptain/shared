@@ -225,11 +225,11 @@
       "darkMode": false,
       "label": {
         "en": "Song Celadon",
-        "zh": "天青烟雨"
+        "zh": "汝窑天青"
       },
       "description": {
-        "en": "Ru-ware sky-after-rain celadon waiting for misty Jiangnan drizzle, with curling warm tea vapor and fragrant aroma.",
-        "zh": "天青色等烟雨，汝窑冰裂茶盏茶气袅袅、茶香浮散的宋韵江南茶席。"
+        "en": "Rain-cleared sky-celadon porcelain warmth with curling tea vapor, golden tea infusion, and serene Song elegance.",
+        "zh": "雨过天青云破处，汝窑茶盏茶气袅袅、茶香浮散，清雅专注的宋风茶室。"
       },
       "atmosphere": "paper-soft",
       "fx": {
@@ -254,13 +254,13 @@
       },
       "previewAsset": "css/themes/celadon-tea/resources/preview.png",
       "preview": {
-        "bg": "#e2eef0",
-        "surface": "#f3f8f9",
-        "surface2": "#d5e6ea",
-        "text": "#152a32",
-        "textDim": "#34525d",
-        "border": "#bdd6dc",
-        "accent": "#236d7c"
+        "bg": "#ebf3f4",
+        "surface": "#f7fbfc",
+        "surface2": "#dcebed",
+        "text": "#1a3038",
+        "textDim": "#3b5963",
+        "border": "#c2d9dd",
+        "accent": "#277583"
       }
     },
     {
