@@ -55,13 +55,13 @@
           "params": {
             "asset": "animation/assets/lotus.png",
             "blend": "screen",
-            "opacity": 0.38,
-            "rotation_seconds": 28,
-            "width_max": 68,
-            "width_min": 38,
-            "width_vw": 4,
-            "x": 0.385,
-            "y": 0.365
+            "opacity": 0.36,
+            "rotation_seconds": 30,
+            "width_max": 64,
+            "width_min": 32,
+            "width_vw": 3.6,
+            "x": 0.412,
+            "y": 0.402
           }
         }
       ]
