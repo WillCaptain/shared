@@ -13,10 +13,10 @@
           "type": "sprite_overlay",
           "params": {
             "asset": "animation/assets/cape.png",
-            "x": 0.218,
-            "y": 0.412,
+            "x": 0.225,
+            "y": 0.402,
             "width_min": 160,
-            "width_vw": 48.5,
+            "width_vw": 47.8,
             "width_max": 1240,
             "opacity": 0.95,
             "blend": "source-over",
