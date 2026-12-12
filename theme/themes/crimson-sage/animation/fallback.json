@@ -13,16 +13,16 @@
           "type": "sprite_overlay",
           "params": {
             "asset": "animation/assets/cape.png",
-            "x": 0.244,
-            "y": 0.432,
-            "width_min": 170,
-            "width_vw": 45.0,
-            "width_max": 1080,
-            "opacity": 0.94,
+            "x": 0.218,
+            "y": 0.412,
+            "width_min": 160,
+            "width_vw": 48.5,
+            "width_max": 1240,
+            "opacity": 0.95,
             "blend": "source-over",
             "rotation_seconds": 0,
-            "origin_x": 0.96,
-            "origin_y": 0.06,
+            "origin_x": 0.978,
+            "origin_y": 0.036,
             "wind_seconds": 22,
             "wind_angle": 0.6,
             "wind_skew": 0.5
@@ -45,8 +45,8 @@
             "rotation_seconds": 0,
             "width_max": 64,
             "width_min": 32,
-            "width_vw": 3.8,
-            "x": 0.402,
+            "width_vw": 3.6,
+            "x": 0.412,
             "y": 0.402
           }
         }
