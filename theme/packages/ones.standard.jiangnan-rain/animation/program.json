@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "fps": 28,
+  "max_particles": 34,
+  "layers": [
+    {
+      "id": "silk_rain_mist",
+      "blend": "source-over",
+      "opacity": 0.58,
+      "nodes": [
+        {
+          "id": "fine_diagonal_rain",
+          "type": "particle_emitter",
+          "params": {
+            "color": "rgba(64,106,114,0.34)",
+            "count": 28,
+            "direction": 1.78,
+            "spread": 0.08,
+            "speed_min": 22,
+            "speed_max": 42,
+            "size_min": 1.0,
+            "size_max": 1.7,
+            "lifetime_min": 4,
+            "lifetime_max": 9,
+            "shape": "line"
+          }
+        },
+        {
+          "id": "mist_willow_motes",
+          "type": "particle_emitter",
+          "params": {
+            "color": "rgba(88,128,112,0.32)",
+            "count": 6,
+            "direction": 1.25,
+            "spread": 0.45,
+            "speed_min": 2.4,
+            "speed_max": 6.0,
+            "size_min": 1.8,
+            "size_max": 3.2,
+            "lifetime_min": 14,
+            "lifetime_max": 28,
+            "shape": "circle"
+          }
+        }
+      ]
+    }
+  ]
+}

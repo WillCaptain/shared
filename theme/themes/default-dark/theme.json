@@ -6,7 +6,11 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "dark", "order": 5 },
+    "presentation": {
+      "group": "dark",
+      "order": 5,
+      "pair_package_id": "ones.standard.default"
+    },
     "language": "en",
     "darkMode": true,
     "label": {
@@ -71,7 +75,7 @@
       "zh": "极简深邃玄墨留白画布，四角轻抚深靛丝绸光带与浅香槟银边高光，沉稳专注。"
     },
     "opacity": 0.66,
-    "overlay": 0.10,
+    "overlay": 0.1,
     "focal_x": 0.5,
     "focal_y": 0.5
   },

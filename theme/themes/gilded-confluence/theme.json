@@ -8,7 +8,8 @@
     "standard": true,
     "presentation": {
       "group": "featured",
-      "order": 30
+      "order": 30,
+      "pair_package_id": "ones.standard.dunhuang-silk"
     },
     "language": "en",
     "darkMode": true,

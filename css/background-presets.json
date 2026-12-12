@@ -355,6 +355,33 @@
       }
     },
     {
+      "id": "dunhuang-silk",
+      "label": {
+        "en": "Mogao Silk Ribbons",
+        "zh": "莫高飞天古卷"
+      },
+      "description": {
+        "en": "Luminous aged hemp-silk framed by Tang auspicious clouds, lotus petals, and a mineral-pigment flying apsara.",
+        "zh": "淡雅古卷绢底，左下祥云红莲相映，右上石青鎏金飞天轻舞。"
+      },
+      "builtin": true,
+      "previewClass": "",
+      "runtime": {
+        "asset": "css/themes/dunhuang-silk/resources/background.jpg",
+        "preview_asset": "css/themes/dunhuang-silk/resources/preview.png",
+        "opacity": 0.72,
+        "overlay": 0.03,
+        "focal_x": 0.52,
+        "focal_y": 0.48
+      },
+      "package": {
+        "opacity": 0.72,
+        "overlay": 0.03,
+        "focal_x": 0.52,
+        "focal_y": 0.48
+      }
+    },
+    {
       "id": "gilded-confluence",
       "label": {
         "en": "Gilded Confluence",
@@ -409,6 +436,33 @@
       }
     },
     {
+      "id": "jiangnan-rain",
+      "label": {
+        "en": "Suzhou Stone Bridge",
+        "zh": "烟雨石拱桥"
+      },
+      "description": {
+        "en": "Weeping willow fronds, misty whitewashed eaves, a lone sampan boat, and a tranquil stone bridge in light ink wash.",
+        "zh": "垂柳依依、粉墙黛瓦、孤舟轻渡与江南石拱桥，淡墨晕染于宣纸之间。"
+      },
+      "builtin": true,
+      "previewClass": "",
+      "runtime": {
+        "asset": "css/themes/jiangnan-rain/resources/background.jpg",
+        "preview_asset": "css/themes/jiangnan-rain/resources/preview.png",
+        "opacity": 0.74,
+        "overlay": 0.03,
+        "focal_x": 0.52,
+        "focal_y": 0.56
+      },
+      "package": {
+        "opacity": 0.74,
+        "overlay": 0.03,
+        "focal_x": 0.52,
+        "focal_y": 0.56
+      }
+    },
+    {
       "id": "light",
       "label": {
         "en": "Seven-Li Morning Studio",
@@ -433,6 +487,33 @@
         "overlay": 0.06,
         "focal_x": 0.5,
         "focal_y": 0.5
+      }
+    },
+    {
+      "id": "midnight-study",
+      "label": {
+        "en": "Walnut Brass Lamp",
+        "zh": "胡桃木暖灯"
+      },
+      "description": {
+        "en": "Oiled dark walnut paneling softly illuminated by a classic brushed-brass study lamp on the far right.",
+        "zh": "温润深胡桃木护墙板与右侧一隅黄铜书灯暖影，静谧专注。"
+      },
+      "builtin": true,
+      "previewClass": "",
+      "runtime": {
+        "asset": "css/themes/midnight-study/resources/background.jpg",
+        "preview_asset": "css/themes/midnight-study/resources/preview.png",
+        "opacity": 0.72,
+        "overlay": 0.18,
+        "focal_x": 0.56,
+        "focal_y": 0.48
+      },
+      "package": {
+        "opacity": 0.72,
+        "overlay": 0.18,
+        "focal_x": 0.56,
+        "focal_y": 0.48
       }
     },
     {

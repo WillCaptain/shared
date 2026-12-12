@@ -6,7 +6,11 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "dark", "order": 40 },
+    "presentation": {
+      "group": "dark",
+      "order": 40,
+      "pair_package_id": "ones.standard.panda"
+    },
     "language": "zh",
     "darkMode": true,
     "label": {

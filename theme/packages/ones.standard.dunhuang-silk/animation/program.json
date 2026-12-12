@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "fps": 28,
+  "max_particles": 26,
+  "layers": [
+    {
+      "id": "gold_leaf_dust",
+      "blend": "source-over",
+      "opacity": 0.65,
+      "nodes": [
+        {
+          "id": "antique_gold_motes",
+          "type": "particle_emitter",
+          "params": {
+            "color": "rgba(186,138,54,0.52)",
+            "count": 16,
+            "direction": -1.25,
+            "spread": 0.65,
+            "speed_min": 1.8,
+            "speed_max": 6.2,
+            "size_min": 1.1,
+            "size_max": 2.8,
+            "lifetime_min": 14,
+            "lifetime_max": 32,
+            "shape": "circle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lotus_petals",
+      "blend": "source-over",
+      "opacity": 0.62,
+      "nodes": [
+        {
+          "id": "cinnabar_petals",
+          "type": "petal_drift",
+          "params": {
+            "count": 10,
+            "colors": [
+              "rgba(204,102,78,0.56)",
+              "rgba(198,154,72,0.48)",
+              "rgba(36,94,138,0.34)"
+            ],
+            "width_min": 5,
+            "width_max": 10,
+            "height_min": 3,
+            "height_max": 6,
+            "fall_speed_min": 0.35,
+            "fall_speed_max": 0.95,
+            "horizontal_drift": 0.45,
+            "sway": 1.6,
+            "sway_rate": 0.025,
+            "spin": 0.02,
+            "opacity_min": 0.28,
+            "opacity_max": 0.64
+          }
+        }
+      ]
+    }
+  ]
+}

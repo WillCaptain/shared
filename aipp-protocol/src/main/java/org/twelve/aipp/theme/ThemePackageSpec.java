@@ -153,7 +153,7 @@ public final class ThemePackageSpec {
         if (root.has("presentation")) {
             JsonNode presentation = requireObject(root.get("presentation"), "manifest.presentation");
             requireAllowedAndRequiredFields(
-                    presentation, Set.of("group", "order", "default"), Set.of("group", "order"),
+                    presentation, Set.of("group", "order", "default", "pair_package_id"), Set.of("group", "order"),
                     "manifest.presentation");
             String group = requireText(presentation, "group", "manifest.presentation");
             require(Set.of("light", "dark", "featured").contains(group),
@@ -161,6 +161,11 @@ public final class ThemePackageSpec {
             requireIntRange(presentation, "order", 0, 9999, "manifest.presentation");
             if (presentation.has("default")) {
                 requireBoolean(presentation, "default", "manifest.presentation");
+            }
+            if (presentation.hasNonNull("pair_package_id")) {
+                String pairId = requireText(presentation, "pair_package_id", "manifest.presentation");
+                require(PACKAGE_ID.matcher(pairId).matches(),
+                        "manifest.presentation.pair_package_id is invalid");
             }
         }
         requireSemver(root, "min_host_version", "manifest");
@@ -283,13 +288,17 @@ public final class ThemePackageSpec {
             requireExactFields(background, Set.of("kind"), "shell.background");
         } else {
             require("asset".equals(backgroundKind), "shell.background.kind must be none or asset");
-            requireExactFields(background,
+            requireAllowedAndRequiredFields(background,
+                    Set.of("kind", "opacity", "overlay", "focal_x", "focal_y", "narrow_focal_x"),
                     Set.of("kind", "opacity", "overlay", "focal_x", "focal_y"),
                     "shell.background");
             requireNumberRange(background, "opacity", 0, 1, "shell.background");
             requireNumberRange(background, "overlay", 0, 1, "shell.background");
             requireNumberRange(background, "focal_x", 0, 1, "shell.background");
             requireNumberRange(background, "focal_y", 0, 1, "shell.background");
+            if (background.hasNonNull("narrow_focal_x")) {
+                requireNumberRange(background, "narrow_focal_x", 0, 1, "shell.background");
+            }
         }
 
         JsonNode icon = requireObject(root.get("icon"), "shell.icon");

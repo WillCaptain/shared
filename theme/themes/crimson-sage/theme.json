@@ -8,7 +8,8 @@
     "standard": true,
     "presentation": {
       "group": "featured",
-      "order": 40
+      "order": 40,
+      "pair_package_id": "ones.standard.celadon-tea"
     },
     "language": "zh",
     "darkMode": true,
@@ -80,7 +81,8 @@
     "opacity": 0.72,
     "overlay": 0.22,
     "focal_x": 0.5,
-    "focal_y": 0.5
+    "focal_y": 0.5,
+    "narrow_focal_x": 0.54
   },
   "animation": {
     "id": "crimson-sage-heavenly-fire",

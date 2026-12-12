@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "jiangnan-rain",
+  "standard": true,
+  "package_id": "ones.standard.jiangnan-rain",
+  "version": "1.0.0",
+  "preset": {
+    "standard": true,
+    "presentation": {
+      "group": "featured",
+      "order": 15,
+      "pair_package_id": "ones.standard.midnight-study"
+    },
+    "language": "zh",
+    "darkMode": false,
+    "label": {
+      "en": "Jiangnan Mist & Rain",
+      "zh": "江南烟雨"
+    },
+    "description": {
+      "en": "Ink-wash Suzhou stone bridge, weeping willows, and drifting fine rain across tranquil celadon-parchment xuan paper.",
+      "zh": "淡雅水墨宣纸画境，垂柳轻拂、粉墙黛瓦与石拱桥隐于微雨薄雾，静谧清透。"
+    },
+    "atmosphere": "paper-soft",
+    "fx": {
+      "glow": "soft",
+      "motion": "full"
+    },
+    "background": {
+      "kind": "preset",
+      "id": "jiangnan-rain"
+    },
+    "bgAnimation": "jiangnan-fine-rain",
+    "icon": {
+      "id": "jiangnan-rain",
+      "src": "css/themes/jiangnan-rain/resources/icon.png"
+    },
+    "bg": "#eef2f0",
+    "surface": "#f8faf9",
+    "surface2": "#dfe8e5",
+    "assistantSurface": "#e8f0ed",
+    "surface3": "#ccd9d5",
+    "text": "#1b2b2e",
+    "textDim": "#3d5357",
+    "textMuted": "#597074",
+    "border": "#c3d2ce",
+    "border2": "#92aca7",
+    "accent": "#2b5d66",
+    "accentHover": "#1f4850",
+    "accentGlow": "rgba(43,93,102,0.16)",
+    "active": "rgba(43,93,102,0.12)",
+    "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 22%, transparent)",
+    "bottomNavBlur": "2px",
+    "bottomNavActive": "var(--aipp-accent-hover)",
+    "danger": "#b8444e",
+    "success": "#2e735c",
+    "warning": "#986921",
+    "info": "#2e6b8a",
+    "radius": 10,
+    "radiusSm": 6,
+    "radiusLg": 14
+  },
+  "resources": {
+    "background": "resources/background.jpg",
+    "icon": "resources/icon.png",
+    "preview": "resources/preview.png"
+  },
+  "background": {
+    "label": {
+      "en": "Suzhou Stone Bridge",
+      "zh": "烟雨石拱桥"
+    },
+    "description": {
+      "en": "Weeping willow fronds, misty whitewashed eaves, a lone sampan boat, and a tranquil stone bridge in light ink wash.",
+      "zh": "垂柳依依、粉墙黛瓦、孤舟轻渡与江南石拱桥，淡墨晕染于宣纸之间。"
+    },
+    "opacity": 0.74,
+    "overlay": 0.03,
+    "focal_x": 0.52,
+    "focal_y": 0.56,
+    "narrow_focal_x": 0.64
+  },
+  "animation": {
+    "id": "jiangnan-fine-rain",
+    "label": {
+      "en": "Fine Silk Rain",
+      "zh": "细雨微澜"
+    },
+    "description": {
+      "en": "Gentle diagonal silk-rain droplets drifting quietly through misty Jiangnan air.",
+      "zh": "如丝细雨随微风斜落，伴以淡墨水汽轻拂。"
+    },
+    "opacity": 0.68,
+    "preview": {
+      "from": "#eef2f0",
+      "to": "#d7e3e0",
+      "left": "rgba(43,93,102,0.24)",
+      "right": "rgba(78,122,107,0.28)",
+      "focus_y": 0.5
+    },
+    "program": "animation/program.json",
+    "fallback": "animation/fallback.json",
+    "preview_asset": "animation/preview.png"
+  },
+  "package_shell": {}
+}

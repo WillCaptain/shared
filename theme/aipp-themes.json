@@ -97,7 +97,8 @@
       "standard": true,
       "presentation": {
         "group": "dark",
-        "order": 40
+        "order": 40,
+        "pair_package_id": "ones.standard.panda"
       },
       "language": "zh",
       "darkMode": true,
@@ -203,7 +204,8 @@
       "standard": true,
       "presentation": {
         "group": "light",
-        "order": 50
+        "order": 50,
+        "pair_package_id": "ones.standard.crimson-sage"
       },
       "language": "zh",
       "darkMode": false,
@@ -258,7 +260,8 @@
       "standard": true,
       "presentation": {
         "group": "featured",
-        "order": 40
+        "order": 40,
+        "pair_package_id": "ones.standard.celadon-tea"
       },
       "language": "zh",
       "darkMode": true,
@@ -313,7 +316,8 @@
       "standard": true,
       "presentation": {
         "group": "dark",
-        "order": 10
+        "order": 10,
+        "pair_package_id": "ones.standard.light"
       },
       "language": "zh",
       "darkMode": true,
@@ -360,7 +364,8 @@
       "presentation": {
         "group": "light",
         "order": 5,
-        "default": true
+        "default": true,
+        "pair_package_id": "ones.standard.default-dark"
       },
       "language": "en",
       "darkMode": false,
@@ -415,7 +420,8 @@
       "standard": true,
       "presentation": {
         "group": "dark",
-        "order": 5
+        "order": 5,
+        "pair_package_id": "ones.standard.default"
       },
       "language": "en",
       "darkMode": true,
@@ -466,11 +472,68 @@
       "radiusSm": 6,
       "radiusLg": 14
     },
+    "dunhuang-silk": {
+      "standard": true,
+      "presentation": {
+        "group": "featured",
+        "order": 5,
+        "pair_package_id": "ones.standard.gilded-confluence"
+      },
+      "language": "zh",
+      "darkMode": false,
+      "label": {
+        "en": "Dunhuang Silk: Apsaras",
+        "zh": "敦煌飞天·石青鎏金"
+      },
+      "description": {
+        "en": "Aged Dunhuang silk ivory accented with mineral lapis azure, cinnabar blossoms, and drifting antique gold-leaf ribbons.",
+        "zh": "古卷麻绢暖白底色，点染石青、朱砂与淡雅鎏金飞天飘带，明朗温润的敦煌国风画境。"
+      },
+      "atmosphere": "paper-soft",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "dunhuang-silk"
+      },
+      "bgAnimation": "dunhuang-gold-drift",
+      "icon": {
+        "id": "dunhuang-silk",
+        "src": "css/themes/dunhuang-silk/resources/icon.png"
+      },
+      "bg": "#f5efe2",
+      "surface": "#fcf9f1",
+      "surface2": "#ebe1cd",
+      "assistantSurface": "#f2ead9",
+      "surface3": "#dfd0b4",
+      "text": "#261d14",
+      "textDim": "#4e3f2f",
+      "textMuted": "#6d5b47",
+      "border": "#d6c5a7",
+      "border2": "#b79966",
+      "accent": "#235c86",
+      "accentHover": "#1a486b",
+      "accentGlow": "rgba(35,92,134,0.18)",
+      "active": "rgba(184,135,59,0.16)",
+      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 22%, transparent)",
+      "bottomNavBlur": "2px",
+      "bottomNavActive": "var(--aipp-accent-hover)",
+      "danger": "#b83e2b",
+      "success": "#2e735c",
+      "warning": "#9c6718",
+      "info": "#256691",
+      "radius": 10,
+      "radiusSm": 6,
+      "radiusLg": 14
+    },
     "gilded-confluence": {
       "standard": true,
       "presentation": {
         "group": "featured",
-        "order": 30
+        "order": 30,
+        "pair_package_id": "ones.standard.dunhuang-silk"
       },
       "language": "en",
       "darkMode": true,
@@ -575,11 +638,68 @@
       "radiusSm": 5,
       "radiusLg": 11
     },
+    "jiangnan-rain": {
+      "standard": true,
+      "presentation": {
+        "group": "featured",
+        "order": 15,
+        "pair_package_id": "ones.standard.midnight-study"
+      },
+      "language": "zh",
+      "darkMode": false,
+      "label": {
+        "en": "Jiangnan Mist & Rain",
+        "zh": "江南烟雨"
+      },
+      "description": {
+        "en": "Ink-wash Suzhou stone bridge, weeping willows, and drifting fine rain across tranquil celadon-parchment xuan paper.",
+        "zh": "淡雅水墨宣纸画境，垂柳轻拂、粉墙黛瓦与石拱桥隐于微雨薄雾，静谧清透。"
+      },
+      "atmosphere": "paper-soft",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "jiangnan-rain"
+      },
+      "bgAnimation": "jiangnan-fine-rain",
+      "icon": {
+        "id": "jiangnan-rain",
+        "src": "css/themes/jiangnan-rain/resources/icon.png"
+      },
+      "bg": "#eef2f0",
+      "surface": "#f8faf9",
+      "surface2": "#dfe8e5",
+      "assistantSurface": "#e8f0ed",
+      "surface3": "#ccd9d5",
+      "text": "#1b2b2e",
+      "textDim": "#3d5357",
+      "textMuted": "#597074",
+      "border": "#c3d2ce",
+      "border2": "#92aca7",
+      "accent": "#2b5d66",
+      "accentHover": "#1f4850",
+      "accentGlow": "rgba(43,93,102,0.16)",
+      "active": "rgba(43,93,102,0.12)",
+      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 22%, transparent)",
+      "bottomNavBlur": "2px",
+      "bottomNavActive": "var(--aipp-accent-hover)",
+      "danger": "#b8444e",
+      "success": "#2e735c",
+      "warning": "#986921",
+      "info": "#2e6b8a",
+      "radius": 10,
+      "radiusSm": 6,
+      "radiusLg": 14
+    },
     "light": {
       "standard": true,
       "presentation": {
         "group": "light",
-        "order": 10
+        "order": 10,
+        "pair_package_id": "ones.standard.dark"
       },
       "language": "zh",
       "darkMode": false,
@@ -618,11 +738,69 @@
       },
       "bgAnimation": "song-morning-mist"
     },
+    "midnight-study": {
+      "standard": true,
+      "presentation": {
+        "group": "dark",
+        "order": 50,
+        "pair_package_id": "ones.standard.jiangnan-rain"
+      },
+      "language": "zh",
+      "darkMode": true,
+      "label": {
+        "en": "Midnight Study",
+        "zh": "深夜书房"
+      },
+      "description": {
+        "en": "Quiet dark-walnut focus studio warmed by an antique brass desk lamp and slow golden dust motes.",
+        "zh": "深胡桃木深夜书房，一盏黄铜台灯晕开温润琥珀暖光，零干扰沉浸阅读与编码。"
+      },
+      "atmosphere": "soft-glow",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "midnight-study"
+      },
+      "bgAnimation": "midnight-lamp-dust",
+      "icon": {
+        "id": "midnight-study",
+        "src": "css/themes/midnight-study/resources/icon.png"
+      },
+      "bg": "#120e0b",
+      "surface": "#1a1410",
+      "surface2": "#241c16",
+      "assistantSurface": "#211913",
+      "surface3": "#32271f",
+      "text": "#efe5d5",
+      "textDim": "#c5b39b",
+      "textMuted": "#9d8a72",
+      "border": "#3c2e23",
+      "border2": "#6b4f34",
+      "accent": "#d99a4e",
+      "accentHover": "#ebb066",
+      "accentGlow": "rgba(217,154,78,0.24)",
+      "active": "rgba(217,154,78,0.16)",
+      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 22%, transparent)",
+      "bottomNavBlur": "2px",
+      "bottomNavActive": "var(--aipp-accent-hover)",
+      "danger": "#e56353",
+      "success": "#7fb074",
+      "warning": "#e3a94b",
+      "info": "#79a8c9",
+      "fontMono": "'JetBrains Mono', 'SFMono-Regular', Consolas, monospace",
+      "radius": 8,
+      "radiusSm": 4,
+      "radiusLg": 12
+    },
     "panda": {
       "standard": true,
       "presentation": {
         "group": "light",
-        "order": 40
+        "order": 40,
+        "pair_package_id": "ones.standard.bamboo-night"
       },
       "language": "zh",
       "darkMode": false,

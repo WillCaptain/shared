@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "dunhuang-silk",
+  "standard": true,
+  "package_id": "ones.standard.dunhuang-silk",
+  "version": "1.0.0",
+  "preset": {
+    "standard": true,
+    "presentation": {
+      "group": "featured",
+      "order": 5,
+      "pair_package_id": "ones.standard.gilded-confluence"
+    },
+    "language": "zh",
+    "darkMode": false,
+    "label": {
+      "en": "Dunhuang Silk: Apsaras",
+      "zh": "敦煌飞天·石青鎏金"
+    },
+    "description": {
+      "en": "Aged Dunhuang silk ivory accented with mineral lapis azure, cinnabar blossoms, and drifting antique gold-leaf ribbons.",
+      "zh": "古卷麻绢暖白底色，点染石青、朱砂与淡雅鎏金飞天飘带，明朗温润的敦煌国风画境。"
+    },
+    "atmosphere": "paper-soft",
+    "fx": {
+      "glow": "soft",
+      "motion": "full"
+    },
+    "background": {
+      "kind": "preset",
+      "id": "dunhuang-silk"
+    },
+    "bgAnimation": "dunhuang-gold-drift",
+    "icon": {
+      "id": "dunhuang-silk",
+      "src": "css/themes/dunhuang-silk/resources/icon.png"
+    },
+    "bg": "#f5efe2",
+    "surface": "#fcf9f1",
+    "surface2": "#ebe1cd",
+    "assistantSurface": "#f2ead9",
+    "surface3": "#dfd0b4",
+    "text": "#261d14",
+    "textDim": "#4e3f2f",
+    "textMuted": "#6d5b47",
+    "border": "#d6c5a7",
+    "border2": "#b79966",
+    "accent": "#235c86",
+    "accentHover": "#1a486b",
+    "accentGlow": "rgba(35,92,134,0.18)",
+    "active": "rgba(184,135,59,0.16)",
+    "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 22%, transparent)",
+    "bottomNavBlur": "2px",
+    "bottomNavActive": "var(--aipp-accent-hover)",
+    "danger": "#b83e2b",
+    "success": "#2e735c",
+    "warning": "#9c6718",
+    "info": "#256691",
+    "radius": 10,
+    "radiusSm": 6,
+    "radiusLg": 14
+  },
+  "resources": {
+    "background": "resources/background.jpg",
+    "icon": "resources/icon.png",
+    "preview": "resources/preview.png"
+  },
+  "background": {
+    "label": {
+      "en": "Mogao Silk Ribbons",
+      "zh": "莫高飞天古卷"
+    },
+    "description": {
+      "en": "Luminous aged hemp-silk framed by Tang auspicious clouds, lotus petals, and a mineral-pigment flying apsara.",
+      "zh": "淡雅古卷绢底，左下祥云红莲相映，右上石青鎏金飞天轻舞。"
+    },
+    "opacity": 0.72,
+    "overlay": 0.03,
+    "focal_x": 0.52,
+    "focal_y": 0.48,
+    "narrow_focal_x": 0.72
+  },
+  "animation": {
+    "id": "dunhuang-gold-drift",
+    "label": {
+      "en": "Gold Leaf & Lotus Petals",
+      "zh": "鎏金散花"
+    },
+    "description": {
+      "en": "Whisper-soft antique gold dust and pale cinnabar lotus petals drifting gently across aged silk.",
+      "zh": "微细鎏金金箔与淡朱砂莲瓣在古卷间缓缓飘散。"
+    },
+    "opacity": 0.76,
+    "preview": {
+      "from": "#f5efe2",
+      "to": "#e5d7be",
+      "left": "rgba(184,135,59,0.34)",
+      "right": "rgba(35,92,134,0.28)",
+      "focus_y": 0.38
+    },
+    "program": "animation/program.json",
+    "fallback": "animation/fallback.json",
+    "preview_asset": "animation/preview.png"
+  },
+  "package_shell": {}
+}

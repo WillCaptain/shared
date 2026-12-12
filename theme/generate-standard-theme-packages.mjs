@@ -206,8 +206,10 @@ function buildShell(preset, packageDir, backgrounds, sourceTheme) {
   const hasIcon = hasAssetDir(packageDir, 'icon');
   const atmosphere = preset.atmosphere ?? 'none';
   const fx = preset.fx ?? { glow: 'off', motion: 'full' };
-  const backgroundDefaults = backgrounds.get(preset.background?.id)?.package
-    ?? sourceTheme.manifest.background ?? {};
+  const backgroundDefaults = {
+    ...(backgrounds.get(preset.background?.id)?.package ?? {}),
+    ...(sourceTheme.manifest.background ?? {}),
+  };
   const sourceChrome = sourceTheme.manifest.package_shell?.chrome;
   const chrome = sourceChrome
     ? {
@@ -234,6 +236,9 @@ function buildShell(preset, packageDir, backgrounds, sourceTheme) {
           overlay: backgroundDefaults.overlay ?? 0.30,
           focal_x: backgroundDefaults.focal_x ?? 0.50,
           focal_y: backgroundDefaults.focal_y ?? 0.50,
+          ...(backgroundDefaults.narrow_focal_x != null
+            ? { narrow_focal_x: backgroundDefaults.narrow_focal_x }
+            : {}),
         }
       : { kind: 'none' },
     icon: hasIcon ? { kind: 'asset' } : { kind: 'host_default' },

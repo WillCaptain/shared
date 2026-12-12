@@ -8,7 +8,8 @@
     "standard": true,
     "presentation": {
       "group": "dark",
-      "order": 10
+      "order": 10,
+      "pair_package_id": "ones.standard.light"
     },
     "language": "zh",
     "darkMode": true,

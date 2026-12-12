@@ -1145,6 +1145,96 @@
       }
     },
     {
+      "id": "dunhuang-gold-drift",
+      "label": {
+        "en": "Gold Leaf & Lotus Petals",
+        "zh": "鎏金散花"
+      },
+      "description": {
+        "en": "Whisper-soft antique gold dust and pale cinnabar lotus petals drifting gently across aged silk.",
+        "zh": "微细鎏金金箔与淡朱砂莲瓣在古卷间缓缓飘散。"
+      },
+      "builtin": true,
+      "opacity": 0.76,
+      "previewClass": "",
+      "previewAsset": "css/themes/dunhuang-silk/animation/preview.png",
+      "preview": {
+        "from": "#f5efe2",
+        "to": "#e5d7be",
+        "left": "rgba(184,135,59,0.34)",
+        "right": "rgba(35,92,134,0.28)",
+        "focus_y": 0.38
+      },
+      "program": {
+        "schema_version": 1,
+        "fps": 28,
+        "max_particles": 26,
+        "layers": [
+          {
+            "id": "gold_leaf_dust",
+            "blend": "source-over",
+            "opacity": 0.65,
+            "nodes": [
+              {
+                "id": "antique_gold_motes",
+                "type": "particle_emitter",
+                "params": {
+                  "color": "rgba(186,138,54,0.52)",
+                  "count": 16,
+                  "direction": -1.25,
+                  "spread": 0.65,
+                  "speed_min": 1.8,
+                  "speed_max": 6.2,
+                  "size_min": 1.1,
+                  "size_max": 2.8,
+                  "lifetime_min": 14,
+                  "lifetime_max": 32,
+                  "shape": "circle"
+                }
+              }
+            ]
+          },
+          {
+            "id": "lotus_petals",
+            "blend": "source-over",
+            "opacity": 0.62,
+            "nodes": [
+              {
+                "id": "cinnabar_petals",
+                "type": "petal_drift",
+                "params": {
+                  "count": 10,
+                  "colors": [
+                    "rgba(204,102,78,0.56)",
+                    "rgba(198,154,72,0.48)",
+                    "rgba(36,94,138,0.34)"
+                  ],
+                  "width_min": 5,
+                  "width_max": 10,
+                  "height_min": 3,
+                  "height_max": 6,
+                  "fall_speed_min": 0.35,
+                  "fall_speed_max": 0.95,
+                  "horizontal_drift": 0.45,
+                  "sway": 1.6,
+                  "sway_rate": 0.025,
+                  "spin": 0.02,
+                  "opacity_min": 0.28,
+                  "opacity_max": 0.64
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fallback": {
+        "schema_version": 1,
+        "fps": 20,
+        "max_particles": 0,
+        "layers": []
+      }
+    },
+    {
       "id": "confluence-flow",
       "label": {
         "en": "Arcane Nexus",
@@ -1418,6 +1508,82 @@
       }
     },
     {
+      "id": "jiangnan-fine-rain",
+      "label": {
+        "en": "Fine Silk Rain",
+        "zh": "细雨微澜"
+      },
+      "description": {
+        "en": "Gentle diagonal silk-rain droplets drifting quietly through misty Jiangnan air.",
+        "zh": "如丝细雨随微风斜落，伴以淡墨水汽轻拂。"
+      },
+      "builtin": true,
+      "opacity": 0.68,
+      "previewClass": "",
+      "previewAsset": "css/themes/jiangnan-rain/animation/preview.png",
+      "preview": {
+        "from": "#eef2f0",
+        "to": "#d7e3e0",
+        "left": "rgba(43,93,102,0.24)",
+        "right": "rgba(78,122,107,0.28)",
+        "focus_y": 0.5
+      },
+      "program": {
+        "schema_version": 1,
+        "fps": 28,
+        "max_particles": 34,
+        "layers": [
+          {
+            "id": "silk_rain_mist",
+            "blend": "source-over",
+            "opacity": 0.58,
+            "nodes": [
+              {
+                "id": "fine_diagonal_rain",
+                "type": "particle_emitter",
+                "params": {
+                  "color": "rgba(64,106,114,0.34)",
+                  "count": 28,
+                  "direction": 1.78,
+                  "spread": 0.08,
+                  "speed_min": 22,
+                  "speed_max": 42,
+                  "size_min": 1,
+                  "size_max": 1.7,
+                  "lifetime_min": 4,
+                  "lifetime_max": 9,
+                  "shape": "line"
+                }
+              },
+              {
+                "id": "mist_willow_motes",
+                "type": "particle_emitter",
+                "params": {
+                  "color": "rgba(88,128,112,0.32)",
+                  "count": 6,
+                  "direction": 1.25,
+                  "spread": 0.45,
+                  "speed_min": 2.4,
+                  "speed_max": 6,
+                  "size_min": 1.8,
+                  "size_max": 3.2,
+                  "lifetime_min": 14,
+                  "lifetime_max": 28,
+                  "shape": "circle"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fallback": {
+        "schema_version": 1,
+        "fps": 20,
+        "max_particles": 0,
+        "layers": []
+      }
+    },
+    {
       "id": "song-morning-mist",
       "label": {
         "en": "Morning Sun Mist",
@@ -1537,6 +1703,65 @@
         ],
         "max_particles": 0,
         "schema_version": 1
+      }
+    },
+    {
+      "id": "midnight-lamp-dust",
+      "label": {
+        "en": "Warm Lamp Dust",
+        "zh": "灯影微尘"
+      },
+      "description": {
+        "en": "Unhurried golden dust motes floating lazily through a quiet brass lamp beam.",
+        "zh": "暖金微尘在静谧书灯光束间悠然浮游。"
+      },
+      "builtin": true,
+      "opacity": 0.72,
+      "previewClass": "",
+      "previewAsset": "css/themes/midnight-study/animation/preview.png",
+      "preview": {
+        "from": "#120e0b",
+        "to": "#2c2016",
+        "left": "rgba(217,154,78,0.42)",
+        "right": "rgba(242,201,138,0.34)",
+        "focus_y": 0.36
+      },
+      "program": {
+        "schema_version": 1,
+        "fps": 24,
+        "max_particles": 20,
+        "layers": [
+          {
+            "id": "warm_lamp_motes",
+            "blend": "screen",
+            "opacity": 0.62,
+            "nodes": [
+              {
+                "id": "brass_dust_motes",
+                "type": "particle_emitter",
+                "params": {
+                  "color": "rgba(236,184,110,0.58)",
+                  "count": 20,
+                  "direction": -1.45,
+                  "spread": 1.1,
+                  "speed_min": 1.2,
+                  "speed_max": 4.2,
+                  "size_min": 1,
+                  "size_max": 2.6,
+                  "lifetime_min": 16,
+                  "lifetime_max": 36,
+                  "shape": "circle"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fallback": {
+        "schema_version": 1,
+        "fps": 20,
+        "max_particles": 0,
+        "layers": []
       }
     },
     {

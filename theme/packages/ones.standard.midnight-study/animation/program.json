@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "max_particles": 20,
+  "layers": [
+    {
+      "id": "warm_lamp_motes",
+      "blend": "screen",
+      "opacity": 0.62,
+      "nodes": [
+        {
+          "id": "brass_dust_motes",
+          "type": "particle_emitter",
+          "params": {
+            "color": "rgba(236,184,110,0.58)",
+            "count": 20,
+            "direction": -1.45,
+            "spread": 1.1,
+            "speed_min": 1.2,
+            "speed_max": 4.2,
+            "size_min": 1.0,
+            "size_max": 2.6,
+            "lifetime_min": 16,
+            "lifetime_max": 36,
+            "shape": "circle"
+          }
+        }
+      ]
+    }
+  ]
+}

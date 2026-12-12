@@ -6,7 +6,12 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "light", "order": 5, "default": true },
+    "presentation": {
+      "group": "light",
+      "order": 5,
+      "default": true,
+      "pair_package_id": "ones.standard.default-dark"
+    },
     "language": "en",
     "darkMode": false,
     "label": {

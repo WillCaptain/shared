@@ -315,6 +315,31 @@ class ThemePackageSpecTest {
     }
 
     @Test
+    void acceptsValidPairPackageIdAndNarrowFocalXAndRejectsInvalidValues() throws Exception {
+        Map<String, byte[]> files = validFiles();
+        ObjectNode manifest = (ObjectNode) JSON.readTree(files.get("manifest.json"));
+        ObjectNode presentation = manifest.putObject("presentation");
+        presentation.put("group", "light");
+        presentation.put("order", 10);
+        presentation.put("pair_package_id", "ones.standard.midnight-study");
+        files.put("manifest.json", canonical(manifest));
+
+        ObjectNode shell = (ObjectNode) JSON.readTree(files.get("theme/shell.json"));
+        ((ObjectNode) shell.get("background")).put("narrow_focal_x", 0.64);
+        files.put("theme/shell.json", canonical(shell));
+        files.put("integrity.json", integrityFor(files));
+        spec.assertValidPackage(new ByteArrayInputStream(zip(files)));
+
+        presentation.put("pair_package_id", "INVALID ID!");
+        assertThatThrownBy(() -> spec.assertValidManifest(manifest))
+                .hasMessageContaining("pair_package_id");
+
+        ((ObjectNode) shell.get("background")).put("narrow_focal_x", 1.5);
+        assertThatThrownBy(() -> spec.assertValidShell(shell, null))
+                .hasMessageContaining("narrow_focal_x");
+    }
+
+    @Test
     void exposesNormativeLimits() {
         ThemePackageSpec.Limits limits = spec.limits();
         assertThat(limits.maxCompressedBytes()).isEqualTo(20 * 1024 * 1024);

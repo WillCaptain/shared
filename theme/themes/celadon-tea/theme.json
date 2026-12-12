@@ -8,7 +8,8 @@
     "standard": true,
     "presentation": {
       "group": "light",
-      "order": 50
+      "order": 50,
+      "pair_package_id": "ones.standard.crimson-sage"
     },
     "language": "zh",
     "darkMode": false,
@@ -73,7 +74,7 @@
       "en": "A Ru-ware celadon teacup with warm golden tea, fresh green tea leaves, and curling tea steam beneath willow blossoms.",
       "zh": "天青汝窑茶盏金汤微漾、嫩芽相伴、茶气袅袅，枝头素花与远山薄雾相映。"
     },
-    "opacity": 0.70,
+    "opacity": 0.7,
     "overlay": 0.04,
     "focal_x": 0.62,
     "focal_y": 0.56

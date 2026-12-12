@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "midnight-study",
+  "standard": true,
+  "package_id": "ones.standard.midnight-study",
+  "version": "1.0.0",
+  "preset": {
+    "standard": true,
+    "presentation": {
+      "group": "dark",
+      "order": 50,
+      "pair_package_id": "ones.standard.jiangnan-rain"
+    },
+    "language": "zh",
+    "darkMode": true,
+    "label": {
+      "en": "Midnight Study",
+      "zh": "深夜书房"
+    },
+    "description": {
+      "en": "Quiet dark-walnut focus studio warmed by an antique brass desk lamp and slow golden dust motes.",
+      "zh": "深胡桃木深夜书房，一盏黄铜台灯晕开温润琥珀暖光，零干扰沉浸阅读与编码。"
+    },
+    "atmosphere": "soft-glow",
+    "fx": {
+      "glow": "soft",
+      "motion": "full"
+    },
+    "background": {
+      "kind": "preset",
+      "id": "midnight-study"
+    },
+    "bgAnimation": "midnight-lamp-dust",
+    "icon": {
+      "id": "midnight-study",
+      "src": "css/themes/midnight-study/resources/icon.png"
+    },
+    "bg": "#120e0b",
+    "surface": "#1a1410",
+    "surface2": "#241c16",
+    "assistantSurface": "#211913",
+    "surface3": "#32271f",
+    "text": "#efe5d5",
+    "textDim": "#c5b39b",
+    "textMuted": "#9d8a72",
+    "border": "#3c2e23",
+    "border2": "#6b4f34",
+    "accent": "#d99a4e",
+    "accentHover": "#ebb066",
+    "accentGlow": "rgba(217,154,78,0.24)",
+    "active": "rgba(217,154,78,0.16)",
+    "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 22%, transparent)",
+    "bottomNavBlur": "2px",
+    "bottomNavActive": "var(--aipp-accent-hover)",
+    "danger": "#e56353",
+    "success": "#7fb074",
+    "warning": "#e3a94b",
+    "info": "#79a8c9",
+    "fontMono": "'JetBrains Mono', 'SFMono-Regular', Consolas, monospace",
+    "radius": 8,
+    "radiusSm": 4,
+    "radiusLg": 12
+  },
+  "resources": {
+    "background": "resources/background.jpg",
+    "icon": "resources/icon.png",
+    "preview": "resources/preview.png"
+  },
+  "background": {
+    "label": {
+      "en": "Walnut Brass Lamp",
+      "zh": "胡桃木暖灯"
+    },
+    "description": {
+      "en": "Oiled dark walnut paneling softly illuminated by a classic brushed-brass study lamp on the far right.",
+      "zh": "温润深胡桃木护墙板与右侧一隅黄铜书灯暖影，静谧专注。"
+    },
+    "opacity": 0.72,
+    "overlay": 0.18,
+    "focal_x": 0.56,
+    "focal_y": 0.48,
+    "narrow_focal_x": 0.72
+  },
+  "animation": {
+    "id": "midnight-lamp-dust",
+    "label": {
+      "en": "Warm Lamp Dust",
+      "zh": "灯影微尘"
+    },
+    "description": {
+      "en": "Unhurried golden dust motes floating lazily through a quiet brass lamp beam.",
+      "zh": "暖金微尘在静谧书灯光束间悠然浮游。"
+    },
+    "opacity": 0.72,
+    "preview": {
+      "from": "#120e0b",
+      "to": "#2c2016",
+      "left": "rgba(217,154,78,0.42)",
+      "right": "rgba(242,201,138,0.34)",
+      "focus_y": 0.36
+    },
+    "program": "animation/program.json",
+    "fallback": "animation/fallback.json",
+    "preview_asset": "animation/preview.png"
+  },
+  "package_shell": {}
+}
