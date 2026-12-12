@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "max_particles": 0,
+  "layers": [
+    {
+      "id": "obsidian_sheen",
+      "blend": "screen",
+      "opacity": 0.26,
+      "nodes": [
+        {
+          "id": "soft_obsidian_mist",
+          "type": "magic_mist",
+          "params": {
+            "x": 0.5,
+            "y": 0.36,
+            "radius": 250,
+            "orbit_radius": 180,
+            "blobs": 4,
+            "speed": 0.024,
+            "blur": 82,
+            "color": "rgba(92,152,242,0.24)",
+            "color_alt": "rgba(218,192,140,0.14)",
+            "intensity": 0.26
+          }
+        },
+        {
+          "id": "obsidian_silk_ribbon",
+          "type": "light_ribbon",
+          "params": {
+            "y": 0.54,
+            "amplitude": 0.065,
+            "wavelength": 0.74,
+            "phase": 0.22,
+            "width": 48,
+            "blur": 58,
+            "speed": 0.018,
+            "packet_count": 0,
+            "packet_size": 1,
+            "color": "rgba(92,152,242,0.20)",
+            "intensity": 0.2
+          }
+        }
+      ]
+    }
+  ]
+}

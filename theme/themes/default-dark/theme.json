@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "default-dark",
+  "standard": true,
+  "package_id": "ones.standard.default-dark",
+  "version": "1.0.0",
+  "preset": {
+    "standard": true,
+    "presentation": { "group": "dark", "order": 5 },
+    "language": "en",
+    "darkMode": true,
+    "label": {
+      "en": "Ones Official Dark",
+      "zh": "官方深色"
+    },
+    "description": {
+      "en": "The formal flagship dark Ones theme: sculpted obsidian-slate surfaces, WCAG AAA ink contrast, and refined sapphire accents.",
+      "zh": "Ones 正式官方深色主题：沉稳玄墨丝绸界面、WCAG AAA 级阅读对比度与克制睿智的靛蓝点缀。"
+    },
+    "atmosphere": "soft-glow",
+    "fx": {
+      "glow": "off",
+      "motion": "full"
+    },
+    "background": {
+      "kind": "preset",
+      "id": "default-dark"
+    },
+    "bgAnimation": "official-dark-sheen",
+    "icon": {
+      "id": "default-dark",
+      "src": "css/themes/default-dark/resources/icon.png"
+    },
+    "bg": "#0e131c",
+    "surface": "#141b27",
+    "surface2": "#1b2433",
+    "assistantSurface": "#17202e",
+    "surface3": "#243044",
+    "text": "#eef3fa",
+    "textDim": "#a8b7ce",
+    "textMuted": "#8294b0",
+    "border": "#263246",
+    "border2": "#374863",
+    "accent": "#5c98f2",
+    "accentHover": "#79acf6",
+    "accentGlow": "rgba(92,152,242,0.22)",
+    "active": "rgba(92,152,242,0.16)",
+    "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 24%, transparent)",
+    "bottomNavBlur": "2px",
+    "bottomNavActive": "var(--aipp-accent)",
+    "danger": "#f06575",
+    "success": "#3cc27e",
+    "warning": "#e2a84b",
+    "info": "#5c98f2",
+    "radius": 10,
+    "radiusSm": 6,
+    "radiusLg": 14
+  },
+  "resources": {
+    "background": "resources/background.jpg",
+    "icon": "resources/icon.png",
+    "preview": "resources/preview.png"
+  },
+  "background": {
+    "label": {
+      "en": "Obsidian Silk",
+      "zh": "玄墨流光"
+    },
+    "description": {
+      "en": "Minimalist matte obsidian-slate canvas framed by sculptural dark sapphire silk ribbons with platinum and champagne edge highlights.",
+      "zh": "极简深邃玄墨留白画布，四角轻抚深靛丝绸光带与浅香槟银边高光，沉稳专注。"
+    },
+    "opacity": 0.66,
+    "overlay": 0.10,
+    "focal_x": 0.5,
+    "focal_y": 0.5
+  },
+  "animation": {
+    "id": "official-dark-sheen",
+    "label": {
+      "en": "Obsidian Sheen",
+      "zh": "玄墨静澜"
+    },
+    "description": {
+      "en": "Whisper-quiet translucent sapphire and champagne light sheen drifting calmly across the dark obsidian canvas.",
+      "zh": "极其轻柔的半透明靛蓝与香槟微光在玄墨底色上缓缓流转，零干扰深色专注体验。"
+    },
+    "opacity": 0.28,
+    "preview": {
+      "from": "#0e131c",
+      "to": "#1a2436",
+      "left": "rgba(92,152,242,0.24)",
+      "right": "rgba(218,192,140,0.16)",
+      "focus_y": 0.45
+    },
+    "program": "animation/program.json",
+    "fallback": "animation/fallback.json",
+    "preview_asset": "animation/preview.png"
+  },
+  "package_shell": {}
+}

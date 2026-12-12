@@ -139,27 +139,27 @@
  */
 
 [data-aipp-palette="celadon-tea"] {
-  --aipp-bg: #ebf3f4;
-  --aipp-surface: #f7fbfc;
-  --aipp-surface2: #dcebed;
-  --aipp-assistant-surface: #e6f2f4;
-  --aipp-surface3: #c8dfe2;
-  --aipp-text: #1a3038;
-  --aipp-text-dim: #3b5963;
-  --aipp-text-muted: #597780;
-  --aipp-border: #c2d9dd;
-  --aipp-border2: #94bcc3;
-  --aipp-accent: #277583;
-  --aipp-accent-hover: #1d5e6a;
-  --aipp-accent-glow: rgba(39,117,131,0.18);
-  --aipp-active: rgba(39,117,131,0.12);
+  --aipp-bg: #e2eef0;
+  --aipp-surface: #f3f8f9;
+  --aipp-surface2: #d5e6ea;
+  --aipp-assistant-surface: #dfeef1;
+  --aipp-surface3: #c0d9de;
+  --aipp-text: #152a32;
+  --aipp-text-dim: #34525d;
+  --aipp-text-muted: #4c6b75;
+  --aipp-border: #bdd6dc;
+  --aipp-border2: #8fb6c0;
+  --aipp-accent: #236d7c;
+  --aipp-accent-hover: #195663;
+  --aipp-accent-glow: rgba(35,109,124,0.18);
+  --aipp-active: rgba(35,109,124,0.12);
   --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
   --aipp-bottom-nav-blur: 2px;
   --aipp-bottom-nav-active: var(--aipp-accent-hover);
-  --aipp-danger: #c24153;
-  --aipp-success: #267a63;
-  --aipp-warning: #9e681c;
-  --aipp-info: #2d6ea3;
+  --aipp-danger: #bd3d4f;
+  --aipp-success: #237860;
+  --aipp-warning: #996418;
+  --aipp-info: #2a6b9e;
   --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --aipp-font-size: 13px;
@@ -310,6 +310,51 @@
   --aipp-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
   --aipp-shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06);
   --aipp-scrim: rgba(15, 23, 42, 0.34);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
+}
+
+/* GENERATED — do not edit. Source: shared/theme/themes/<id>/
+ * Regenerate: node shared/theme/generate-aipp-css.mjs
+ * Shared output: shared/css/
+ */
+
+[data-aipp-palette="default-dark"] {
+  --aipp-bg: #0e131c;
+  --aipp-surface: #141b27;
+  --aipp-surface2: #1b2433;
+  --aipp-assistant-surface: #17202e;
+  --aipp-surface3: #243044;
+  --aipp-text: #eef3fa;
+  --aipp-text-dim: #a8b7ce;
+  --aipp-text-muted: #8294b0;
+  --aipp-border: #263246;
+  --aipp-border2: #374863;
+  --aipp-accent: #5c98f2;
+  --aipp-accent-hover: #79acf6;
+  --aipp-accent-glow: rgba(92,152,242,0.22);
+  --aipp-active: rgba(92,152,242,0.16);
+  --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 24%, transparent);
+  --aipp-bottom-nav-blur: 2px;
+  --aipp-bottom-nav-active: var(--aipp-accent);
+  --aipp-danger: #f06575;
+  --aipp-success: #3cc27e;
+  --aipp-warning: #e2a84b;
+  --aipp-info: #5c98f2;
+  --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --aipp-font-size: 13px;
+  --aipp-font-size-sm: 11px;
+  --aipp-font-size-lg: 14px;
+  --aipp-radius: 10px;
+  --aipp-radius-sm: 6px;
+  --aipp-radius-lg: 14px;
+  --aipp-radius-pill: 999px;
+  --aipp-on-accent: #0e131c;
+  --aipp-on-danger: #0e131c;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
   --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 

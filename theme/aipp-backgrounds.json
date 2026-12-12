@@ -222,28 +222,28 @@
     {
       "id": "celadon-tea",
       "label": {
-        "en": "Rain-Cleared Celadon",
-        "zh": "天青茶席"
+        "en": "Celadon Misty Rain",
+        "zh": "天青烟雨"
       },
       "description": {
-        "en": "A Ru-ware celadon teacup steaming softly beneath willow blossoms by a misty river.",
-        "zh": "天青汝窑茶盏轻烟袅袅，枝头素花与远山薄雾相伴。"
+        "en": "Ru-ware ice-crackle teacup steaming quietly beneath misty Jiangnan hills and silver drizzle.",
+        "zh": "天青色等烟雨：远山黛瓦细雨微澜，汝窑开片茶盏轻烟袅袅。"
       },
       "builtin": true,
       "previewClass": "",
       "runtime": {
         "asset": "css/themes/celadon-tea/resources/background.jpg",
         "preview_asset": "css/themes/celadon-tea/resources/preview.png",
-        "opacity": 0.68,
-        "overlay": 0.05,
-        "focal_x": 0.62,
-        "focal_y": 0.56
+        "opacity": 0.74,
+        "overlay": 0.03,
+        "focal_x": 0.55,
+        "focal_y": 0.55
       },
       "package": {
-        "opacity": 0.68,
-        "overlay": 0.05,
-        "focal_x": 0.62,
-        "focal_y": 0.56
+        "opacity": 0.74,
+        "overlay": 0.03,
+        "focal_x": 0.55,
+        "focal_y": 0.55
       }
     },
     {
@@ -323,6 +323,33 @@
       "package": {
         "opacity": 0.56,
         "overlay": 0.02,
+        "focal_x": 0.5,
+        "focal_y": 0.5
+      }
+    },
+    {
+      "id": "default-dark",
+      "label": {
+        "en": "Obsidian Silk",
+        "zh": "玄墨流光"
+      },
+      "description": {
+        "en": "Minimalist matte obsidian-slate canvas framed by sculptural dark sapphire silk ribbons with platinum and champagne edge highlights.",
+        "zh": "极简深邃玄墨留白画布，四角轻抚深靛丝绸光带与浅香槟银边高光，沉稳专注。"
+      },
+      "builtin": true,
+      "previewClass": "",
+      "runtime": {
+        "asset": "css/themes/default-dark/resources/background.jpg",
+        "preview_asset": "css/themes/default-dark/resources/preview.png",
+        "opacity": 0.66,
+        "overlay": 0.1,
+        "focal_x": 0.5,
+        "focal_y": 0.5
+      },
+      "package": {
+        "opacity": 0.66,
+        "overlay": 0.1,
         "focal_x": 0.5,
         "focal_y": 0.5
       }

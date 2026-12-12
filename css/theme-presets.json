@@ -225,11 +225,11 @@
       "darkMode": false,
       "label": {
         "en": "Song Celadon",
-        "zh": "汝窑天青"
+        "zh": "天青烟雨"
       },
       "description": {
-        "en": "Rain-cleared sky-celadon porcelain warmth with rising tea mist and serene Song elegance.",
-        "zh": "雨过天青云破处，汝窑素盏浮轻烟，清雅专注的宋风茶室。"
+        "en": "Ru-ware sky-after-rain celadon waiting for misty Jiangnan drizzle, with curling warm tea vapor and fragrant aroma.",
+        "zh": "天青色等烟雨，汝窑冰裂茶盏茶气袅袅、茶香浮散的宋韵江南茶席。"
       },
       "atmosphere": "paper-soft",
       "fx": {
@@ -254,13 +254,57 @@
       },
       "previewAsset": "css/themes/celadon-tea/resources/preview.png",
       "preview": {
-        "bg": "#ebf3f4",
-        "surface": "#f7fbfc",
-        "surface2": "#dcebed",
-        "text": "#1a3038",
-        "textDim": "#3b5963",
-        "border": "#c2d9dd",
-        "accent": "#277583"
+        "bg": "#e2eef0",
+        "surface": "#f3f8f9",
+        "surface2": "#d5e6ea",
+        "text": "#152a32",
+        "textDim": "#34525d",
+        "border": "#bdd6dc",
+        "accent": "#236d7c"
+      }
+    },
+    {
+      "id": "default-dark",
+      "standard": true,
+      "darkMode": true,
+      "label": {
+        "en": "Ones Official Dark",
+        "zh": "官方深色"
+      },
+      "description": {
+        "en": "The formal flagship dark Ones theme: sculpted obsidian-slate surfaces, WCAG AAA ink contrast, and refined sapphire accents.",
+        "zh": "Ones 正式官方深色主题：沉稳玄墨丝绸界面、WCAG AAA 级阅读对比度与克制睿智的靛蓝点缀。"
+      },
+      "atmosphere": "soft-glow",
+      "fx": {
+        "glow": "off",
+        "motion": "full"
+      },
+      "chrome": {
+        "mode": "none"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "default-dark"
+      },
+      "bgAnimation": "official-dark-sheen",
+      "icon": {
+        "id": "default-dark",
+        "src": "css/themes/default-dark/resources/icon.png"
+      },
+      "presentation": {
+        "group": "dark",
+        "order": 5
+      },
+      "previewAsset": "css/themes/default-dark/resources/preview.png",
+      "preview": {
+        "bg": "#0e131c",
+        "surface": "#141b27",
+        "surface2": "#1b2433",
+        "text": "#eef3fa",
+        "textDim": "#a8b7ce",
+        "border": "#263246",
+        "accent": "#5c98f2"
       }
     },
     {

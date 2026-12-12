@@ -209,11 +209,11 @@
       "darkMode": false,
       "label": {
         "en": "Song Celadon",
-        "zh": "汝窑天青"
+        "zh": "天青烟雨"
       },
       "description": {
-        "en": "Rain-cleared sky-celadon porcelain warmth with rising tea mist and serene Song elegance.",
-        "zh": "雨过天青云破处，汝窑素盏浮轻烟，清雅专注的宋风茶室。"
+        "en": "Ru-ware sky-after-rain celadon waiting for misty Jiangnan drizzle, with curling warm tea vapor and fragrant aroma.",
+        "zh": "天青色等烟雨，汝窑冰裂茶盏茶气袅袅、茶香浮散的宋韵江南茶席。"
       },
       "atmosphere": "paper-soft",
       "fx": {
@@ -229,27 +229,27 @@
         "id": "celadon-tea",
         "src": "css/themes/celadon-tea/resources/icon.png"
       },
-      "bg": "#ebf3f4",
-      "surface": "#f7fbfc",
-      "surface2": "#dcebed",
-      "assistantSurface": "#e6f2f4",
-      "surface3": "#c8dfe2",
-      "text": "#1a3038",
-      "textDim": "#3b5963",
-      "textMuted": "#597780",
-      "border": "#c2d9dd",
-      "border2": "#94bcc3",
-      "accent": "#277583",
-      "accentHover": "#1d5e6a",
-      "accentGlow": "rgba(39,117,131,0.18)",
-      "active": "rgba(39,117,131,0.12)",
+      "bg": "#e2eef0",
+      "surface": "#f3f8f9",
+      "surface2": "#d5e6ea",
+      "assistantSurface": "#dfeef1",
+      "surface3": "#c0d9de",
+      "text": "#152a32",
+      "textDim": "#34525d",
+      "textMuted": "#4c6b75",
+      "border": "#bdd6dc",
+      "border2": "#8fb6c0",
+      "accent": "#236d7c",
+      "accentHover": "#195663",
+      "accentGlow": "rgba(35,109,124,0.18)",
+      "active": "rgba(35,109,124,0.12)",
       "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
       "bottomNavBlur": "2px",
       "bottomNavActive": "var(--aipp-accent-hover)",
-      "danger": "#c24153",
-      "success": "#267a63",
-      "warning": "#9e681c",
-      "info": "#2d6ea3",
+      "danger": "#bd3d4f",
+      "success": "#237860",
+      "warning": "#996418",
+      "info": "#2a6b9e",
       "radius": 10,
       "radiusSm": 6,
       "radiusLg": 14
@@ -407,6 +407,61 @@
       "success": "#1b7a4a",
       "warning": "#9e620d",
       "info": "#2558a8",
+      "radius": 10,
+      "radiusSm": 6,
+      "radiusLg": 14
+    },
+    "default-dark": {
+      "standard": true,
+      "presentation": {
+        "group": "dark",
+        "order": 5
+      },
+      "language": "en",
+      "darkMode": true,
+      "label": {
+        "en": "Ones Official Dark",
+        "zh": "官方深色"
+      },
+      "description": {
+        "en": "The formal flagship dark Ones theme: sculpted obsidian-slate surfaces, WCAG AAA ink contrast, and refined sapphire accents.",
+        "zh": "Ones 正式官方深色主题：沉稳玄墨丝绸界面、WCAG AAA 级阅读对比度与克制睿智的靛蓝点缀。"
+      },
+      "atmosphere": "soft-glow",
+      "fx": {
+        "glow": "off",
+        "motion": "full"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "default-dark"
+      },
+      "bgAnimation": "official-dark-sheen",
+      "icon": {
+        "id": "default-dark",
+        "src": "css/themes/default-dark/resources/icon.png"
+      },
+      "bg": "#0e131c",
+      "surface": "#141b27",
+      "surface2": "#1b2433",
+      "assistantSurface": "#17202e",
+      "surface3": "#243044",
+      "text": "#eef3fa",
+      "textDim": "#a8b7ce",
+      "textMuted": "#8294b0",
+      "border": "#263246",
+      "border2": "#374863",
+      "accent": "#5c98f2",
+      "accentHover": "#79acf6",
+      "accentGlow": "rgba(92,152,242,0.22)",
+      "active": "rgba(92,152,242,0.16)",
+      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 24%, transparent)",
+      "bottomNavBlur": "2px",
+      "bottomNavActive": "var(--aipp-accent)",
+      "danger": "#f06575",
+      "success": "#3cc27e",
+      "warning": "#e2a84b",
+      "info": "#5c98f2",
       "radius": 10,
       "radiusSm": 6,
       "radiusLg": 14

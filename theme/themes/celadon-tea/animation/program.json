@@ -1,92 +1,194 @@
 {
   "schema_version": 1,
-  "fps": 30,
-  "max_particles": 34,
+  "fps": 28,
+  "max_particles": 62,
   "layers": [
     {
-      "id": "sky_celadon_mist",
-      "blend": "screen",
-      "opacity": 0.34,
+      "id": "jiangnan_yanyu",
+      "blend": "source-over",
+      "opacity": 0.78,
       "nodes": [
         {
-          "id": "porcelain_haze",
+          "id": "yanyu_cloud_mist",
           "type": "magic_mist",
           "params": {
-            "x": 0.52,
-            "y": 0.32,
-            "radius": 230,
-            "orbit_radius": 200,
-            "blobs": 6,
-            "speed": 0.038,
-            "blur": 74,
-            "color": "rgba(218,240,244,0.38)",
-            "color_alt": "rgba(246,248,244,0.30)",
-            "intensity": 0.36
+            "x": 0.42,
+            "y": 0.24,
+            "radius": 260,
+            "orbit_radius": 210,
+            "blobs": 5,
+            "speed": 0.03,
+            "blur": 84,
+            "color": "rgba(196,226,232,0.34)",
+            "color_alt": "rgba(244,250,250,0.32)",
+            "intensity": 0.34
           }
         },
         {
-          "id": "rain_cleared_ribbon",
-          "type": "light_ribbon",
+          "id": "yanyu_drizzle",
+          "type": "particle_emitter",
           "params": {
-            "y": 0.26,
-            "amplitude": 0.03,
-            "wavelength": 0.65,
-            "speed": 0.032,
-            "phase": 0.6,
-            "width": 36,
-            "blur": 48,
-            "color": "rgba(182,222,228,0.26)",
-            "intensity": 0.24,
-            "packet_count": 0,
-            "packet_size": 1
+            "count": 24,
+            "shape": "line",
+            "align_direction": true,
+            "color": "rgba(84,142,154,0.24)",
+            "size_min": 2.2,
+            "size_max": 5.2,
+            "speed_min": 1.8,
+            "speed_max": 3.8,
+            "lifetime_min": 10,
+            "lifetime_max": 20,
+            "direction": 1.76,
+            "spread": 0.08
+          }
+        },
+        {
+          "id": "river_rain_ripples",
+          "type": "pulse_rings",
+          "params": {
+            "x": 0.28,
+            "y": 0.89,
+            "radius_min": 6,
+            "radius_max": 62,
+            "count": 4,
+            "speed": 0.13,
+            "flatten": 0.25,
+            "width": 1.1,
+            "blur": 3,
+            "color": "rgba(88,148,160,0.34)",
+            "color_alt": "rgba(255,255,255,0.52)",
+            "intensity": 0.72
           }
         }
       ]
     },
     {
-      "id": "tea_steam_and_blossoms",
+      "id": "tea_steam_plumes",
       "blend": "source-over",
-      "opacity": 0.74,
+      "opacity": 0.92,
       "nodes": [
         {
-          "id": "plum_petals",
-          "type": "petal_drift",
+          "id": "tea_vapor_primary",
+          "type": "sprite_overlay",
           "params": {
-            "count": 18,
-            "colors": [
-              "rgba(255,255,252,0.82)",
-              "rgba(206,232,235,0.72)",
-              "rgba(150,200,206,0.58)"
-            ],
-            "width_min": 3.6,
-            "width_max": 8.4,
-            "height_min": 2.2,
-            "height_max": 4.8,
-            "fall_speed_min": 0.16,
-            "fall_speed_max": 0.48,
-            "horizontal_drift": 0.22,
-            "sway": 0.44,
-            "sway_rate": 0.0005,
-            "spin": 0.014,
-            "opacity_min": 0.26,
-            "opacity_max": 0.68
+            "asset": "animation/assets/tea-vapor-a.png",
+            "x": 0.715,
+            "y": 0.11,
+            "width_min": 110,
+            "width_vw": 14.5,
+            "width_max": 280,
+            "opacity": 0.80,
+            "blend": "source-over",
+            "rotation_seconds": 0,
+            "drift_seconds": 13,
+            "breathe": 0.14,
+            "rotation_amplitude": 0.08,
+            "sway_x": 16,
+            "sway_y": -18
           }
         },
         {
-          "id": "rising_tea_mist",
+          "id": "tea_vapor_secondary",
+          "type": "sprite_overlay",
+          "params": {
+            "asset": "animation/assets/tea-vapor-b.png",
+            "x": 0.735,
+            "y": 0.15,
+            "width_min": 96,
+            "width_vw": 13,
+            "width_max": 250,
+            "opacity": 0.64,
+            "blend": "source-over",
+            "rotation_seconds": 0,
+            "drift_seconds": 18,
+            "breathe": 0.16,
+            "rotation_amplitude": -0.09,
+            "sway_x": -14,
+            "sway_y": -22
+          }
+        }
+      ]
+    },
+    {
+      "id": "tea_aroma_drift",
+      "blend": "source-over",
+      "opacity": 0.84,
+      "nodes": [
+        {
+          "id": "aroma_breeze_pointer",
+          "type": "pointer_field",
+          "params": {
+            "radius": 0.24,
+            "strength": -0.55,
+            "swirl": 1.5
+          }
+        },
+        {
+          "id": "tea_fragrance_ribbon_a",
+          "type": "light_ribbon",
+          "params": {
+            "y": 0.36,
+            "amplitude": 0.055,
+            "wavelength": 0.75,
+            "speed": 0.042,
+            "phase": 0.4,
+            "width": 28,
+            "blur": 46,
+            "color": "rgba(255,255,252,0.48)",
+            "intensity": 0.34,
+            "packet_count": 0,
+            "packet_size": 1
+          }
+        },
+        {
+          "id": "tea_fragrance_ribbon_b",
+          "type": "light_ribbon",
+          "params": {
+            "y": 0.52,
+            "amplitude": 0.045,
+            "wavelength": 0.92,
+            "speed": -0.034,
+            "phase": 2.1,
+            "width": 22,
+            "blur": 40,
+            "color": "rgba(208,236,226,0.38)",
+            "intensity": 0.28,
+            "packet_count": 0,
+            "packet_size": 1
+          }
+        },
+        {
+          "id": "rising_tea_puffs",
+          "type": "particle_emitter",
+          "params": {
+            "count": 22,
+            "shape": "petal",
+            "color": "rgba(255,255,252,0.58)",
+            "size_min": 4.0,
+            "size_max": 11.0,
+            "speed_min": 0.9,
+            "speed_max": 2.6,
+            "lifetime_min": 14,
+            "lifetime_max": 26,
+            "direction": -1.57,
+            "spread": 0.48
+          }
+        },
+        {
+          "id": "tea_aroma_notes",
           "type": "particle_emitter",
           "params": {
             "count": 16,
             "shape": "circle",
-            "color": "rgba(255,255,255,0.54)",
-            "size_min": 1.6,
-            "size_max": 4.0,
-            "speed_min": 1.5,
-            "speed_max": 4.8,
-            "lifetime_min": 12,
-            "lifetime_max": 24,
-            "direction": -1.57,
-            "spread": 0.42
+            "color": "rgba(110,174,172,0.36)",
+            "size_min": 1.5,
+            "size_max": 3.6,
+            "speed_min": 1.1,
+            "speed_max": 2.9,
+            "lifetime_min": 14,
+            "lifetime_max": 28,
+            "direction": -1.48,
+            "spread": 0.56
           }
         }
       ]
