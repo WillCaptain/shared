@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "fps": 20,
+  "max_particles": 18,
+  "layers": [
+    {
+      "id": "gentle_bamboo_breeze",
+      "blend": "source-over",
+      "opacity": 0.28,
+      "nodes": [
+        {
+          "id": "gentle_bamboo_leaves",
+          "type": "particle_emitter",
+          "params": {
+            "count": 18,
+            "shape": "petal",
+            "color": "rgba(52,152,92,0.62)",
+            "size_min": 2.5,
+            "size_max": 6.2,
+            "speed_min": 1.0,
+            "speed_max": 4.5,
+            "lifetime_min": 12,
+            "lifetime_max": 24,
+            "direction": 1.57,
+            "spread": 0.28
+          }
+        }
+      ]
+    }
+  ]
+}

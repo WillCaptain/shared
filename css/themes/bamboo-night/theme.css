@@ -1,0 +1,46 @@
+/* GENERATED — do not edit. Source: shared/theme/themes/<id>/
+ * Regenerate: node shared/theme/generate-aipp-css.mjs
+ * Shared output: shared/css/
+ */
+
+[data-aipp-palette="bamboo-night"] {
+  --aipp-bg: #091410;
+  --aipp-surface: #10201a;
+  --aipp-surface2: #172c24;
+  --aipp-assistant-surface: #13261f;
+  --aipp-surface3: #213b30;
+  --aipp-text: #e8f5ee;
+  --aipp-text-dim: #a6c7b6;
+  --aipp-text-muted: #749987;
+  --aipp-border: #234034;
+  --aipp-border2: #366350;
+  --aipp-accent: #44c882;
+  --aipp-accent-hover: #64dc9c;
+  --aipp-accent-glow: rgba(68,200,130,0.24);
+  --aipp-active: rgba(68,200,130,0.16);
+  --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
+  --aipp-bottom-nav-blur: 2px;
+  --aipp-bottom-nav-active: var(--aipp-accent-hover);
+  --aipp-danger: #f06a78;
+  --aipp-success: #44c882;
+  --aipp-warning: #e2be62;
+  --aipp-info: #5cc2d6;
+  --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --aipp-font-size: 13px;
+  --aipp-font-size-sm: 11px;
+  --aipp-font-size-lg: 14px;
+  --aipp-radius: 10px;
+  --aipp-radius-sm: 6px;
+  --aipp-radius-lg: 14px;
+  --aipp-radius-pill: 999px;
+  --aipp-on-accent: #091410;
+  --aipp-on-danger: #091410;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
+}
+
+[data-aipp-palette="bamboo-night"] { color-scheme: dark; }

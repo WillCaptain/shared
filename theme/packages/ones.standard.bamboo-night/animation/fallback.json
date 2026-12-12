@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "fps": 15,
+  "max_particles": 16,
+  "layers": [
+    {
+      "id": "calm_fireflies",
+      "blend": "lighter",
+      "opacity": 0.36,
+      "nodes": [
+        {
+          "id": "calm_fireflies_stars",
+          "type": "starfield",
+          "params": {
+            "count": 16,
+            "speed": 0.3,
+            "size_min": 1.1,
+            "size_max": 2.4,
+            "color": "rgba(184,244,162,0.72)",
+            "twinkle": 0.55
+          }
+        }
+      ]
+    }
+  ]
+}

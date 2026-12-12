@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "bamboo-night",
+  "standard": true,
+  "package_id": "ones.standard.bamboo-night",
+  "version": "1.0.0",
+  "preset": {
+    "standard": true,
+    "presentation": { "group": "dark", "order": 40 },
+    "language": "zh",
+    "darkMode": true,
+    "label": {
+      "en": "Moonlit Bamboo",
+      "zh": "月夜竹影"
+    },
+    "description": {
+      "en": "Quiet pine-obsidian night beneath a jade crescent moon, with fireflies and a resting panda.",
+      "zh": "松墨月夜，萤火点点拂过青竹，熊猫倚石静享安然时光。"
+    },
+    "atmosphere": "soft-glow",
+    "fx": {
+      "glow": "soft",
+      "motion": "full"
+    },
+    "background": {
+      "kind": "preset",
+      "id": "bamboo-night"
+    },
+    "bgAnimation": "moonlit-fireflies",
+    "icon": {
+      "id": "bamboo-night",
+      "src": "css/themes/bamboo-night/resources/icon.png"
+    },
+    "bg": "#091410",
+    "surface": "#10201a",
+    "surface2": "#172c24",
+    "assistantSurface": "#13261f",
+    "surface3": "#213b30",
+    "text": "#e8f5ee",
+    "textDim": "#a6c7b6",
+    "textMuted": "#749987",
+    "border": "#234034",
+    "border2": "#366350",
+    "accent": "#44c882",
+    "accentHover": "#64dc9c",
+    "accentGlow": "rgba(68,200,130,0.24)",
+    "active": "rgba(68,200,130,0.16)",
+    "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
+    "bottomNavBlur": "2px",
+    "bottomNavActive": "var(--aipp-accent-hover)",
+    "danger": "#f06a78",
+    "success": "#44c882",
+    "warning": "#e2be62",
+    "info": "#5cc2d6",
+    "radius": 10,
+    "radiusSm": 6,
+    "radiusLg": 14
+  },
+  "resources": {
+    "background": "resources/background.jpg",
+    "icon": "resources/icon.png",
+    "preview": "resources/preview.png"
+  },
+  "background": {
+    "label": {
+      "en": "Moonlit Bamboo Grove",
+      "zh": "月夜竹林"
+    },
+    "description": {
+      "en": "Nocturnal ink-wash bamboo grove lit by a silver-jade crescent moon and soft fireflies.",
+      "zh": "银月青竹与林间微萤相映，静谧松墨夜色中的悠然熊猫。"
+    },
+    "opacity": 0.74,
+    "overlay": 0.14,
+    "focal_x": 0.56,
+    "focal_y": 0.54
+  },
+  "animation": {
+    "id": "moonlit-fireflies",
+    "label": {
+      "en": "Moonlit Fireflies",
+      "zh": "竹林萤火"
+    },
+    "description": {
+      "en": "Gentle jade fireflies twinkle through nocturnal mist and softly drifting bamboo leaves.",
+      "zh": "柔绿萤火在夜雾与轻拂的竹叶间缓缓闪烁。"
+    },
+    "opacity": 0.82,
+    "preview": {
+      "from": "#091410",
+      "to": "#172c24",
+      "left": "rgba(68,200,130,0.42)",
+      "right": "rgba(184,244,162,0.36)",
+      "focus_y": 0.42
+    },
+    "program": "animation/program.json",
+    "fallback": "animation/fallback.json",
+    "preview_asset": "animation/preview.png"
+  },
+  "package_shell": {
+    "chrome": {
+      "mode": "luminous-lines",
+      "line": "#44c882",
+      "lineAlt": "#b7e4c7",
+      "glow": "rgba(68,200,130,0.22)",
+      "glowAlt": "rgba(183,228,199,0.16)"
+    }
+  }
+}

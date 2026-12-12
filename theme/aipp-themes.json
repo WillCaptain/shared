@@ -93,6 +93,61 @@
       "radiusSm": 2,
       "radiusLg": 7
     },
+    "bamboo-night": {
+      "standard": true,
+      "presentation": {
+        "group": "dark",
+        "order": 40
+      },
+      "language": "zh",
+      "darkMode": true,
+      "label": {
+        "en": "Moonlit Bamboo",
+        "zh": "月夜竹影"
+      },
+      "description": {
+        "en": "Quiet pine-obsidian night beneath a jade crescent moon, with fireflies and a resting panda.",
+        "zh": "松墨月夜，萤火点点拂过青竹，熊猫倚石静享安然时光。"
+      },
+      "atmosphere": "soft-glow",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "bamboo-night"
+      },
+      "bgAnimation": "moonlit-fireflies",
+      "icon": {
+        "id": "bamboo-night",
+        "src": "css/themes/bamboo-night/resources/icon.png"
+      },
+      "bg": "#091410",
+      "surface": "#10201a",
+      "surface2": "#172c24",
+      "assistantSurface": "#13261f",
+      "surface3": "#213b30",
+      "text": "#e8f5ee",
+      "textDim": "#a6c7b6",
+      "textMuted": "#749987",
+      "border": "#234034",
+      "border2": "#366350",
+      "accent": "#44c882",
+      "accentHover": "#64dc9c",
+      "accentGlow": "rgba(68,200,130,0.24)",
+      "active": "rgba(68,200,130,0.16)",
+      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
+      "bottomNavBlur": "2px",
+      "bottomNavActive": "var(--aipp-accent-hover)",
+      "danger": "#f06a78",
+      "success": "#44c882",
+      "warning": "#e2be62",
+      "info": "#5cc2d6",
+      "radius": 10,
+      "radiusSm": 6,
+      "radiusLg": 14
+    },
     "catppuccin-mocha": {
       "standard": true,
       "presentation": {
@@ -143,6 +198,61 @@
       "success": "#a6e3a1",
       "warning": "#f9e2af",
       "info": "#89b4fa"
+    },
+    "celadon-tea": {
+      "standard": true,
+      "presentation": {
+        "group": "light",
+        "order": 50
+      },
+      "language": "zh",
+      "darkMode": false,
+      "label": {
+        "en": "Song Celadon",
+        "zh": "汝窑天青"
+      },
+      "description": {
+        "en": "Rain-cleared sky-celadon porcelain warmth with rising tea mist and serene Song elegance.",
+        "zh": "雨过天青云破处，汝窑素盏浮轻烟，清雅专注的宋风茶室。"
+      },
+      "atmosphere": "paper-soft",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "celadon-tea"
+      },
+      "bgAnimation": "celadon-tea-mist",
+      "icon": {
+        "id": "celadon-tea",
+        "src": "css/themes/celadon-tea/resources/icon.png"
+      },
+      "bg": "#ebf3f4",
+      "surface": "#f7fbfc",
+      "surface2": "#dcebed",
+      "assistantSurface": "#e6f2f4",
+      "surface3": "#c8dfe2",
+      "text": "#1a3038",
+      "textDim": "#3b5963",
+      "textMuted": "#597780",
+      "border": "#c2d9dd",
+      "border2": "#94bcc3",
+      "accent": "#277583",
+      "accentHover": "#1d5e6a",
+      "accentGlow": "rgba(39,117,131,0.18)",
+      "active": "rgba(39,117,131,0.12)",
+      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
+      "bottomNavBlur": "2px",
+      "bottomNavActive": "var(--aipp-accent-hover)",
+      "danger": "#c24153",
+      "success": "#267a63",
+      "warning": "#9e681c",
+      "info": "#2d6ea3",
+      "radius": 10,
+      "radiusSm": 6,
+      "radiusLg": 14
     },
     "crimson-sage": {
       "standard": true,
@@ -451,6 +561,61 @@
       "radius": 6,
       "radiusSm": 4,
       "radiusLg": 8
+    },
+    "panda": {
+      "standard": true,
+      "presentation": {
+        "group": "light",
+        "order": 40
+      },
+      "language": "zh",
+      "darkMode": false,
+      "label": {
+        "en": "Bamboo Panda",
+        "zh": "翠竹熊猫"
+      },
+      "description": {
+        "en": "Fast-growing bamboo shoots in sunlit jade mist, where a relaxed panda savors the moment.",
+        "zh": "翠竹节节拔高如 Once 疾长，熊猫悠然食竹，自在享受好时光。"
+      },
+      "atmosphere": "soft-glow",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "panda"
+      },
+      "bgAnimation": "bamboo-breeze",
+      "icon": {
+        "id": "panda",
+        "src": "css/themes/panda/resources/icon.png"
+      },
+      "bg": "#f0f7f1",
+      "surface": "#f9fdf9",
+      "surface2": "#e2efe5",
+      "assistantSurface": "#ebf5ed",
+      "surface3": "#cfe3d4",
+      "text": "#1b2e22",
+      "textDim": "#3b5645",
+      "textMuted": "#587562",
+      "border": "#c8decd",
+      "border2": "#9ec2a8",
+      "accent": "#267d4c",
+      "accentHover": "#1e663d",
+      "accentGlow": "rgba(38,125,76,0.18)",
+      "active": "rgba(38,125,76,0.13)",
+      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
+      "bottomNavBlur": "2px",
+      "bottomNavActive": "var(--aipp-accent-hover)",
+      "danger": "#c93b4b",
+      "success": "#1f7a4c",
+      "warning": "#a66312",
+      "info": "#2b6f8a",
+      "radius": 10,
+      "radiusSm": 6,
+      "radiusLg": 14
     },
     "rose-pine-dawn": {
       "standard": true,

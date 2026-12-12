@@ -222,6 +222,127 @@
       }
     },
     {
+      "id": "moonlit-fireflies",
+      "label": {
+        "en": "Moonlit Fireflies",
+        "zh": "竹林萤火"
+      },
+      "description": {
+        "en": "Gentle jade fireflies twinkle through nocturnal mist and softly drifting bamboo leaves.",
+        "zh": "柔绿萤火在夜雾与轻拂的竹叶间缓缓闪烁。"
+      },
+      "builtin": true,
+      "opacity": 0.82,
+      "previewClass": "",
+      "previewAsset": "css/themes/bamboo-night/animation/preview.png",
+      "preview": {
+        "from": "#091410",
+        "to": "#172c24",
+        "left": "rgba(68,200,130,0.42)",
+        "right": "rgba(184,244,162,0.36)",
+        "focus_y": 0.42
+      },
+      "program": {
+        "schema_version": 1,
+        "fps": 30,
+        "max_particles": 60,
+        "layers": [
+          {
+            "id": "moonlit_mist",
+            "blend": "screen",
+            "opacity": 0.28,
+            "nodes": [
+              {
+                "id": "silver_jade_haze",
+                "type": "magic_mist",
+                "params": {
+                  "x": 0.36,
+                  "y": 0.26,
+                  "radius": 230,
+                  "orbit_radius": 180,
+                  "blobs": 5,
+                  "speed": 0.035,
+                  "blur": 72,
+                  "color": "rgba(116,214,168,0.22)",
+                  "color_alt": "rgba(196,232,214,0.16)",
+                  "intensity": 0.34
+                }
+              }
+            ]
+          },
+          {
+            "id": "fireflies_and_leaves",
+            "blend": "lighter",
+            "opacity": 0.82,
+            "nodes": [
+              {
+                "id": "bamboo_fireflies",
+                "type": "starfield",
+                "params": {
+                  "count": 42,
+                  "speed": 0.9,
+                  "size_min": 1.2,
+                  "size_max": 3.1,
+                  "color": "rgba(184,244,162,0.84)",
+                  "twinkle": 0.92
+                }
+              },
+              {
+                "id": "night_bamboo_leaves",
+                "type": "petal_drift",
+                "params": {
+                  "count": 18,
+                  "colors": [
+                    "rgba(68,200,130,0.44)",
+                    "rgba(130,218,172,0.36)",
+                    "rgba(42,146,96,0.42)"
+                  ],
+                  "width_min": 5.2,
+                  "width_max": 12,
+                  "height_min": 1.5,
+                  "height_max": 3,
+                  "fall_speed_min": 0.14,
+                  "fall_speed_max": 0.42,
+                  "horizontal_drift": 0.2,
+                  "sway": 0.42,
+                  "sway_rate": 0.00048,
+                  "spin": 0.014,
+                  "opacity_min": 0.18,
+                  "opacity_max": 0.52
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fallback": {
+        "schema_version": 1,
+        "fps": 15,
+        "max_particles": 16,
+        "layers": [
+          {
+            "id": "calm_fireflies",
+            "blend": "lighter",
+            "opacity": 0.36,
+            "nodes": [
+              {
+                "id": "calm_fireflies_stars",
+                "type": "starfield",
+                "params": {
+                  "count": 16,
+                  "speed": 0.3,
+                  "size_min": 1.1,
+                  "size_max": 2.4,
+                  "color": "rgba(184,244,162,0.72)",
+                  "twinkle": 0.55
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "aurora-drift",
       "label": {
         "en": "Aurora Drift",
@@ -318,6 +439,154 @@
         ],
         "max_particles": 0,
         "schema_version": 1
+      }
+    },
+    {
+      "id": "celadon-tea-mist",
+      "label": {
+        "en": "Celadon Tea Mist",
+        "zh": "天青茶烟"
+      },
+      "description": {
+        "en": "Warm silk-porcelain haze, rising tea vapor, and pale winter-plum petals drifting calmly.",
+        "zh": "轻盈茶烟缓缓升腾，素白花瓣在雨后天青薄雾中静静飘落。"
+      },
+      "builtin": true,
+      "opacity": 0.76,
+      "previewClass": "",
+      "previewAsset": "css/themes/celadon-tea/animation/preview.png",
+      "preview": {
+        "from": "#ebf3f4",
+        "to": "#d2e6e9",
+        "left": "rgba(39,117,131,0.28)",
+        "right": "rgba(182,220,226,0.40)",
+        "focus_y": 0.44
+      },
+      "program": {
+        "schema_version": 1,
+        "fps": 30,
+        "max_particles": 42,
+        "layers": [
+          {
+            "id": "sky_celadon_mist",
+            "blend": "screen",
+            "opacity": 0.34,
+            "nodes": [
+              {
+                "id": "porcelain_haze",
+                "type": "magic_mist",
+                "params": {
+                  "x": 0.52,
+                  "y": 0.32,
+                  "radius": 230,
+                  "orbit_radius": 200,
+                  "blobs": 6,
+                  "speed": 0.038,
+                  "blur": 74,
+                  "color": "rgba(218,240,244,0.38)",
+                  "color_alt": "rgba(246,248,244,0.30)",
+                  "intensity": 0.36
+                }
+              },
+              {
+                "id": "rain_cleared_ribbon",
+                "type": "light_ribbon",
+                "params": {
+                  "y": 0.26,
+                  "amplitude": 0.03,
+                  "wavelength": 0.65,
+                  "speed": 0.032,
+                  "phase": 0.6,
+                  "width": 36,
+                  "blur": 48,
+                  "color": "rgba(182,222,228,0.26)",
+                  "intensity": 0.24,
+                  "packet_count": 0,
+                  "packet_size": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "tea_steam_and_blossoms",
+            "blend": "source-over",
+            "opacity": 0.74,
+            "nodes": [
+              {
+                "id": "plum_petals",
+                "type": "petal_drift",
+                "params": {
+                  "count": 22,
+                  "colors": [
+                    "rgba(255,255,252,0.82)",
+                    "rgba(206,232,235,0.72)",
+                    "rgba(150,200,206,0.58)"
+                  ],
+                  "width_min": 3.6,
+                  "width_max": 8.4,
+                  "height_min": 2.2,
+                  "height_max": 4.8,
+                  "fall_speed_min": 0.16,
+                  "fall_speed_max": 0.48,
+                  "horizontal_drift": 0.22,
+                  "sway": 0.44,
+                  "sway_rate": 0.0005,
+                  "spin": 0.014,
+                  "opacity_min": 0.26,
+                  "opacity_max": 0.68
+                }
+              },
+              {
+                "id": "rising_tea_mist",
+                "type": "particle_emitter",
+                "params": {
+                  "count": 20,
+                  "shape": "circle",
+                  "color": "rgba(255,255,255,0.54)",
+                  "size_min": 1.6,
+                  "size_max": 4,
+                  "speed_min": 1.5,
+                  "speed_max": 4.8,
+                  "lifetime_min": 12,
+                  "lifetime_max": 24,
+                  "direction": -1.57,
+                  "spread": 0.42
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fallback": {
+        "schema_version": 1,
+        "fps": 18,
+        "max_particles": 14,
+        "layers": [
+          {
+            "id": "gentle_tea_mist",
+            "blend": "source-over",
+            "opacity": 0.26,
+            "nodes": [
+              {
+                "id": "gentle_tea_motes",
+                "type": "particle_emitter",
+                "params": {
+                  "count": 14,
+                  "shape": "circle",
+                  "color": "rgba(150,200,206,0.58)",
+                  "size_min": 2,
+                  "size_max": 4.5,
+                  "speed_min": 0.8,
+                  "speed_max": 3,
+                  "lifetime_min": 14,
+                  "lifetime_max": 26,
+                  "direction": -1.57,
+                  "spread": 0.35
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1108,6 +1377,155 @@
         ],
         "max_particles": 0,
         "schema_version": 1
+      }
+    },
+    {
+      "id": "bamboo-breeze",
+      "label": {
+        "en": "Bamboo Breeze",
+        "zh": "竹叶轻风"
+      },
+      "description": {
+        "en": "Slender jade bamboo leaves drift gently through sunlit morning mist and rising dew motes.",
+        "zh": "细长竹叶随晨风轻舞，点点生机露光缓缓上升。"
+      },
+      "builtin": true,
+      "opacity": 0.82,
+      "previewClass": "",
+      "previewAsset": "css/themes/panda/animation/preview.png",
+      "preview": {
+        "from": "#f0f7f1",
+        "to": "#d8ecdc",
+        "left": "rgba(38,125,76,0.36)",
+        "right": "rgba(148,214,132,0.34)",
+        "focus_y": 0.45
+      },
+      "program": {
+        "schema_version": 1,
+        "fps": 30,
+        "max_particles": 60,
+        "layers": [
+          {
+            "id": "bamboo_sun_mist",
+            "blend": "screen",
+            "opacity": 0.32,
+            "nodes": [
+              {
+                "id": "sunlit_canopy_mist",
+                "type": "magic_mist",
+                "params": {
+                  "x": 0.48,
+                  "y": 0.28,
+                  "radius": 220,
+                  "orbit_radius": 200,
+                  "blobs": 6,
+                  "speed": 0.04,
+                  "blur": 68,
+                  "color": "rgba(186,232,188,0.34)",
+                  "color_alt": "rgba(246,241,206,0.30)",
+                  "intensity": 0.36
+                }
+              },
+              {
+                "id": "morning_sunbeam",
+                "type": "light_ribbon",
+                "params": {
+                  "y": 0.24,
+                  "amplitude": 0.032,
+                  "wavelength": 0.68,
+                  "speed": 0.035,
+                  "phase": 0.4,
+                  "width": 32,
+                  "blur": 44,
+                  "color": "rgba(218,242,196,0.26)",
+                  "intensity": 0.24,
+                  "packet_count": 0,
+                  "packet_size": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "bamboo_leaves_drift",
+            "blend": "source-over",
+            "opacity": 0.84,
+            "nodes": [
+              {
+                "id": "bamboo_leaf_flutter",
+                "type": "petal_drift",
+                "params": {
+                  "count": 34,
+                  "colors": [
+                    "rgba(52,152,92,0.72)",
+                    "rgba(98,184,116,0.68)",
+                    "rgba(38,125,76,0.62)",
+                    "rgba(154,212,146,0.64)"
+                  ],
+                  "width_min": 5.5,
+                  "width_max": 13.5,
+                  "height_min": 1.6,
+                  "height_max": 3.4,
+                  "fall_speed_min": 0.18,
+                  "fall_speed_max": 0.58,
+                  "horizontal_drift": 0.26,
+                  "sway": 0.52,
+                  "sway_rate": 0.00055,
+                  "spin": 0.018,
+                  "opacity_min": 0.24,
+                  "opacity_max": 0.68
+                }
+              },
+              {
+                "id": "rising_growth_motes",
+                "type": "particle_emitter",
+                "params": {
+                  "count": 26,
+                  "shape": "circle",
+                  "color": "rgba(148,214,132,0.56)",
+                  "size_min": 1.4,
+                  "size_max": 3.2,
+                  "speed_min": 2.2,
+                  "speed_max": 6.5,
+                  "lifetime_min": 10,
+                  "lifetime_max": 22,
+                  "direction": -1.57,
+                  "spread": 0.35
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fallback": {
+        "schema_version": 1,
+        "fps": 20,
+        "max_particles": 18,
+        "layers": [
+          {
+            "id": "gentle_bamboo_breeze",
+            "blend": "source-over",
+            "opacity": 0.28,
+            "nodes": [
+              {
+                "id": "gentle_bamboo_leaves",
+                "type": "particle_emitter",
+                "params": {
+                  "count": 18,
+                  "shape": "petal",
+                  "color": "rgba(52,152,92,0.62)",
+                  "size_min": 2.5,
+                  "size_max": 6.2,
+                  "speed_min": 1,
+                  "speed_max": 4.5,
+                  "lifetime_min": 12,
+                  "lifetime_max": 24,
+                  "direction": 1.57,
+                  "spread": 0.28
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {

@@ -131,6 +131,94 @@
       }
     },
     {
+      "id": "panda",
+      "standard": true,
+      "darkMode": false,
+      "label": {
+        "en": "Bamboo Panda",
+        "zh": "翠竹熊猫"
+      },
+      "description": {
+        "en": "Fast-growing bamboo shoots in sunlit jade mist, where a relaxed panda savors the moment.",
+        "zh": "翠竹节节拔高如 Once 疾长，熊猫悠然食竹，自在享受好时光。"
+      },
+      "atmosphere": "soft-glow",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "chrome": {
+        "mode": "none"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "panda"
+      },
+      "bgAnimation": "bamboo-breeze",
+      "icon": {
+        "id": "panda",
+        "src": "css/themes/panda/resources/icon.png"
+      },
+      "presentation": {
+        "group": "light",
+        "order": 40
+      },
+      "previewAsset": "css/themes/panda/resources/preview.png",
+      "preview": {
+        "bg": "#f0f7f1",
+        "surface": "#f9fdf9",
+        "surface2": "#e2efe5",
+        "text": "#1b2e22",
+        "textDim": "#3b5645",
+        "border": "#c8decd",
+        "accent": "#267d4c"
+      }
+    },
+    {
+      "id": "celadon-tea",
+      "standard": true,
+      "darkMode": false,
+      "label": {
+        "en": "Song Celadon",
+        "zh": "汝窑天青"
+      },
+      "description": {
+        "en": "Rain-cleared sky-celadon porcelain warmth with rising tea mist and serene Song elegance.",
+        "zh": "雨过天青云破处，汝窑素盏浮轻烟，清雅专注的宋风茶室。"
+      },
+      "atmosphere": "paper-soft",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "chrome": {
+        "mode": "none"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "celadon-tea"
+      },
+      "bgAnimation": "celadon-tea-mist",
+      "icon": {
+        "id": "celadon-tea",
+        "src": "css/themes/celadon-tea/resources/icon.png"
+      },
+      "presentation": {
+        "group": "light",
+        "order": 50
+      },
+      "previewAsset": "css/themes/celadon-tea/resources/preview.png",
+      "preview": {
+        "bg": "#ebf3f4",
+        "surface": "#f7fbfc",
+        "surface2": "#dcebed",
+        "text": "#1a3038",
+        "textDim": "#3b5963",
+        "border": "#c2d9dd",
+        "accent": "#277583"
+      }
+    },
+    {
       "id": "dark",
       "standard": true,
       "darkMode": true,
@@ -257,6 +345,50 @@
         "textDim": "#7FB9BA",
         "border": "#0D5964",
         "accent": "#35F2E4"
+      }
+    },
+    {
+      "id": "bamboo-night",
+      "standard": true,
+      "darkMode": true,
+      "label": {
+        "en": "Moonlit Bamboo",
+        "zh": "月夜竹影"
+      },
+      "description": {
+        "en": "Quiet pine-obsidian night beneath a jade crescent moon, with fireflies and a resting panda.",
+        "zh": "松墨月夜，萤火点点拂过青竹，熊猫倚石静享安然时光。"
+      },
+      "atmosphere": "soft-glow",
+      "fx": {
+        "glow": "soft",
+        "motion": "full"
+      },
+      "chrome": {
+        "mode": "none"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "bamboo-night"
+      },
+      "bgAnimation": "moonlit-fireflies",
+      "icon": {
+        "id": "bamboo-night",
+        "src": "css/themes/bamboo-night/resources/icon.png"
+      },
+      "presentation": {
+        "group": "dark",
+        "order": 40
+      },
+      "previewAsset": "css/themes/bamboo-night/resources/preview.png",
+      "preview": {
+        "bg": "#091410",
+        "surface": "#10201a",
+        "surface2": "#172c24",
+        "text": "#e8f5ee",
+        "textDim": "#a6c7b6",
+        "border": "#234034",
+        "accent": "#44c882"
       }
     },
     {

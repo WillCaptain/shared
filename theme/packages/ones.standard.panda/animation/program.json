@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "fps": 30,
+  "max_particles": 60,
+  "layers": [
+    {
+      "id": "bamboo_sun_mist",
+      "blend": "screen",
+      "opacity": 0.32,
+      "nodes": [
+        {
+          "id": "sunlit_canopy_mist",
+          "type": "magic_mist",
+          "params": {
+            "x": 0.48,
+            "y": 0.28,
+            "radius": 220,
+            "orbit_radius": 200,
+            "blobs": 6,
+            "speed": 0.04,
+            "blur": 68,
+            "color": "rgba(186,232,188,0.34)",
+            "color_alt": "rgba(246,241,206,0.30)",
+            "intensity": 0.36
+          }
+        },
+        {
+          "id": "morning_sunbeam",
+          "type": "light_ribbon",
+          "params": {
+            "y": 0.24,
+            "amplitude": 0.032,
+            "wavelength": 0.68,
+            "speed": 0.035,
+            "phase": 0.4,
+            "width": 32,
+            "blur": 44,
+            "color": "rgba(218,242,196,0.26)",
+            "intensity": 0.24,
+            "packet_count": 0,
+            "packet_size": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bamboo_leaves_drift",
+      "blend": "source-over",
+      "opacity": 0.84,
+      "nodes": [
+        {
+          "id": "bamboo_leaf_flutter",
+          "type": "petal_drift",
+          "params": {
+            "count": 34,
+            "colors": [
+              "rgba(52,152,92,0.72)",
+              "rgba(98,184,116,0.68)",
+              "rgba(38,125,76,0.62)",
+              "rgba(154,212,146,0.64)"
+            ],
+            "width_min": 5.5,
+            "width_max": 13.5,
+            "height_min": 1.6,
+            "height_max": 3.4,
+            "fall_speed_min": 0.18,
+            "fall_speed_max": 0.58,
+            "horizontal_drift": 0.26,
+            "sway": 0.52,
+            "sway_rate": 0.00055,
+            "spin": 0.018,
+            "opacity_min": 0.24,
+            "opacity_max": 0.68
+          }
+        },
+        {
+          "id": "rising_growth_motes",
+          "type": "particle_emitter",
+          "params": {
+            "count": 26,
+            "shape": "circle",
+            "color": "rgba(148,214,132,0.56)",
+            "size_min": 1.4,
+            "size_max": 3.2,
+            "speed_min": 2.2,
+            "speed_max": 6.5,
+            "lifetime_min": 10,
+            "lifetime_max": 22,
+            "direction": -1.57,
+            "spread": 0.35
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "fps": 30,
+  "max_particles": 42,
+  "layers": [
+    {
+      "id": "sky_celadon_mist",
+      "blend": "screen",
+      "opacity": 0.34,
+      "nodes": [
+        {
+          "id": "porcelain_haze",
+          "type": "magic_mist",
+          "params": {
+            "x": 0.52,
+            "y": 0.32,
+            "radius": 230,
+            "orbit_radius": 200,
+            "blobs": 6,
+            "speed": 0.038,
+            "blur": 74,
+            "color": "rgba(218,240,244,0.38)",
+            "color_alt": "rgba(246,248,244,0.30)",
+            "intensity": 0.36
+          }
+        },
+        {
+          "id": "rain_cleared_ribbon",
+          "type": "light_ribbon",
+          "params": {
+            "y": 0.26,
+            "amplitude": 0.03,
+            "wavelength": 0.65,
+            "speed": 0.032,
+            "phase": 0.6,
+            "width": 36,
+            "blur": 48,
+            "color": "rgba(182,222,228,0.26)",
+            "intensity": 0.24,
+            "packet_count": 0,
+            "packet_size": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tea_steam_and_blossoms",
+      "blend": "source-over",
+      "opacity": 0.74,
+      "nodes": [
+        {
+          "id": "plum_petals",
+          "type": "petal_drift",
+          "params": {
+            "count": 22,
+            "colors": [
+              "rgba(255,255,252,0.82)",
+              "rgba(206,232,235,0.72)",
+              "rgba(150,200,206,0.58)"
+            ],
+            "width_min": 3.6,
+            "width_max": 8.4,
+            "height_min": 2.2,
+            "height_max": 4.8,
+            "fall_speed_min": 0.16,
+            "fall_speed_max": 0.48,
+            "horizontal_drift": 0.22,
+            "sway": 0.44,
+            "sway_rate": 0.0005,
+            "spin": 0.014,
+            "opacity_min": 0.26,
+            "opacity_max": 0.68
+          }
+        },
+        {
+          "id": "rising_tea_mist",
+          "type": "particle_emitter",
+          "params": {
+            "count": 20,
+            "shape": "circle",
+            "color": "rgba(255,255,255,0.54)",
+            "size_min": 1.6,
+            "size_max": 4.0,
+            "speed_min": 1.5,
+            "speed_max": 4.8,
+            "lifetime_min": 12,
+            "lifetime_max": 24,
+            "direction": -1.57,
+            "spread": 0.42
+          }
+        }
+      ]
+    }
+  ]
+}

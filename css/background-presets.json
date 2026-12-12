@@ -166,6 +166,33 @@
       }
     },
     {
+      "id": "bamboo-night",
+      "label": {
+        "en": "Moonlit Bamboo Grove",
+        "zh": "月夜竹林"
+      },
+      "description": {
+        "en": "Nocturnal ink-wash bamboo grove lit by a silver-jade crescent moon and soft fireflies.",
+        "zh": "银月青竹与林间微萤相映，静谧松墨夜色中的悠然熊猫。"
+      },
+      "builtin": true,
+      "previewClass": "",
+      "runtime": {
+        "asset": "css/themes/bamboo-night/resources/background.jpg",
+        "preview_asset": "css/themes/bamboo-night/resources/preview.png",
+        "opacity": 0.74,
+        "overlay": 0.14,
+        "focal_x": 0.56,
+        "focal_y": 0.54
+      },
+      "package": {
+        "opacity": 0.74,
+        "overlay": 0.14,
+        "focal_x": 0.56,
+        "focal_y": 0.54
+      }
+    },
+    {
       "id": "catppuccin-mocha",
       "label": {
         "en": "Deep Space",
@@ -190,6 +217,33 @@
         "overlay": 0.3,
         "focal_x": 0.5,
         "focal_y": 0.5
+      }
+    },
+    {
+      "id": "celadon-tea",
+      "label": {
+        "en": "Rain-Cleared Celadon",
+        "zh": "天青茶席"
+      },
+      "description": {
+        "en": "A Ru-ware celadon teacup steaming softly beneath willow blossoms by a misty river.",
+        "zh": "天青汝窑茶盏轻烟袅袅，枝头素花与远山薄雾相伴。"
+      },
+      "builtin": true,
+      "previewClass": "",
+      "runtime": {
+        "asset": "css/themes/celadon-tea/resources/background.jpg",
+        "preview_asset": "css/themes/celadon-tea/resources/preview.png",
+        "opacity": 0.72,
+        "overlay": 0.05,
+        "focal_x": 0.62,
+        "focal_y": 0.56
+      },
+      "package": {
+        "opacity": 0.72,
+        "overlay": 0.05,
+        "focal_x": 0.62,
+        "focal_y": 0.56
       }
     },
     {
@@ -352,6 +406,33 @@
         "overlay": 0.3,
         "focal_x": 0.5,
         "focal_y": 0.5
+      }
+    },
+    {
+      "id": "panda",
+      "label": {
+        "en": "Bamboo Grove",
+        "zh": "翠竹悠然"
+      },
+      "description": {
+        "en": "Fast-growing emerald bamboo framing a sunlit grove where a panda leisurely enjoys fresh shoots.",
+        "zh": "青翠修竹拔节生长，大熊猫倚石悠然品竹，尽享清风日光。"
+      },
+      "builtin": true,
+      "previewClass": "",
+      "runtime": {
+        "asset": "css/themes/panda/resources/background.jpg",
+        "preview_asset": "css/themes/panda/resources/preview.png",
+        "opacity": 0.72,
+        "overlay": 0.06,
+        "focal_x": 0.62,
+        "focal_y": 0.56
+      },
+      "package": {
+        "opacity": 0.72,
+        "overlay": 0.06,
+        "focal_x": 0.62,
+        "focal_y": 0.56
       }
     },
     {

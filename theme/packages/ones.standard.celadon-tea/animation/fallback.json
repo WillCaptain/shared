@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "fps": 18,
+  "max_particles": 14,
+  "layers": [
+    {
+      "id": "gentle_tea_mist",
+      "blend": "source-over",
+      "opacity": 0.26,
+      "nodes": [
+        {
+          "id": "gentle_tea_motes",
+          "type": "particle_emitter",
+          "params": {
+            "count": 14,
+            "shape": "circle",
+            "color": "rgba(150,200,206,0.58)",
+            "size_min": 2.0,
+            "size_max": 4.5,
+            "speed_min": 0.8,
+            "speed_max": 3.0,
+            "lifetime_min": 14,
+            "lifetime_max": 26,
+            "direction": -1.57,
+            "spread": 0.35
+          }
+        }
+      ]
+    }
+  ]
+}

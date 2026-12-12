@@ -1,0 +1,1 @@
+{"atmosphere":"soft-glow","background":{"focal_x":0.56,"focal_y":0.54,"kind":"asset","opacity":0.74,"overlay":0.14},"chrome":{"glow":"rgba(68,200,130,0.22)","glow_alt":"rgba(183,228,199,0.16)","line":"#44c882","line_alt":"#b7e4c7","mode":"luminous-lines"},"dark_mode":true,"fx":{"glow":"soft","motion":"full"},"icon":{"kind":"asset"},"schema_version":1}
