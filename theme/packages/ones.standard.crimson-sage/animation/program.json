@@ -1,5 +1,5 @@
 {
-  "fps": 60,
+  "fps": 30,
   "layers": [
     {
       "blend": "screen",
@@ -9,7 +9,7 @@
           "id": "slow_red_embers",
           "params": {
             "color": "rgba(232,77,31,0.62)",
-            "count": 36,
+            "count": 24,
             "direction": -1.57,
             "lifetime_max": 30,
             "lifetime_min": 12,
@@ -26,7 +26,7 @@
           "id": "rare_golden_embers",
           "params": {
             "color": "rgba(255,190,76,0.72)",
-            "count": 14,
+            "count": 12,
             "direction": -1.57,
             "lifetime_max": 34,
             "lifetime_min": 15,
@@ -40,7 +40,7 @@
           "type": "particle_emitter"
         }
       ],
-      "opacity": 0.66
+      "opacity": 0.5
     },
     {
       "blend": "screen",
@@ -65,6 +65,6 @@
       "opacity": 1
     }
   ],
-  "max_particles": 50,
+  "max_particles": 36,
   "schema_version": 1
 }

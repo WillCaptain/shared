@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "fps": 15,
+  "max_particles": 0,
+  "layers": [
+    {
+      "id": "porcelain_calm",
+      "blend": "screen",
+      "opacity": 0.14,
+      "nodes": [
+        {
+          "id": "calm_sheen",
+          "type": "magic_mist",
+          "params": {
+            "x": 0.5,
+            "y": 0.4,
+            "radius": 240,
+            "orbit_radius": 140,
+            "blobs": 3,
+            "speed": 0.015,
+            "blur": 82,
+            "color": "rgba(196,214,238,0.24)",
+            "color_alt": "rgba(238,226,202,0.18)",
+            "intensity": 0.18
+          }
+        }
+      ]
+    }
+  ]
+}

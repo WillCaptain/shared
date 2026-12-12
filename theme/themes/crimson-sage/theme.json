@@ -6,7 +6,10 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "featured", "order": 40 },
+    "presentation": {
+      "group": "featured",
+      "order": 40
+    },
     "language": "zh",
     "darkMode": true,
     "label": {
@@ -37,7 +40,7 @@
     "surface3": "#35120D",
     "text": "#F3E5D2",
     "textDim": "#C9AB8B",
-    "textMuted": "#876E5C",
+    "textMuted": "#a48770",
     "border": "#572117",
     "border2": "#98602B",
     "accent": "#E5542D",
@@ -76,7 +79,7 @@
       "en": "A bowed Great Sage, a distant violet memory, and the road west beneath a burning celestial court.",
       "zh": "低首的大圣、远处的紫霞与师徒西行背影，共立于燃烧天宫之下。"
     },
-    "opacity": 0.72,
+    "opacity": 0.68,
     "overlay": 0.22,
     "focal_x": 0.5,
     "focal_y": 0.5

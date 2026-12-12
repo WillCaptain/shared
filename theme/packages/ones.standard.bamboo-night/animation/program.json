@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "fps": 30,
-  "max_particles": 60,
+  "max_particles": 40,
   "layers": [
     {
       "id": "moonlit_mist",
@@ -29,13 +29,13 @@
     {
       "id": "fireflies_and_leaves",
       "blend": "lighter",
-      "opacity": 0.82,
+      "opacity": 0.72,
       "nodes": [
         {
           "id": "bamboo_fireflies",
           "type": "starfield",
           "params": {
-            "count": 42,
+            "count": 28,
             "speed": 0.9,
             "size_min": 1.2,
             "size_max": 3.1,
@@ -47,7 +47,7 @@
           "id": "night_bamboo_leaves",
           "type": "petal_drift",
           "params": {
-            "count": 18,
+            "count": 12,
             "colors": [
               "rgba(68,200,130,0.44)",
               "rgba(130,218,172,0.36)",

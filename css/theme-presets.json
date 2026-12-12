@@ -2,6 +2,51 @@
   "version": 2,
   "presets": [
     {
+      "id": "default",
+      "standard": true,
+      "darkMode": false,
+      "label": {
+        "en": "Ones Official",
+        "zh": "官方默认"
+      },
+      "description": {
+        "en": "The formal flagship Ones theme: crisp alabaster porcelain surfaces, WCAG AAA ink contrast, and calm sapphire-indigo accents.",
+        "zh": "Ones 正式官方默认主题：温润瓷白界面、WCAG AAA 级阅读对比度与克制沉稳的靛青点缀。"
+      },
+      "atmosphere": "paper-soft",
+      "fx": {
+        "glow": "off",
+        "motion": "full"
+      },
+      "chrome": {
+        "mode": "none"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "default"
+      },
+      "bgAnimation": "official-sheen",
+      "icon": {
+        "id": "default",
+        "src": "css/themes/default/resources/icon.png"
+      },
+      "presentation": {
+        "group": "light",
+        "order": 5,
+        "default": true
+      },
+      "previewAsset": "css/themes/default/resources/preview.png",
+      "preview": {
+        "bg": "#f4f6f9",
+        "surface": "#ffffff",
+        "surface2": "#edf1f7",
+        "text": "#141d2b",
+        "textDim": "#42526b",
+        "border": "#d7dfe9",
+        "accent": "#2558a8"
+      }
+    },
+    {
       "id": "light",
       "standard": true,
       "darkMode": false,
@@ -36,8 +81,8 @@
         "bg": "#f5f0e3",
         "surface": "#fbf9f2",
         "surface2": "#ebe8df",
-        "text": "#303936",
-        "textDim": "#4f5c58",
+        "text": "#222c29",
+        "textDim": "#45524e",
         "border": "#d8d3c7",
         "accent": "#4b6d82"
       }
@@ -80,8 +125,8 @@
         "bg": "#faf4ed",
         "surface": "#fffaf3",
         "surface2": "#f2e9e1",
-        "text": "#575279",
-        "textDim": "#656080",
+        "text": "#3b3556",
+        "textDim": "#524b6e",
         "border": "#dfdad9",
         "accent": "#796196"
       }
@@ -124,10 +169,10 @@
         "bg": "#fff0f6",
         "surface": "#ffffff",
         "surface2": "#ffe8f2",
-        "text": "#5c4055",
-        "textDim": "#74596b",
+        "text": "#442b3e",
+        "textDim": "#5d4256",
         "border": "#f0c8d8",
-        "accent": "#c5487d"
+        "accent": "#b83a71"
       }
     },
     {
@@ -436,56 +481,12 @@
       }
     },
     {
-      "id": "neon-circuit",
-      "standard": true,
-      "darkMode": true,
-      "label": {
-        "en": "Neon Circuit",
-        "zh": "电光少年"
-      },
-      "description": {
-        "en": "Electric cyan borders with cyber scan lines.",
-        "zh": "电光青边框与赛博扫描线，锐利而专注。"
-      },
-      "atmosphere": "glass-neon",
-      "fx": {
-        "glow": "vivid",
-        "motion": "full"
-      },
-      "chrome": {
-        "mode": "none"
-      },
-      "background": {
-        "kind": "preset",
-        "id": "neon-circuit"
-      },
-      "bgAnimation": "scan-lines",
-      "icon": {
-        "id": "neon-circuit",
-        "src": "css/themes/neon-circuit/resources/icon.png"
-      },
-      "presentation": {
-        "group": "featured",
-        "order": 20
-      },
-      "previewAsset": "css/themes/neon-circuit/resources/preview.png",
-      "preview": {
-        "bg": "#070b14",
-        "surface": "#0c1220",
-        "surface2": "#111b2e",
-        "text": "#d7f9ff",
-        "textDim": "#86cbd6",
-        "border": "#174a63",
-        "accent": "#00e5ff"
-      }
-    },
-    {
       "id": "gilded-confluence",
       "standard": true,
       "darkMode": true,
       "label": {
-        "en": "League of Lends: Gilded Confluence",
-        "zh": "借光联盟·鎏金汇流"
+        "en": "Gilded Confluence",
+        "zh": "鎏金汇流"
       },
       "description": {
         "en": "An original moonlit arena where emerald and antique-gold currents meet at a crystal nexus.",

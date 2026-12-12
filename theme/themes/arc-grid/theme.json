@@ -6,7 +6,10 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "dark", "order": 30 },
+    "presentation": {
+      "group": "dark",
+      "order": 30
+    },
     "language": "en",
     "darkMode": true,
     "label": {
@@ -70,20 +73,20 @@
       "en": "A dual-era energy landscape converging on a distant gate.",
       "zh": "双纪元能量景观汇聚于远方弧光门。"
     },
-    "opacity": 0.58,
-    "overlay": 0.34,
+    "opacity": 0.62,
+    "overlay": 0.28,
     "focal_x": 0.5,
     "focal_y": 0.42
   },
   "animation": {
     "id": "arc-grid-energy-run",
     "label": {
-        "en": "Grid Veil",
-        "zh": "网格光幕"
+      "en": "Grid Veil",
+      "zh": "网格光幕"
     },
     "description": {
-        "en": "Slow cyan and orange energy veils drift through the upper Grid with intermittent data signals.",
-        "zh": "缓慢的青橙能量光幕掠过网格上空，间歇闪现数据信号。"
+      "en": "Slow cyan and orange energy veils drift through the upper Grid with intermittent data signals.",
+      "zh": "缓慢的青橙能量光幕掠过网格上空，间歇闪现数据信号。"
     },
     "opacity": 0.9,
     "preview": {

@@ -6,7 +6,10 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "featured", "order": 10 },
+    "presentation": {
+      "group": "featured",
+      "order": 10
+    },
     "language": "zh",
     "darkMode": true,
     "label": {
@@ -69,8 +72,8 @@
       "en": "Original virtual-singer portrait with a turquoise digital stage.",
       "zh": "原创虚拟歌姬形象与苍绿色数字舞台。"
     },
-    "opacity": 0.78,
-    "overlay": 0.24,
+    "opacity": 0.7,
+    "overlay": 0.22,
     "focal_x": 0.72,
     "focal_y": 0.3
   },

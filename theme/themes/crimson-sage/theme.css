@@ -1,6 +1,6 @@
 /* Theme-local CSS for crimson-sage. Loaded after shared standard CSS. */
 html[data-aipp-background="crimson-sage"] {
-  --aipp-shell-wall-opacity: 0.72;
+  --aipp-shell-wall-opacity: 0.68;
   --aipp-shell-wall-image: url("./resources/background.jpg");
   --aipp-shell-wall-position: 50% 50%;
   --aipp-shell-wall-overlay:

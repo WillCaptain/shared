@@ -6,7 +6,10 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "light", "order": 50 },
+    "presentation": {
+      "group": "light",
+      "order": 50
+    },
     "language": "zh",
     "darkMode": false,
     "label": {
@@ -70,7 +73,7 @@
       "en": "A Ru-ware celadon teacup steaming softly beneath willow blossoms by a misty river.",
       "zh": "天青汝窑茶盏轻烟袅袅，枝头素花与远山薄雾相伴。"
     },
-    "opacity": 0.72,
+    "opacity": 0.68,
     "overlay": 0.05,
     "focal_x": 0.62,
     "focal_y": 0.56

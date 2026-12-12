@@ -153,14 +153,14 @@
       "runtime": {
         "asset": "css/themes/arc-grid/resources/background.jpg",
         "preview_asset": "css/themes/arc-grid/resources/preview.png",
-        "opacity": 0.58,
-        "overlay": 0.34,
+        "opacity": 0.62,
+        "overlay": 0.28,
         "focal_x": 0.5,
         "focal_y": 0.42
       },
       "package": {
-        "opacity": 0.58,
-        "overlay": 0.34,
+        "opacity": 0.62,
+        "overlay": 0.28,
         "focal_x": 0.5,
         "focal_y": 0.42
       }
@@ -207,14 +207,14 @@
       "runtime": {
         "asset": "css/themes/catppuccin-mocha/resources/background.jpg",
         "preview_asset": "css/themes/catppuccin-mocha/resources/preview.png",
-        "opacity": 0.42,
-        "overlay": 0.3,
+        "opacity": 0.58,
+        "overlay": 0.2,
         "focal_x": 0.5,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.42,
-        "overlay": 0.3,
+        "opacity": 0.58,
+        "overlay": 0.2,
         "focal_x": 0.5,
         "focal_y": 0.5
       }
@@ -234,13 +234,13 @@
       "runtime": {
         "asset": "css/themes/celadon-tea/resources/background.jpg",
         "preview_asset": "css/themes/celadon-tea/resources/preview.png",
-        "opacity": 0.72,
+        "opacity": 0.68,
         "overlay": 0.05,
         "focal_x": 0.62,
         "focal_y": 0.56
       },
       "package": {
-        "opacity": 0.72,
+        "opacity": 0.68,
         "overlay": 0.05,
         "focal_x": 0.62,
         "focal_y": 0.56
@@ -261,13 +261,13 @@
       "runtime": {
         "asset": "css/themes/crimson-sage/resources/background.jpg",
         "preview_asset": "css/themes/crimson-sage/resources/preview.png",
-        "opacity": 0.72,
+        "opacity": 0.68,
         "overlay": 0.22,
         "focal_x": 0.5,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.72,
+        "opacity": 0.68,
         "overlay": 0.22,
         "focal_x": 0.5,
         "focal_y": 0.5
@@ -288,14 +288,41 @@
       "runtime": {
         "asset": "css/themes/dark/resources/background.jpg",
         "preview_asset": "css/themes/dark/resources/preview.png",
-        "opacity": 0.7,
-        "overlay": 0.16,
+        "opacity": 0.72,
+        "overlay": 0.14,
         "focal_x": 0.5,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.7,
-        "overlay": 0.16,
+        "opacity": 0.72,
+        "overlay": 0.14,
+        "focal_x": 0.5,
+        "focal_y": 0.5
+      }
+    },
+    {
+      "id": "default",
+      "label": {
+        "en": "Porcelain Silk",
+        "zh": "素瓷流光"
+      },
+      "description": {
+        "en": "Minimalist alabaster porcelain surface framed by delicate frosted-silk ribbons in slate-indigo and pale champagne.",
+        "zh": "极简瓷白留白画布，四角轻抚淡靛青与浅香槟色丝绸光带，清爽专注。"
+      },
+      "builtin": true,
+      "previewClass": "",
+      "runtime": {
+        "asset": "css/themes/default/resources/background.jpg",
+        "preview_asset": "css/themes/default/resources/preview.png",
+        "opacity": 0.56,
+        "overlay": 0.02,
+        "focal_x": 0.5,
+        "focal_y": 0.5
+      },
+      "package": {
+        "opacity": 0.56,
+        "overlay": 0.02,
         "focal_x": 0.5,
         "focal_y": 0.5
       }
@@ -315,14 +342,14 @@
       "runtime": {
         "asset": "css/themes/gilded-confluence/resources/background.jpg",
         "preview_asset": "css/themes/gilded-confluence/resources/preview.png",
-        "opacity": 0.6,
-        "overlay": 0.34,
+        "opacity": 0.64,
+        "overlay": 0.26,
         "focal_x": 0.5,
         "focal_y": 0.58
       },
       "package": {
-        "opacity": 0.6,
-        "overlay": 0.34,
+        "opacity": 0.64,
+        "overlay": 0.26,
         "focal_x": 0.5,
         "focal_y": 0.58
       }
@@ -342,14 +369,14 @@
       "runtime": {
         "asset": "css/themes/hatsune-miku/resources/background.jpg",
         "preview_asset": "css/themes/hatsune-miku/resources/preview.png",
-        "opacity": 0.78,
-        "overlay": 0.24,
+        "opacity": 0.7,
+        "overlay": 0.22,
         "focal_x": 0.72,
         "focal_y": 0.3
       },
       "package": {
-        "opacity": 0.78,
-        "overlay": 0.24,
+        "opacity": 0.7,
+        "overlay": 0.22,
         "focal_x": 0.72,
         "focal_y": 0.3
       }
@@ -369,41 +396,14 @@
       "runtime": {
         "asset": "css/themes/light/resources/background.jpg",
         "preview_asset": "css/themes/light/resources/preview.png",
-        "opacity": 0.72,
-        "overlay": 0.08,
+        "opacity": 0.7,
+        "overlay": 0.06,
         "focal_x": 0.5,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.72,
-        "overlay": 0.08,
-        "focal_x": 0.5,
-        "focal_y": 0.5
-      }
-    },
-    {
-      "id": "neon-circuit",
-      "label": {
-        "en": "Minimal Grid",
-        "zh": "极简网格"
-      },
-      "description": {
-        "en": "Subtle technical grid.",
-        "zh": "低调技术网格。"
-      },
-      "builtin": true,
-      "previewClass": "",
-      "runtime": {
-        "asset": "css/themes/neon-circuit/resources/background.jpg",
-        "preview_asset": "css/themes/neon-circuit/resources/preview.png",
-        "opacity": 0.38,
-        "overlay": 0.3,
-        "focal_x": 0.5,
-        "focal_y": 0.5
-      },
-      "package": {
-        "opacity": 0.38,
-        "overlay": 0.3,
+        "opacity": 0.7,
+        "overlay": 0.06,
         "focal_x": 0.5,
         "focal_y": 0.5
       }
@@ -423,13 +423,13 @@
       "runtime": {
         "asset": "css/themes/panda/resources/background.jpg",
         "preview_asset": "css/themes/panda/resources/preview.png",
-        "opacity": 0.72,
+        "opacity": 0.68,
         "overlay": 0.06,
         "focal_x": 0.62,
         "focal_y": 0.56
       },
       "package": {
-        "opacity": 0.72,
+        "opacity": 0.68,
         "overlay": 0.06,
         "focal_x": 0.62,
         "focal_y": 0.56
@@ -450,14 +450,14 @@
       "runtime": {
         "asset": "css/themes/rose-pine-dawn/resources/background.jpg",
         "preview_asset": "css/themes/rose-pine-dawn/resources/preview.png",
-        "opacity": 0.66,
-        "overlay": 0.12,
+        "opacity": 0.58,
+        "overlay": 0.08,
         "focal_x": 0.38,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.66,
-        "overlay": 0.12,
+        "opacity": 0.58,
+        "overlay": 0.08,
         "focal_x": 0.38,
         "focal_y": 0.5
       }
@@ -477,14 +477,14 @@
       "runtime": {
         "asset": "css/themes/sakura-pop/resources/background.jpg",
         "preview_asset": "css/themes/sakura-pop/resources/preview.png",
-        "opacity": 0.68,
-        "overlay": 0.12,
+        "opacity": 0.6,
+        "overlay": 0.08,
         "focal_x": 0.38,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.68,
-        "overlay": 0.12,
+        "opacity": 0.6,
+        "overlay": 0.08,
         "focal_x": 0.38,
         "focal_y": 0.5
       }

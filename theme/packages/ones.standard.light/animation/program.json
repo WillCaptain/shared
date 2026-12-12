@@ -1,90 +1,71 @@
 {
+  "schema_version": 1,
   "fps": 30,
+  "max_particles": 28,
   "layers": [
     {
-      "blend": "screen",
       "id": "song_morning_haze",
+      "blend": "screen",
+      "opacity": 0.3,
       "nodes": [
         {
           "id": "silk_morning_mist",
+          "type": "magic_mist",
           "params": {
-            "blobs": 7,
-            "blur": 72,
-            "color": "rgba(255,247,224,0.36)",
-            "color_alt": "rgba(206,220,207,0.22)",
-            "intensity": 0.38,
-            "orbit_radius": 210,
+            "x": 0.34,
+            "y": 0.28,
             "radius": 230,
-            "speed": 0.045,
-            "x": 0.52,
-            "y": 0.3
-          },
-          "type": "magic_mist"
+            "orbit_radius": 180,
+            "blobs": 6,
+            "speed": 0.035,
+            "blur": 76,
+            "color": "rgba(255,236,196,0.38)",
+            "color_alt": "rgba(222,232,220,0.24)",
+            "intensity": 0.36
+          }
         },
         {
           "id": "dawn_breath",
+          "type": "light_ribbon",
           "params": {
+            "y": 0.3,
             "amplitude": 0.035,
-            "blur": 48,
-            "color": "rgba(244,213,166,0.22)",
-            "intensity": 0.24,
+            "width": 36,
+            "blur": 50,
+            "speed": 0.03,
+            "wavelength": 0.74,
+            "phase": 0.2,
             "packet_count": 0,
             "packet_size": 1,
-            "phase": 0.2,
-            "speed": 0.04,
-            "wavelength": 0.72,
-            "width": 34,
-            "y": 0.28
-          },
-          "type": "light_ribbon"
+            "color": "rgba(248,208,144,0.28)",
+            "intensity": 0.24
+          }
         }
-      ],
-      "opacity": 0.3
+      ]
     },
     {
+      "id": "sunrise_motes",
       "blend": "source-over",
-      "id": "jiangnan_misty_rain",
+      "opacity": 0.58,
       "nodes": [
         {
-          "id": "distant_fine_rain",
+          "id": "golden_sun_motes",
+          "type": "particle_emitter",
           "params": {
-            "align_direction": true,
-            "color": "rgba(255,255,255,0.6)",
-            "count": 108,
-            "direction": 1.63,
-            "lifetime_max": 22,
-            "lifetime_min": 10,
-            "shape": "line",
-            "size_max": 4.2,
-            "size_min": 1.8,
-            "speed_max": 1.8,
-            "speed_min": 0.8,
-            "spread": 0.07
-          },
-          "type": "particle_emitter"
-        },
-        {
-          "id": "near_soft_rain",
-          "params": {
-            "align_direction": true,
-            "color": "rgba(255,255,255,0.7)",
-            "count": 42,
-            "direction": 1.66,
-            "lifetime_max": 16,
-            "lifetime_min": 7,
-            "shape": "line",
-            "size_max": 7.5,
-            "size_min": 4.2,
-            "speed_max": 2.8,
-            "speed_min": 1.5,
-            "spread": 0.05
-          },
-          "type": "particle_emitter"
+            "count": 28,
+            "shape": "circle",
+            "color": "rgba(235,176,96,0.44)",
+            "size_min": 1.3,
+            "size_max": 3.0,
+            "speed_min": 1.4,
+            "speed_max": 4.2,
+            "lifetime_min": 12,
+            "lifetime_max": 24,
+            "direction": -1.38,
+            "spread": 0.55
+          }
         }
-      ],
-      "opacity": 0.6
+      ]
     }
-  ],
-  "max_particles": 150,
-  "schema_version": 1
+  ]
 }

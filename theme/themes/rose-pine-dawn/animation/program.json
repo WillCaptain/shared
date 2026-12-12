@@ -1,1 +1,39 @@
-{"fps":60,"layers":[{"blend":"source-over","id":"rose_petal_drift","nodes":[{"id":"rose_petal_drift_particles","params":{"colors":["rgba(180,122,153,0.8)","rgba(144,122,169,0.68)","rgba(214,168,188,0.76)","rgba(205,157,136,0.64)"],"count":32,"fall_speed_max":0.58,"fall_speed_min":0.14,"height_max":7.8,"height_min":3.4,"horizontal_drift":0.62,"opacity_max":0.64,"opacity_min":0.24,"spin":0.014,"sway":0.72,"sway_rate":0.00044,"width_max":13,"width_min":5.5},"type":"petal_drift"}],"opacity":0.9}],"max_particles":32,"schema_version":1}
+{
+  "fps": 30,
+  "layers": [
+    {
+      "blend": "source-over",
+      "id": "rose_petal_drift",
+      "nodes": [
+        {
+          "id": "rose_petal_drift_particles",
+          "params": {
+            "colors": [
+              "rgba(180,122,153,0.8)",
+              "rgba(144,122,169,0.68)",
+              "rgba(214,168,188,0.76)",
+              "rgba(205,157,136,0.64)"
+            ],
+            "count": 26,
+            "fall_speed_max": 0.58,
+            "fall_speed_min": 0.14,
+            "height_max": 7.8,
+            "height_min": 3.4,
+            "horizontal_drift": 0.62,
+            "opacity_max": 0.64,
+            "opacity_min": 0.24,
+            "spin": 0.014,
+            "sway": 0.72,
+            "sway_rate": 0.00044,
+            "width_max": 13,
+            "width_min": 5.5
+          },
+          "type": "petal_drift"
+        }
+      ],
+      "opacity": 0.76
+    }
+  ],
+  "max_particles": 26,
+  "schema_version": 1
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "max_particles": 0,
+  "layers": [
+    {
+      "id": "porcelain_sheen",
+      "blend": "screen",
+      "opacity": 0.22,
+      "nodes": [
+        {
+          "id": "soft_porcelain_mist",
+          "type": "magic_mist",
+          "params": {
+            "x": 0.5,
+            "y": 0.36,
+            "radius": 240,
+            "orbit_radius": 180,
+            "blobs": 4,
+            "speed": 0.025,
+            "blur": 78,
+            "color": "rgba(186,208,238,0.28)",
+            "color_alt": "rgba(238,224,196,0.22)",
+            "intensity": 0.26
+          }
+        },
+        {
+          "id": "silk_ribbon",
+          "type": "light_ribbon",
+          "params": {
+            "y": 0.52,
+            "amplitude": 0.07,
+            "wavelength": 0.72,
+            "phase": 0.15,
+            "width": 52,
+            "blur": 56,
+            "speed": 0.02,
+            "packet_count": 0,
+            "packet_size": 1,
+            "color": "rgba(176,202,236,0.22)",
+            "intensity": 0.2
+          }
+        }
+      ]
+    }
+  ]
+}

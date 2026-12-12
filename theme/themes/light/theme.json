@@ -6,7 +6,10 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "light", "order": 10 },
+    "presentation": {
+      "group": "light",
+      "order": 10
+    },
     "language": "zh",
     "darkMode": false,
     "label": {
@@ -22,9 +25,9 @@
     "surface2": "#ebe8df",
     "assistantSurface": "#f2efe7",
     "surface3": "#dddcd4",
-    "text": "#303936",
-    "textDim": "#4f5c58",
-    "textMuted": "#66726e",
+    "text": "#222c29",
+    "textDim": "#45524e",
+    "textMuted": "#5f6c68",
     "border": "#d8d3c7",
     "border2": "#c5c2b8",
     "accent": "#4b6d82",
@@ -50,30 +53,39 @@
     "preview": "resources/preview.png"
   },
   "background": {
-    "label": { "en": "Seven-Li Morning Studio", "zh": "七里十二斋·晨" },
+    "label": {
+      "en": "Seven-Li Morning Studio",
+      "zh": "七里十二斋·晨"
+    },
     "description": {
       "en": "A pale Song-style morning landscape where the sun becomes Once.",
       "zh": "宋风晨景，朝阳化作 Once，七里十二斋隐于烟岚。"
     },
-    "opacity": 0.72,
-    "overlay": 0.08,
+    "opacity": 0.7,
+    "overlay": 0.06,
     "focal_x": 0.5,
     "focal_y": 0.5
   },
   "animation": {
     "id": "song-morning-mist",
     "label": {
-      "en": "Morning Ink Mist",
-      "zh": "晨岚隐字"
+      "en": "Morning Sun Mist",
+      "zh": "朝阳晨岚"
     },
     "description": {
-      "en": "Slow silk-paper haze lets the Song-style lettering appear and fade.",
-      "zh": "薄雾缓缓游移，宋风文字若隐若现。"
+      "en": "Warm golden valley mist and delicate sunlit motes drifting over the Song morning landscape.",
+      "zh": "淡金晨岚与柔和日光微尘在宋画山水间缓缓流转。"
     },
-    "preview": { "from": "#f4f0e5", "to": "#e4e7df", "left": "rgba(226,177,112,0.34)", "right": "rgba(117,139,126,0.24)" },
+    "preview": {
+      "from": "#f4f0e5",
+      "to": "#e4e7df",
+      "left": "rgba(226,177,112,0.34)",
+      "right": "rgba(117,139,126,0.24)"
+    },
     "program": "animation/program.json",
     "fallback": "animation/fallback.json",
-    "preview_asset": "animation/preview.png"
+    "preview_asset": "animation/preview.png",
+    "opacity": 0.56
   },
   "package_shell": {}
 }

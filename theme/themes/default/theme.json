@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "default",
+  "standard": true,
+  "package_id": "ones.standard.default",
+  "version": "1.0.0",
+  "preset": {
+    "standard": true,
+    "presentation": { "group": "light", "order": 5, "default": true },
+    "language": "en",
+    "darkMode": false,
+    "label": {
+      "en": "Ones Official",
+      "zh": "官方默认"
+    },
+    "description": {
+      "en": "The formal flagship Ones theme: crisp alabaster porcelain surfaces, WCAG AAA ink contrast, and calm sapphire-indigo accents.",
+      "zh": "Ones 正式官方默认主题：温润瓷白界面、WCAG AAA 级阅读对比度与克制沉稳的靛青点缀。"
+    },
+    "atmosphere": "paper-soft",
+    "fx": {
+      "glow": "off",
+      "motion": "full"
+    },
+    "background": {
+      "kind": "preset",
+      "id": "default"
+    },
+    "bgAnimation": "official-sheen",
+    "icon": {
+      "id": "default",
+      "src": "css/themes/default/resources/icon.png"
+    },
+    "bg": "#f4f6f9",
+    "surface": "#ffffff",
+    "surface2": "#edf1f7",
+    "assistantSurface": "#f5f7fb",
+    "surface3": "#e1e7f0",
+    "text": "#141d2b",
+    "textDim": "#42526b",
+    "textMuted": "#5c6d85",
+    "border": "#d7dfe9",
+    "border2": "#b8c5d6",
+    "accent": "#2558a8",
+    "accentHover": "#1c4587",
+    "accentGlow": "rgba(37,88,168,0.16)",
+    "active": "rgba(37,88,168,0.10)",
+    "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 24%, transparent)",
+    "bottomNavBlur": "2px",
+    "bottomNavActive": "var(--aipp-accent)",
+    "danger": "#c63445",
+    "success": "#1b7a4a",
+    "warning": "#9e620d",
+    "info": "#2558a8",
+    "radius": 10,
+    "radiusSm": 6,
+    "radiusLg": 14
+  },
+  "resources": {
+    "background": "resources/background.jpg",
+    "icon": "resources/icon.png",
+    "preview": "resources/preview.png"
+  },
+  "background": {
+    "label": {
+      "en": "Porcelain Silk",
+      "zh": "素瓷流光"
+    },
+    "description": {
+      "en": "Minimalist alabaster porcelain surface framed by delicate frosted-silk ribbons in slate-indigo and pale champagne.",
+      "zh": "极简瓷白留白画布，四角轻抚淡靛青与浅香槟色丝绸光带，清爽专注。"
+    },
+    "opacity": 0.56,
+    "overlay": 0.02,
+    "focal_x": 0.5,
+    "focal_y": 0.5
+  },
+  "animation": {
+    "id": "official-sheen",
+    "label": {
+      "en": "Porcelain Sheen",
+      "zh": "静谧光澜"
+    },
+    "description": {
+      "en": "Whisper-quiet translucent light sheen drifting gently across the porcelain canvas.",
+      "zh": "极其轻柔的半透明光影在瓷白底色上缓缓流转，零干扰专注体验。"
+    },
+    "opacity": 0.24,
+    "preview": {
+      "from": "#f4f6f9",
+      "to": "#e5ecf5",
+      "left": "rgba(37,88,168,0.18)",
+      "right": "rgba(212,184,128,0.18)",
+      "focus_y": 0.45
+    },
+    "program": "animation/program.json",
+    "fallback": "animation/fallback.json",
+    "preview_asset": "animation/preview.png"
+  },
+  "package_shell": {}
+}

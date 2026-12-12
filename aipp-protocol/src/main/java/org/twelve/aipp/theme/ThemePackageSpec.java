@@ -152,11 +152,16 @@ public final class ThemePackageSpec {
         requireText(publisher, "display_name", "manifest.publisher");
         if (root.has("presentation")) {
             JsonNode presentation = requireObject(root.get("presentation"), "manifest.presentation");
-            requireExactFields(presentation, Set.of("group", "order"), "manifest.presentation");
+            requireAllowedAndRequiredFields(
+                    presentation, Set.of("group", "order", "default"), Set.of("group", "order"),
+                    "manifest.presentation");
             String group = requireText(presentation, "group", "manifest.presentation");
             require(Set.of("light", "dark", "featured").contains(group),
                     "manifest.presentation.group is invalid");
             requireIntRange(presentation, "order", 0, 9999, "manifest.presentation");
+            if (presentation.has("default")) {
+                requireBoolean(presentation, "default", "manifest.presentation");
+            }
         }
         requireSemver(root, "min_host_version", "manifest");
 

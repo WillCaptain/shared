@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "fps": 30,
-  "max_particles": 60,
+  "max_particles": 40,
   "layers": [
     {
       "id": "bamboo_sun_mist",
@@ -52,7 +52,7 @@
           "id": "bamboo_leaf_flutter",
           "type": "petal_drift",
           "params": {
-            "count": 34,
+            "count": 24,
             "colors": [
               "rgba(52,152,92,0.72)",
               "rgba(98,184,116,0.68)",
@@ -77,7 +77,7 @@
           "id": "rising_growth_motes",
           "type": "particle_emitter",
           "params": {
-            "count": 26,
+            "count": 16,
             "shape": "circle",
             "color": "rgba(148,214,132,0.56)",
             "size_min": 1.4,

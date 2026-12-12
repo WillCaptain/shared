@@ -6,7 +6,10 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "dark", "order": 20 },
+    "presentation": {
+      "group": "dark",
+      "order": 20
+    },
     "language": "zh",
     "darkMode": true,
     "label": {
@@ -37,7 +40,7 @@
     "surface3": "#45475a",
     "text": "#cdd6f4",
     "textDim": "#a6adc8",
-    "textMuted": "#7f849c",
+    "textMuted": "#8b91ab",
     "border": "#3e4057",
     "border2": "#585b70",
     "accent": "#cba6f7",
@@ -66,8 +69,8 @@
       "en": "Cool violet-blue nebula.",
       "zh": "冷色紫蓝星云。"
     },
-    "opacity": 0.42,
-    "overlay": 0.3,
+    "opacity": 0.58,
+    "overlay": 0.2,
     "focal_x": 0.5,
     "focal_y": 0.5
   },

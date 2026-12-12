@@ -6,7 +6,10 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "light", "order": 30 },
+    "presentation": {
+      "group": "light",
+      "order": 30
+    },
     "language": "zh",
     "darkMode": false,
     "label": {
@@ -35,13 +38,13 @@
     "surface": "#ffffff",
     "surface2": "#ffe8f2",
     "surface3": "#fcd9e8",
-    "text": "#5c4055",
-    "textDim": "#74596b",
-    "textMuted": "#836475",
+    "text": "#442b3e",
+    "textDim": "#5d4256",
+    "textMuted": "#735568",
     "border": "#f0c8d8",
     "border2": "#e6a8c0",
-    "accent": "#c5487d",
-    "accentHover": "#aa3667",
+    "accent": "#b83a71",
+    "accentHover": "#9c2d5e",
     "accentGlow": "rgba(197,72,125,0.18)",
     "active": "rgba(197,72,125,0.12)",
     "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
@@ -69,8 +72,8 @@
       "en": "A delicate watercolor sakura tree on a pale blush paper wash.",
       "zh": "淡粉纸感水彩上的轻柔樱花树。"
     },
-    "opacity": 0.68,
-    "overlay": 0.12,
+    "opacity": 0.6,
+    "overlay": 0.08,
     "focal_x": 0.38,
     "focal_y": 0.5
   },

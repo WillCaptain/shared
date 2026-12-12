@@ -6,7 +6,10 @@
   "version": "1.0.0",
   "preset": {
     "standard": true,
-    "presentation": { "group": "light", "order": 20 },
+    "presentation": {
+      "group": "light",
+      "order": 20
+    },
     "language": "zh",
     "darkMode": false,
     "label": {
@@ -35,9 +38,9 @@
     "surface": "#fffaf3",
     "surface2": "#f2e9e1",
     "surface3": "#dfdad9",
-    "text": "#575279",
-    "textDim": "#656080",
-    "textMuted": "#76718f",
+    "text": "#3b3556",
+    "textDim": "#524b6e",
+    "textMuted": "#645d7f",
     "border": "#dfdad9",
     "border2": "#cecacd",
     "accent": "#796196",
@@ -66,8 +69,8 @@
       "en": "A delicate watercolor rose arbor in warm dawn light.",
       "zh": "暖色晨光中的淡雅水彩玫瑰花架。"
     },
-    "opacity": 0.66,
-    "overlay": 0.12,
+    "opacity": 0.58,
+    "overlay": 0.08,
     "focal_x": 0.38,
     "focal_y": 0.5
   },

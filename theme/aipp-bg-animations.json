@@ -109,13 +109,13 @@
       },
       "program": {
         "schema_version": 1,
-        "fps": 48,
+        "fps": 30,
         "max_particles": 0,
         "layers": [
           {
             "id": "arc_grid_veil",
             "blend": "lighter",
-            "opacity": 0.76,
+            "opacity": 0.56,
             "nodes": [
               {
                 "id": "cyan_sky_veil",
@@ -245,7 +245,7 @@
       "program": {
         "schema_version": 1,
         "fps": 30,
-        "max_particles": 60,
+        "max_particles": 40,
         "layers": [
           {
             "id": "moonlit_mist",
@@ -273,13 +273,13 @@
           {
             "id": "fireflies_and_leaves",
             "blend": "lighter",
-            "opacity": 0.82,
+            "opacity": 0.72,
             "nodes": [
               {
                 "id": "bamboo_fireflies",
                 "type": "starfield",
                 "params": {
-                  "count": 42,
+                  "count": 28,
                   "speed": 0.9,
                   "size_min": 1.2,
                   "size_max": 3.1,
@@ -291,7 +291,7 @@
                 "id": "night_bamboo_leaves",
                 "type": "petal_drift",
                 "params": {
-                  "count": 18,
+                  "count": 12,
                   "colors": [
                     "rgba(68,200,130,0.44)",
                     "rgba(130,218,172,0.36)",
@@ -364,7 +364,7 @@
         "focus_y": 0.5
       },
       "program": {
-        "fps": 60,
+        "fps": 30,
         "layers": [
           {
             "blend": "source-over",
@@ -465,7 +465,7 @@
       "program": {
         "schema_version": 1,
         "fps": 30,
-        "max_particles": 42,
+        "max_particles": 34,
         "layers": [
           {
             "id": "sky_celadon_mist",
@@ -516,7 +516,7 @@
                 "id": "plum_petals",
                 "type": "petal_drift",
                 "params": {
-                  "count": 22,
+                  "count": 18,
                   "colors": [
                     "rgba(255,255,252,0.82)",
                     "rgba(206,232,235,0.72)",
@@ -540,7 +540,7 @@
                 "id": "rising_tea_mist",
                 "type": "particle_emitter",
                 "params": {
-                  "count": 20,
+                  "count": 16,
                   "shape": "circle",
                   "color": "rgba(255,255,255,0.54)",
                   "size_min": 1.6,
@@ -611,7 +611,7 @@
         "focus_y": 0.34
       },
       "program": {
-        "fps": 60,
+        "fps": 30,
         "layers": [
           {
             "blend": "screen",
@@ -621,7 +621,7 @@
                 "id": "slow_red_embers",
                 "params": {
                   "color": "rgba(232,77,31,0.62)",
-                  "count": 36,
+                  "count": 24,
                   "direction": -1.57,
                   "lifetime_max": 30,
                   "lifetime_min": 12,
@@ -638,7 +638,7 @@
                 "id": "rare_golden_embers",
                 "params": {
                   "color": "rgba(255,190,76,0.72)",
-                  "count": 14,
+                  "count": 12,
                   "direction": -1.57,
                   "lifetime_max": 34,
                   "lifetime_min": 15,
@@ -652,7 +652,7 @@
                 "type": "particle_emitter"
               }
             ],
-            "opacity": 0.66
+            "opacity": 0.5
           },
           {
             "blend": "screen",
@@ -677,7 +677,7 @@
             "opacity": 1
           }
         ],
-        "max_particles": 50,
+        "max_particles": 36,
         "schema_version": 1
       },
       "fallback": {
@@ -731,7 +731,7 @@
         "right": "rgba(61,81,102,0.28)"
       },
       "program": {
-        "fps": 30,
+        "fps": 24,
         "layers": [
           {
             "blend": "screen",
@@ -744,7 +744,7 @@
                   "blur": 86,
                   "color": "rgba(190,202,207,0.62)",
                   "color_alt": "rgba(55,70,88,0.68)",
-                  "intensity": 0.74,
+                  "intensity": 0.48,
                   "orbit_radius": 280,
                   "radius": 270,
                   "speed": 0.018,
@@ -760,7 +760,7 @@
                   "blur": 68,
                   "color": "rgba(155,169,177,0.58)",
                   "color_alt": "rgba(43,57,74,0.7)",
-                  "intensity": 0.7,
+                  "intensity": 0.45,
                   "orbit_radius": 240,
                   "radius": 220,
                   "speed": -0.026,
@@ -776,7 +776,7 @@
                   "blur": 58,
                   "color": "rgba(126,142,151,0.56)",
                   "color_alt": "rgba(30,43,59,0.74)",
-                  "intensity": 0.66,
+                  "intensity": 0.43,
                   "orbit_radius": 190,
                   "radius": 185,
                   "speed": 0.034,
@@ -786,7 +786,7 @@
                 "type": "magic_mist"
               }
             ],
-            "opacity": 0.72
+            "opacity": 0.44
           }
         ],
         "max_particles": 0,
@@ -824,6 +824,105 @@
       }
     },
     {
+      "id": "official-sheen",
+      "label": {
+        "en": "Porcelain Sheen",
+        "zh": "静谧光澜"
+      },
+      "description": {
+        "en": "Whisper-quiet translucent light sheen drifting gently across the porcelain canvas.",
+        "zh": "极其轻柔的半透明光影在瓷白底色上缓缓流转，零干扰专注体验。"
+      },
+      "builtin": true,
+      "opacity": 0.24,
+      "previewClass": "",
+      "previewAsset": "css/themes/default/animation/preview.png",
+      "preview": {
+        "from": "#f4f6f9",
+        "to": "#e5ecf5",
+        "left": "rgba(37,88,168,0.18)",
+        "right": "rgba(212,184,128,0.18)",
+        "focus_y": 0.45
+      },
+      "program": {
+        "schema_version": 1,
+        "fps": 24,
+        "max_particles": 0,
+        "layers": [
+          {
+            "id": "porcelain_sheen",
+            "blend": "screen",
+            "opacity": 0.22,
+            "nodes": [
+              {
+                "id": "soft_porcelain_mist",
+                "type": "magic_mist",
+                "params": {
+                  "x": 0.5,
+                  "y": 0.36,
+                  "radius": 240,
+                  "orbit_radius": 180,
+                  "blobs": 4,
+                  "speed": 0.025,
+                  "blur": 78,
+                  "color": "rgba(186,208,238,0.28)",
+                  "color_alt": "rgba(238,224,196,0.22)",
+                  "intensity": 0.26
+                }
+              },
+              {
+                "id": "silk_ribbon",
+                "type": "light_ribbon",
+                "params": {
+                  "y": 0.52,
+                  "amplitude": 0.07,
+                  "wavelength": 0.72,
+                  "phase": 0.15,
+                  "width": 52,
+                  "blur": 56,
+                  "speed": 0.02,
+                  "packet_count": 0,
+                  "packet_size": 1,
+                  "color": "rgba(176,202,236,0.22)",
+                  "intensity": 0.2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "fallback": {
+        "schema_version": 1,
+        "fps": 15,
+        "max_particles": 0,
+        "layers": [
+          {
+            "id": "porcelain_calm",
+            "blend": "screen",
+            "opacity": 0.14,
+            "nodes": [
+              {
+                "id": "calm_sheen",
+                "type": "magic_mist",
+                "params": {
+                  "x": 0.5,
+                  "y": 0.4,
+                  "radius": 240,
+                  "orbit_radius": 140,
+                  "blobs": 3,
+                  "speed": 0.015,
+                  "blur": 82,
+                  "color": "rgba(196,214,238,0.24)",
+                  "color_alt": "rgba(238,226,202,0.18)",
+                  "intensity": 0.18
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "confluence-flow",
       "label": {
         "en": "Arcane Nexus",
@@ -834,7 +933,7 @@
         "zh": "翡翠金魔雾环绕旋转符文轨道，晶核如呼吸般缓慢脉动。"
       },
       "builtin": true,
-      "opacity": 0.86,
+      "opacity": 0.54,
       "previewClass": "",
       "previewAsset": "css/themes/gilded-confluence/animation/preview.png",
       "preview": {
@@ -846,13 +945,13 @@
       },
       "program": {
         "schema_version": 1,
-        "fps": 60,
+        "fps": 30,
         "max_particles": 24,
         "layers": [
           {
             "id": "confluence_arcane_nexus",
             "blend": "screen",
-            "opacity": 0.84,
+            "opacity": 0.52,
             "nodes": [
               {
                 "id": "emerald_gilded_mist",
@@ -867,7 +966,7 @@
                   "blur": 58,
                   "color": "rgba(34,211,182,0.72)",
                   "color_alt": "rgba(214,168,75,0.70)",
-                  "intensity": 0.72
+                  "intensity": 0.52
                 }
               },
               {
@@ -886,7 +985,7 @@
                   "blur": 19,
                   "color": "rgba(96,246,205,0.76)",
                   "color_alt": "rgba(245,204,107,0.80)",
-                  "intensity": 0.7
+                  "intensity": 0.5
                 }
               },
               {
@@ -904,7 +1003,7 @@
                   "blur": 32,
                   "color": "rgba(232,228,213,0.64)",
                   "color_alt": "rgba(34,211,182,0.52)",
-                  "intensity": 0.52
+                  "intensity": 0.37
                 }
               }
             ]
@@ -984,13 +1083,13 @@
       },
       "program": {
         "schema_version": 1,
-        "fps": 60,
-        "max_particles": 52,
+        "fps": 30,
+        "max_particles": 38,
         "layers": [
           {
             "id": "digital_bloom",
             "blend": "lighter",
-            "opacity": 0.72,
+            "opacity": 0.56,
             "nodes": [
               {
                 "id": "mouse_swirl",
@@ -1014,14 +1113,14 @@
                   "spark_count": 24,
                   "color": "rgba(160,255,244,0.82)",
                   "color_alt": "rgba(233,83,136,0.68)",
-                  "intensity": 0.82
+                  "intensity": 0.58
                 }
               },
               {
                 "id": "turquoise_petals",
                 "type": "particle_emitter",
                 "params": {
-                  "count": 39,
+                  "count": 28,
                   "shape": "petal",
                   "color": "#39C5BB",
                   "size_min": 2,
@@ -1038,7 +1137,7 @@
                 "id": "magenta_sparks",
                 "type": "particle_emitter",
                 "params": {
-                  "count": 13,
+                  "count": 10,
                   "shape": "petal",
                   "color": "#E95388",
                   "size_min": 1,
@@ -1099,15 +1198,15 @@
     {
       "id": "song-morning-mist",
       "label": {
-        "en": "Morning Ink Mist",
-        "zh": "晨岚隐字"
+        "en": "Morning Sun Mist",
+        "zh": "朝阳晨岚"
       },
       "description": {
-        "en": "Slow silk-paper haze lets the Song-style lettering appear and fade.",
-        "zh": "薄雾缓缓游移，宋风文字若隐若现。"
+        "en": "Warm golden valley mist and delicate sunlit motes drifting over the Song morning landscape.",
+        "zh": "淡金晨岚与柔和日光微尘在宋画山水间缓缓流转。"
       },
       "builtin": true,
-      "opacity": 0.78,
+      "opacity": 0.56,
       "previewClass": "",
       "previewAsset": "css/themes/light/animation/preview.png",
       "preview": {
@@ -1117,94 +1216,75 @@
         "right": "rgba(117,139,126,0.24)"
       },
       "program": {
+        "schema_version": 1,
         "fps": 30,
+        "max_particles": 28,
         "layers": [
           {
-            "blend": "screen",
             "id": "song_morning_haze",
+            "blend": "screen",
+            "opacity": 0.3,
             "nodes": [
               {
                 "id": "silk_morning_mist",
+                "type": "magic_mist",
                 "params": {
-                  "blobs": 7,
-                  "blur": 72,
-                  "color": "rgba(255,247,224,0.36)",
-                  "color_alt": "rgba(206,220,207,0.22)",
-                  "intensity": 0.38,
-                  "orbit_radius": 210,
+                  "x": 0.34,
+                  "y": 0.28,
                   "radius": 230,
-                  "speed": 0.045,
-                  "x": 0.52,
-                  "y": 0.3
-                },
-                "type": "magic_mist"
+                  "orbit_radius": 180,
+                  "blobs": 6,
+                  "speed": 0.035,
+                  "blur": 76,
+                  "color": "rgba(255,236,196,0.38)",
+                  "color_alt": "rgba(222,232,220,0.24)",
+                  "intensity": 0.36
+                }
               },
               {
                 "id": "dawn_breath",
+                "type": "light_ribbon",
                 "params": {
+                  "y": 0.3,
                   "amplitude": 0.035,
-                  "blur": 48,
-                  "color": "rgba(244,213,166,0.22)",
-                  "intensity": 0.24,
+                  "width": 36,
+                  "blur": 50,
+                  "speed": 0.03,
+                  "wavelength": 0.74,
+                  "phase": 0.2,
                   "packet_count": 0,
                   "packet_size": 1,
-                  "phase": 0.2,
-                  "speed": 0.04,
-                  "wavelength": 0.72,
-                  "width": 34,
-                  "y": 0.28
-                },
-                "type": "light_ribbon"
+                  "color": "rgba(248,208,144,0.28)",
+                  "intensity": 0.24
+                }
               }
-            ],
-            "opacity": 0.3
+            ]
           },
           {
+            "id": "sunrise_motes",
             "blend": "source-over",
-            "id": "jiangnan_misty_rain",
+            "opacity": 0.58,
             "nodes": [
               {
-                "id": "distant_fine_rain",
+                "id": "golden_sun_motes",
+                "type": "particle_emitter",
                 "params": {
-                  "align_direction": true,
-                  "color": "rgba(255,255,255,0.6)",
-                  "count": 108,
-                  "direction": 1.63,
-                  "lifetime_max": 22,
-                  "lifetime_min": 10,
-                  "shape": "line",
-                  "size_max": 4.2,
-                  "size_min": 1.8,
-                  "speed_max": 1.8,
-                  "speed_min": 0.8,
-                  "spread": 0.07
-                },
-                "type": "particle_emitter"
-              },
-              {
-                "id": "near_soft_rain",
-                "params": {
-                  "align_direction": true,
-                  "color": "rgba(255,255,255,0.7)",
-                  "count": 42,
-                  "direction": 1.66,
-                  "lifetime_max": 16,
-                  "lifetime_min": 7,
-                  "shape": "line",
-                  "size_max": 7.5,
-                  "size_min": 4.2,
-                  "speed_max": 2.8,
-                  "speed_min": 1.5,
-                  "spread": 0.05
-                },
-                "type": "particle_emitter"
+                  "count": 28,
+                  "shape": "circle",
+                  "color": "rgba(235,176,96,0.44)",
+                  "size_min": 1.3,
+                  "size_max": 3,
+                  "speed_min": 1.4,
+                  "speed_max": 4.2,
+                  "lifetime_min": 12,
+                  "lifetime_max": 24,
+                  "direction": -1.38,
+                  "spread": 0.55
+                }
               }
-            ],
-            "opacity": 0.6
+            ]
           }
-        ],
-        "max_particles": 150,
-        "schema_version": 1
+        ]
       },
       "fallback": {
         "fps": 20,
@@ -1238,148 +1318,6 @@
       }
     },
     {
-      "id": "scan-lines",
-      "label": {
-        "en": "Scan Lines",
-        "zh": "扫描线"
-      },
-      "description": {
-        "en": "Subtle cyber scan effect.",
-        "zh": "低调的赛博扫描效果。"
-      },
-      "builtin": true,
-      "opacity": 0.78,
-      "previewClass": "",
-      "previewAsset": "css/themes/neon-circuit/animation/preview.png",
-      "preview": {
-        "from": "#070b14",
-        "to": "#111b2e",
-        "left": "rgba(0,229,255,0.32)",
-        "right": "#a855f7",
-        "focus_y": 0.5
-      },
-      "program": {
-        "fps": 60,
-        "layers": [
-          {
-            "blend": "source-over",
-            "id": "scan_field",
-            "nodes": [
-              {
-                "id": "neon_scan_field",
-                "params": {
-                  "beam_color": "rgba(20,235,255,0.16)",
-                  "dark_line_color": "rgba(0,8,16,0.028)",
-                  "gap": 6,
-                  "glitch_color": "rgba(77,145,255,0.05)",
-                  "line_color": "rgba(40,235,255,0.055)",
-                  "speed": 0.045
-                },
-                "type": "scan_field"
-              }
-            ],
-            "opacity": 1
-          },
-          {
-            "blend": "lighter",
-            "id": "blinking_neon_eyes",
-            "nodes": [
-              {
-                "id": "neon_cat_eyes",
-                "params": {
-                  "clusters": [
-                    [
-                      0.13,
-                      0.33
-                    ],
-                    [
-                      0.87,
-                      0.33
-                    ],
-                    [
-                      0.5,
-                      0.77
-                    ],
-                    [
-                      0.075,
-                      0.68
-                    ],
-                    [
-                      0.925,
-                      0.68
-                    ],
-                    [
-                      0.38,
-                      0.5
-                    ],
-                    [
-                      0.62,
-                      0.5
-                    ],
-                    [
-                      0.5,
-                      0.61
-                    ]
-                  ],
-                  "color": "rgba(0,229,255,0.96)",
-                  "color_alt": "rgba(168,85,247,0.92)",
-                  "follow_pointer": true,
-                  "glow_color": "rgba(0,229,255,0.82)",
-                  "tracking_x": 9,
-                  "tracking_y": 7
-                },
-                "type": "paired_eyes"
-              }
-            ],
-            "opacity": 0.72
-          },
-          {
-            "blend": "lighter",
-            "id": "pointer_circuit",
-            "nodes": [
-              {
-                "id": "cat_searchlight_glow",
-                "params": {
-                  "color": "rgba(112,238,255,0.46)",
-                  "intensity": 0.78,
-                  "radius": 175
-                },
-                "type": "glow"
-              }
-            ],
-            "opacity": 0.9
-          }
-        ],
-        "max_particles": 0,
-        "schema_version": 1
-      },
-      "fallback": {
-        "fps": 24,
-        "layers": [
-          {
-            "blend": "source-over",
-            "id": "gentle_scan",
-            "nodes": [
-              {
-                "id": "gentle_lines",
-                "params": {
-                  "color": "rgba(0,229,255,0.08)",
-                  "glitch": 0,
-                  "spacing": 10,
-                  "speed": 6,
-                  "width": 0.6
-                },
-                "type": "scan_lines"
-              }
-            ],
-            "opacity": 0.22
-          }
-        ],
-        "max_particles": 0,
-        "schema_version": 1
-      }
-    },
-    {
       "id": "bamboo-breeze",
       "label": {
         "en": "Bamboo Breeze",
@@ -1403,7 +1341,7 @@
       "program": {
         "schema_version": 1,
         "fps": 30,
-        "max_particles": 60,
+        "max_particles": 40,
         "layers": [
           {
             "id": "bamboo_sun_mist",
@@ -1454,7 +1392,7 @@
                 "id": "bamboo_leaf_flutter",
                 "type": "petal_drift",
                 "params": {
-                  "count": 34,
+                  "count": 24,
                   "colors": [
                     "rgba(52,152,92,0.72)",
                     "rgba(98,184,116,0.68)",
@@ -1479,7 +1417,7 @@
                 "id": "rising_growth_motes",
                 "type": "particle_emitter",
                 "params": {
-                  "count": 26,
+                  "count": 16,
                   "shape": "circle",
                   "color": "rgba(148,214,132,0.56)",
                   "size_min": 1.4,
@@ -1550,7 +1488,7 @@
         "focus_y": 0.5
       },
       "program": {
-        "fps": 60,
+        "fps": 30,
         "layers": [
           {
             "blend": "source-over",
@@ -1565,7 +1503,7 @@
                     "rgba(214,168,188,0.76)",
                     "rgba(205,157,136,0.64)"
                   ],
-                  "count": 32,
+                  "count": 26,
                   "fall_speed_max": 0.58,
                   "fall_speed_min": 0.14,
                   "height_max": 7.8,
@@ -1582,10 +1520,10 @@
                 "type": "petal_drift"
               }
             ],
-            "opacity": 0.9
+            "opacity": 0.76
           }
         ],
-        "max_particles": 32,
+        "max_particles": 26,
         "schema_version": 1
       },
       "fallback": {
@@ -1642,7 +1580,7 @@
         "focus_y": 0.5
       },
       "program": {
-        "fps": 60,
+        "fps": 30,
         "layers": [
           {
             "blend": "source-over",
@@ -1656,7 +1594,7 @@
                     "rgba(255,207,220,0.8)",
                     "rgba(237,151,183,0.72)"
                   ],
-                  "count": 40,
+                  "count": 30,
                   "fall_speed_max": 0.72,
                   "fall_speed_min": 0.2,
                   "height_max": 5.8,
@@ -1673,10 +1611,10 @@
                 "type": "petal_drift"
               }
             ],
-            "opacity": 0.9
+            "opacity": 0.78
           }
         ],
-        "max_particles": 40,
+        "max_particles": 30,
         "schema_version": 1
       },
       "fallback": {

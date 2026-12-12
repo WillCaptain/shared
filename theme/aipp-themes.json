@@ -184,7 +184,7 @@
       "surface3": "#45475a",
       "text": "#cdd6f4",
       "textDim": "#a6adc8",
-      "textMuted": "#7f849c",
+      "textMuted": "#8b91ab",
       "border": "#3e4057",
       "border2": "#585b70",
       "accent": "#cba6f7",
@@ -290,7 +290,7 @@
       "surface3": "#35120D",
       "text": "#F3E5D2",
       "textDim": "#C9AB8B",
-      "textMuted": "#876E5C",
+      "textMuted": "#a48770",
       "border": "#572117",
       "border2": "#98602B",
       "accent": "#E5542D",
@@ -332,7 +332,7 @@
       "surface3": "#1b2d3e",
       "text": "#e8eef2",
       "textDim": "#a4b1ba",
-      "textMuted": "#72818d",
+      "textMuted": "#7d8d9a",
       "border": "#263b4c",
       "border2": "#3b566c",
       "accent": "#7fa9c4",
@@ -355,6 +355,62 @@
       },
       "bgAnimation": "song-moonlit-mist"
     },
+    "default": {
+      "standard": true,
+      "presentation": {
+        "group": "light",
+        "order": 5,
+        "default": true
+      },
+      "language": "en",
+      "darkMode": false,
+      "label": {
+        "en": "Ones Official",
+        "zh": "官方默认"
+      },
+      "description": {
+        "en": "The formal flagship Ones theme: crisp alabaster porcelain surfaces, WCAG AAA ink contrast, and calm sapphire-indigo accents.",
+        "zh": "Ones 正式官方默认主题：温润瓷白界面、WCAG AAA 级阅读对比度与克制沉稳的靛青点缀。"
+      },
+      "atmosphere": "paper-soft",
+      "fx": {
+        "glow": "off",
+        "motion": "full"
+      },
+      "background": {
+        "kind": "preset",
+        "id": "default"
+      },
+      "bgAnimation": "official-sheen",
+      "icon": {
+        "id": "default",
+        "src": "css/themes/default/resources/icon.png"
+      },
+      "bg": "#f4f6f9",
+      "surface": "#ffffff",
+      "surface2": "#edf1f7",
+      "assistantSurface": "#f5f7fb",
+      "surface3": "#e1e7f0",
+      "text": "#141d2b",
+      "textDim": "#42526b",
+      "textMuted": "#5c6d85",
+      "border": "#d7dfe9",
+      "border2": "#b8c5d6",
+      "accent": "#2558a8",
+      "accentHover": "#1c4587",
+      "accentGlow": "rgba(37,88,168,0.16)",
+      "active": "rgba(37,88,168,0.10)",
+      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 24%, transparent)",
+      "bottomNavBlur": "2px",
+      "bottomNavActive": "var(--aipp-accent)",
+      "danger": "#c63445",
+      "success": "#1b7a4a",
+      "warning": "#9e620d",
+      "info": "#2558a8",
+      "radius": 10,
+      "radiusSm": 6,
+      "radiusLg": 14
+    },
     "gilded-confluence": {
       "standard": true,
       "presentation": {
@@ -364,8 +420,8 @@
       "language": "en",
       "darkMode": true,
       "label": {
-        "en": "League of Lends: Gilded Confluence",
-        "zh": "借光联盟·鎏金汇流"
+        "en": "Gilded Confluence",
+        "zh": "鎏金汇流"
       },
       "description": {
         "en": "An original moonlit arena where emerald and antique-gold currents meet at a crystal nexus.",
@@ -391,7 +447,7 @@
       "surface3": "#172A3D",
       "text": "#E8E4D5",
       "textDim": "#96A5B2",
-      "textMuted": "#677787",
+      "textMuted": "#7f92a3",
       "border": "#294356",
       "border2": "#806A3E",
       "accent": "#22D3B6",
@@ -485,9 +541,9 @@
       "surface2": "#ebe8df",
       "assistantSurface": "#f2efe7",
       "surface3": "#dddcd4",
-      "text": "#303936",
-      "textDim": "#4f5c58",
-      "textMuted": "#66726e",
+      "text": "#222c29",
+      "textDim": "#45524e",
+      "textMuted": "#5f6c68",
       "border": "#d8d3c7",
       "border2": "#c5c2b8",
       "accent": "#4b6d82",
@@ -506,61 +562,6 @@
         "id": "light"
       },
       "bgAnimation": "song-morning-mist"
-    },
-    "neon-circuit": {
-      "standard": true,
-      "presentation": {
-        "group": "featured",
-        "order": 20
-      },
-      "language": "zh",
-      "darkMode": true,
-      "label": {
-        "en": "Neon Circuit",
-        "zh": "电光少年"
-      },
-      "description": {
-        "en": "Electric cyan borders with cyber scan lines.",
-        "zh": "电光青边框与赛博扫描线，锐利而专注。"
-      },
-      "atmosphere": "glass-neon",
-      "fx": {
-        "glow": "vivid",
-        "motion": "full"
-      },
-      "background": {
-        "kind": "preset",
-        "id": "neon-circuit"
-      },
-      "bgAnimation": "scan-lines",
-      "icon": {
-        "id": "neon-circuit",
-        "src": "css/themes/neon-circuit/resources/icon.png"
-      },
-      "bg": "#070b14",
-      "surface": "#0c1220",
-      "surface2": "#111b2e",
-      "surface3": "#172641",
-      "text": "#d7f9ff",
-      "textDim": "#86cbd6",
-      "textMuted": "#5f8294",
-      "border": "#174a63",
-      "border2": "#1683a0",
-      "accent": "#00e5ff",
-      "accentHover": "#72f3ff",
-      "accentGlow": "rgba(0,229,255,0.32)",
-      "active": "rgba(0,229,255,0.14)",
-      "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
-      "bottomNavBlur": "2px",
-      "bottomNavActive": "var(--aipp-accent-hover)",
-      "danger": "#ff3f81",
-      "success": "#32e6a1",
-      "warning": "#f6d24a",
-      "info": "#a855f7",
-      "fontMono": "'JetBrains Mono', 'SFMono-Regular', Consolas, monospace",
-      "radius": 6,
-      "radiusSm": 4,
-      "radiusLg": 8
     },
     "panda": {
       "standard": true,
@@ -651,9 +652,9 @@
       "surface": "#fffaf3",
       "surface2": "#f2e9e1",
       "surface3": "#dfdad9",
-      "text": "#575279",
-      "textDim": "#656080",
-      "textMuted": "#76718f",
+      "text": "#3b3556",
+      "textDim": "#524b6e",
+      "textMuted": "#645d7f",
       "border": "#dfdad9",
       "border2": "#cecacd",
       "accent": "#796196",
@@ -702,13 +703,13 @@
       "surface": "#ffffff",
       "surface2": "#ffe8f2",
       "surface3": "#fcd9e8",
-      "text": "#5c4055",
-      "textDim": "#74596b",
-      "textMuted": "#836475",
+      "text": "#442b3e",
+      "textDim": "#5d4256",
+      "textMuted": "#735568",
       "border": "#f0c8d8",
       "border2": "#e6a8c0",
-      "accent": "#c5487d",
-      "accentHover": "#aa3667",
+      "accent": "#b83a71",
+      "accentHover": "#9c2d5e",
       "accentGlow": "rgba(197,72,125,0.18)",
       "active": "rgba(197,72,125,0.12)",
       "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",

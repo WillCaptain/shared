@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "fps": 60,
-  "max_particles": 52,
+  "fps": 30,
+  "max_particles": 38,
   "layers": [
     {
       "id": "digital_bloom",
       "blend": "lighter",
-      "opacity": 0.72,
+      "opacity": 0.56,
       "nodes": [
         {
           "id": "mouse_swirl",
@@ -30,14 +30,14 @@
             "spark_count": 24,
             "color": "rgba(160,255,244,0.82)",
             "color_alt": "rgba(233,83,136,0.68)",
-            "intensity": 0.82
+            "intensity": 0.58
           }
         },
         {
           "id": "turquoise_petals",
           "type": "particle_emitter",
           "params": {
-            "count": 39,
+            "count": 28,
             "shape": "petal",
             "color": "#39C5BB",
             "size_min": 2,
@@ -54,7 +54,7 @@
           "id": "magenta_sparks",
           "type": "particle_emitter",
           "params": {
-            "count": 13,
+            "count": 10,
             "shape": "petal",
             "color": "#E95388",
             "size_min": 1,
