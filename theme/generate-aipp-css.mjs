@@ -148,11 +148,83 @@ function formatValue(key, value) {
   return String(value);
 }
 
+function parseHexRgb(value) {
+  if (typeof value !== 'string') return null;
+  const raw = value.trim();
+  if (!raw.startsWith('#')) return null;
+  const hex = raw.slice(1);
+  if (hex.length === 3) {
+    return [0, 1, 2].map((i) => parseInt(hex[i] + hex[i], 16));
+  }
+  if (hex.length === 6 || hex.length === 8) {
+    return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  }
+  return null;
+}
+
+function relativeLuminance(rgb) {
+  const linear = rgb.map((channel) => {
+    const c = channel / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+function contrastRatio(lumA, lumB) {
+  const hi = Math.max(lumA, lumB);
+  const lo = Math.min(lumA, lumB);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function contrastInkFor(color, darkCandidate = '#0b1220') {
+  const rgb = parseHexRgb(color);
+  if (!rgb) return '#ffffff';
+  const darkRgb = parseHexRgb(darkCandidate) || [11, 18, 32];
+  const darkLum = relativeLuminance(darkRgb);
+  const useDark = darkLum < 0.08 ? darkCandidate : '#0b1220';
+  const darkInkLum = darkLum < 0.08 ? darkLum : relativeLuminance([11, 18, 32]);
+  const lum = relativeLuminance(rgb);
+  return contrastRatio(lum, 1) >= contrastRatio(lum, darkInkLum) ? '#ffffff' : useDark;
+}
+
+function derivedTokensFor(tokens) {
+  const surfaceRgb = parseHexRgb(tokens.surface || tokens.bg);
+  const isLight = surfaceRgb ? relativeLuminance(surfaceRgb) > 0.45 : false;
+  const darkInk = isLight ? '#0b1220' : (tokens.bg || '#0b1220');
+  return [
+    ['--aipp-on-accent', contrastInkFor(tokens.accent, darkInk)],
+    ['--aipp-on-danger', contrastInkFor(tokens.danger, darkInk)],
+    [
+      '--aipp-shadow-sm',
+      isLight
+        ? '0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04)'
+        : '0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20)',
+    ],
+    [
+      '--aipp-shadow-md',
+      isLight
+        ? '0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05)'
+        : '0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24)',
+    ],
+    [
+      '--aipp-shadow-lg',
+      isLight
+        ? '0 18px 48px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06)'
+        : '0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30)',
+    ],
+    ['--aipp-scrim', isLight ? 'rgba(15, 23, 42, 0.34)' : 'rgba(0, 0, 0, 0.56)'],
+    ['--aipp-focus-ring', '0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent)'],
+  ];
+}
+
 function tokensToCssVars(tokens) {
   const lines = [];
   for (const [key, cssVar] of Object.entries(TOKEN_TO_VAR)) {
     if (tokens[key] == null) continue;
     lines.push(`  ${cssVar}: ${formatValue(key, tokens[key])};`);
+  }
+  for (const [cssVar, value] of derivedTokensFor(tokens)) {
+    lines.push(`  ${cssVar}: ${value};`);
   }
   return lines;
 }

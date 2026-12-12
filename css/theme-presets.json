@@ -37,9 +37,9 @@
         "surface": "#fbf9f2",
         "surface2": "#ebe8df",
         "text": "#303936",
-        "textDim": "#65716d",
+        "textDim": "#4f5c58",
         "border": "#d8d3c7",
-        "accent": "#58778a"
+        "accent": "#4b6d82"
       }
     },
     {
@@ -81,9 +81,9 @@
         "surface": "#fffaf3",
         "surface2": "#f2e9e1",
         "text": "#575279",
-        "textDim": "#797593",
+        "textDim": "#656080",
         "border": "#dfdad9",
-        "accent": "#907aa9"
+        "accent": "#796196"
       }
     },
     {
@@ -125,9 +125,9 @@
         "surface": "#ffffff",
         "surface2": "#ffe8f2",
         "text": "#5c4055",
-        "textDim": "#806477",
+        "textDim": "#74596b",
         "border": "#f0c8d8",
-        "accent": "#e26f9e"
+        "accent": "#c5487d"
       }
     },
     {
@@ -211,7 +211,7 @@
         "surface2": "#313244",
         "text": "#cdd6f4",
         "textDim": "#a6adc8",
-        "border": "#313244",
+        "border": "#3e4057",
         "accent": "#cba6f7"
       }
     },

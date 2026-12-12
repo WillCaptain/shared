@@ -1127,8 +1127,8 @@
       "preview": {
         "from": "#faf4ed",
         "to": "#f2e9e1",
-        "left": "rgba(144,122,169,0.16)",
-        "right": "#3f7f89",
+        "left": "rgba(121,97,150,0.16)",
+        "right": "#367680",
         "focus_y": 0.5
       },
       "program": {
@@ -1219,8 +1219,8 @@
       "preview": {
         "from": "#fff0f6",
         "to": "#ffe8f2",
-        "left": "rgba(226,111,158,0.20)",
-        "right": "#7b70bd",
+        "left": "rgba(197,72,125,0.18)",
+        "right": "#6c5fb5",
         "focus_y": 0.5
       },
       "program": {

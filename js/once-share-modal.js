@@ -14,7 +14,7 @@ import {
   renderOnceCardHtml,
   channelLabel,
   formatCardAsShareText,
-} from './once-card-renderer.js?v=20261211-share-v2';
+} from './once-card-renderer.js?v=20261212-close-cross';
 
 function esc(s) {
   return String(s ?? '')
@@ -480,10 +480,11 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
         </div>`;
     }
 
+    const closeLabel = state.receipt ? T('close') : T('cancel');
     overlay.innerHTML = `<div class="aipp-share-dialog" role="dialog" aria-modal="true">
       <div class="aipp-share-head">
         <h3>${esc(dialogTitle())}</h3>
-        <button type="button" class="aipp-btn aipp-btn--secondary" data-share-close ${state.sending ? 'disabled' : ''}>${esc(state.receipt ? T('close') : T('cancel'))}</button>
+        <button type="button" class="aipp-overlay-close aipp-overlay-close--inline" data-share-close title="${esc(closeLabel)}" aria-label="${esc(closeLabel)}" ${state.sending ? 'disabled' : ''}>×</button>
       </div>
       <div class="aipp-share-body">${bodyHtml}</div>
       ${state.receipt ? '' : `<div class="aipp-share-foot">

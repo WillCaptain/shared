@@ -11,7 +11,7 @@
   --aipp-surface3: #102A36;
   --aipp-text: #D7F7F6;
   --aipp-text-dim: #7FB9BA;
-  --aipp-text-muted: #4E7477;
+  --aipp-text-muted: #5C878A;
   --aipp-border: #0D5964;
   --aipp-border2: #13889A;
   --aipp-accent: #35F2E4;
@@ -34,6 +34,13 @@
   --aipp-radius-sm: 2px;
   --aipp-radius-lg: 7px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #03070A;
+  --aipp-on-danger: #03070A;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -50,7 +57,7 @@
   --aipp-text: #cdd6f4;
   --aipp-text-dim: #a6adc8;
   --aipp-text-muted: #7f849c;
-  --aipp-border: #313244;
+  --aipp-border: #3e4057;
   --aipp-border2: #585b70;
   --aipp-accent: #cba6f7;
   --aipp-accent-hover: #b4befe;
@@ -72,6 +79,13 @@
   --aipp-radius-sm: 5px;
   --aipp-radius-lg: 10px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #1e1e2e;
+  --aipp-on-danger: #1e1e2e;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -110,6 +124,13 @@
   --aipp-radius-sm: 2px;
   --aipp-radius-lg: 7px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #100203;
+  --aipp-on-danger: #100203;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -148,6 +169,13 @@
   --aipp-radius-sm: 5px;
   --aipp-radius-lg: 10px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #071019;
+  --aipp-on-danger: #071019;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -186,6 +214,13 @@
   --aipp-radius-sm: 3px;
   --aipp-radius-lg: 8px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #050B16;
+  --aipp-on-danger: #050B16;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -224,6 +259,13 @@
   --aipp-radius-sm: 5px;
   --aipp-radius-lg: 11px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #061315;
+  --aipp-on-danger: #061315;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -238,20 +280,20 @@
   --aipp-assistant-surface: #f2efe7;
   --aipp-surface3: #dddcd4;
   --aipp-text: #303936;
-  --aipp-text-dim: #65716d;
-  --aipp-text-muted: #929b96;
+  --aipp-text-dim: #4f5c58;
+  --aipp-text-muted: #66726e;
   --aipp-border: #d8d3c7;
   --aipp-border2: #c5c2b8;
-  --aipp-accent: #58778a;
-  --aipp-accent-hover: #456273;
-  --aipp-accent-glow: rgba(88,119,138,0.16);
-  --aipp-active: rgba(88,119,138,0.12);
+  --aipp-accent: #4b6d82;
+  --aipp-accent-hover: #3b586b;
+  --aipp-accent-glow: rgba(75,109,130,0.16);
+  --aipp-active: rgba(75,109,130,0.12);
   --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
   --aipp-bottom-nav-blur: 2px;
   --aipp-bottom-nav-active: var(--aipp-accent-hover);
-  --aipp-danger: #e04560;
-  --aipp-success: #2d9a6f;
-  --aipp-warning: #d97706;
+  --aipp-danger: #cc2f4b;
+  --aipp-success: #1f7a56;
+  --aipp-warning: #a15504;
   --aipp-info: #2563eb;
   --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
@@ -262,6 +304,13 @@
   --aipp-radius-sm: 5px;
   --aipp-radius-lg: 10px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #ffffff;
+  --aipp-on-danger: #ffffff;
+  --aipp-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --aipp-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --aipp-shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06);
+  --aipp-scrim: rgba(15, 23, 42, 0.34);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -300,6 +349,13 @@
   --aipp-radius-sm: 4px;
   --aipp-radius-lg: 8px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #070b14;
+  --aipp-on-danger: #070b14;
+  --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
+  --aipp-scrim: rgba(0, 0, 0, 0.56);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -314,21 +370,21 @@
   --aipp-assistant-surface: #f2e9e1;
   --aipp-surface3: #dfdad9;
   --aipp-text: #575279;
-  --aipp-text-dim: #797593;
-  --aipp-text-muted: #9893a5;
+  --aipp-text-dim: #656080;
+  --aipp-text-muted: #76718f;
   --aipp-border: #dfdad9;
   --aipp-border2: #cecacd;
-  --aipp-accent: #907aa9;
-  --aipp-accent-hover: #786593;
-  --aipp-accent-glow: rgba(144,122,169,0.16);
-  --aipp-active: rgba(144,122,169,0.13);
+  --aipp-accent: #796196;
+  --aipp-accent-hover: #664f82;
+  --aipp-accent-glow: rgba(121,97,150,0.16);
+  --aipp-active: rgba(121,97,150,0.13);
   --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
   --aipp-bottom-nav-blur: 2px;
   --aipp-bottom-nav-active: var(--aipp-accent-hover);
-  --aipp-danger: #b4637a;
+  --aipp-danger: #a84b66;
   --aipp-success: #286983;
-  --aipp-warning: #b57418;
-  --aipp-info: #3f7f89;
+  --aipp-warning: #9f5f0a;
+  --aipp-info: #367680;
   --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --aipp-font-size: 13px;
@@ -338,6 +394,13 @@
   --aipp-radius-sm: 5px;
   --aipp-radius-lg: 10px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #ffffff;
+  --aipp-on-danger: #ffffff;
+  --aipp-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --aipp-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --aipp-shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06);
+  --aipp-scrim: rgba(15, 23, 42, 0.34);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }
 
 /* GENERATED — do not edit. Source: shared/theme/themes/<id>/
@@ -352,21 +415,21 @@
   --aipp-assistant-surface: #ffe8f2;
   --aipp-surface3: #fcd9e8;
   --aipp-text: #5c4055;
-  --aipp-text-dim: #806477;
-  --aipp-text-muted: #9a7a8a;
+  --aipp-text-dim: #74596b;
+  --aipp-text-muted: #836475;
   --aipp-border: #f0c8d8;
   --aipp-border2: #e6a8c0;
-  --aipp-accent: #e26f9e;
-  --aipp-accent-hover: #cb4f83;
-  --aipp-accent-glow: rgba(226,111,158,0.20);
-  --aipp-active: rgba(226,111,158,0.13);
+  --aipp-accent: #c5487d;
+  --aipp-accent-hover: #aa3667;
+  --aipp-accent-glow: rgba(197,72,125,0.18);
+  --aipp-active: rgba(197,72,125,0.12);
   --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
   --aipp-bottom-nav-blur: 2px;
   --aipp-bottom-nav-active: var(--aipp-accent-hover);
-  --aipp-danger: #d84f72;
-  --aipp-success: #4f9f88;
-  --aipp-warning: #c98727;
-  --aipp-info: #7b70bd;
+  --aipp-danger: #c2365c;
+  --aipp-success: #2c7d66;
+  --aipp-warning: #9e620c;
+  --aipp-info: #6c5fb5;
   --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --aipp-font-size: 13px;
@@ -376,4 +439,11 @@
   --aipp-radius-sm: 8px;
   --aipp-radius-lg: 16px;
   --aipp-radius-pill: 999px;
+  --aipp-on-accent: #ffffff;
+  --aipp-on-danger: #ffffff;
+  --aipp-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --aipp-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --aipp-shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06);
+  --aipp-scrim: rgba(15, 23, 42, 0.34);
+  --aipp-focus-ring: 0 0 0 2px color-mix(in srgb, var(--aipp-accent) 42%, transparent);
 }

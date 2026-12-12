@@ -340,10 +340,11 @@ export function openOnceCardPreviewModal(card, { lang = 'en' } = {}) {
       || `<p class="aipp-scard__p aipp-scard__p--empty">${esc(isZh ? '(无正文内容)' : '(No body content)')}</p>`;
   }
 
+  const closeLabel = isZh ? '关闭' : 'Close';
   overlay.innerHTML = `<div class="aipp-share-dialog" role="dialog" aria-modal="true">
     <div class="aipp-share-head">
       <h3>${esc(c.title || (kind === 'chat_bundle' ? (isZh ? '聊天记录' : 'Chat History') : 'Once Card'))}</h3>
-      <button type="button" class="aipp-btn aipp-btn--secondary" data-scard-close>${esc(isZh ? '关闭' : 'Close')}</button>
+      <button type="button" class="aipp-overlay-close aipp-overlay-close--inline" data-scard-close title="${esc(closeLabel)}" aria-label="${esc(closeLabel)}">×</button>
     </div>
     <div class="aipp-share-body">
       ${subtitle && !subtitleRedundant ? `<div class="aipp-scard__subtitle" style="margin-bottom:8px">${esc(subtitle)}</div>` : ''}
@@ -357,10 +358,17 @@ export function openOnceCardPreviewModal(card, { lang = 'en' } = {}) {
     </div>
   </div>`;
 
-  const close = () => overlay.remove();
+  const onKeyDown = (ev) => {
+    if (ev.key === 'Escape') close();
+  };
+  const close = () => {
+    document.removeEventListener('keydown', onKeyDown);
+    overlay.remove();
+  };
   overlay.addEventListener('click', (ev) => {
     if (ev.target === overlay || ev.target.closest('[data-scard-close]')) close();
   });
+  document.addEventListener('keydown', onKeyDown);
   document.body.appendChild(overlay);
 }
 
