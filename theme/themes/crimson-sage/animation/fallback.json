@@ -1,29 +1,56 @@
 {
-  "fps": 30,
+  "schema_version": 1,
+  "fps": 20,
+  "max_particles": 0,
   "layers": [
     {
-      "blend": "screen",
+      "id": "still_wukong_cape",
+      "blend": "source-over",
+      "opacity": 0.94,
+      "nodes": [
+        {
+          "id": "calm_crimson_cape",
+          "type": "sprite_overlay",
+          "params": {
+            "asset": "animation/assets/cape.png",
+            "x": 0.244,
+            "y": 0.432,
+            "width_min": 170,
+            "width_vw": 45.0,
+            "width_max": 1080,
+            "opacity": 0.94,
+            "blend": "source-over",
+            "rotation_seconds": 0,
+            "origin_x": 0.96,
+            "origin_y": 0.06,
+            "wind_seconds": 22,
+            "wind_angle": 0.6,
+            "wind_skew": 0.5
+          }
+        }
+      ]
+    },
+    {
       "id": "still_golden_vow",
+      "blend": "screen",
+      "opacity": 1,
       "nodes": [
         {
           "id": "still_golden_lotus",
+          "type": "sprite_overlay",
           "params": {
             "asset": "animation/assets/lotus.png",
             "blend": "screen",
-            "opacity": 0.38,
+            "opacity": 0.36,
             "rotation_seconds": 0,
-            "width_max": 68,
-            "width_min": 38,
-            "width_vw": 4,
-            "x": 0.385,
-            "y": 0.365
-          },
-          "type": "sprite_overlay"
+            "width_max": 64,
+            "width_min": 32,
+            "width_vw": 3.8,
+            "x": 0.402,
+            "y": 0.402
+          }
         }
-      ],
-      "opacity": 1
+      ]
     }
-  ],
-  "max_particles": 0,
-  "schema_version": 1
+  ]
 }

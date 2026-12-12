@@ -1,70 +1,114 @@
 {
+  "schema_version": 1,
   "fps": 30,
+  "max_particles": 44,
   "layers": [
     {
-      "blend": "screen",
+      "id": "wukong_waving_cape",
+      "blend": "source-over",
+      "opacity": 0.96,
+      "nodes": [
+        {
+          "id": "crimson_hero_cape",
+          "type": "sprite_overlay",
+          "params": {
+            "asset": "animation/assets/cape.png",
+            "x": 0.244,
+            "y": 0.432,
+            "width_min": 170,
+            "width_vw": 45.0,
+            "width_max": 1080,
+            "opacity": 0.95,
+            "blend": "source-over",
+            "rotation_seconds": 0,
+            "origin_x": 0.96,
+            "origin_y": 0.06,
+            "wind_seconds": 7.5,
+            "wind_angle": 2.4,
+            "wind_skew": 2.6
+          }
+        }
+      ]
+    },
+    {
       "id": "celestial_fire",
+      "blend": "screen",
+      "opacity": 0.56,
       "nodes": [
         {
           "id": "slow_red_embers",
+          "type": "particle_emitter",
           "params": {
-            "color": "rgba(232,77,31,0.62)",
+            "color": "rgba(232,77,31,0.68)",
             "count": 24,
-            "direction": -1.57,
-            "lifetime_max": 30,
-            "lifetime_min": 12,
+            "direction": -1.72,
+            "lifetime_max": 28,
+            "lifetime_min": 11,
             "shape": "circle",
             "size_max": 3.8,
-            "size_min": 1,
-            "speed_max": 10,
-            "speed_min": 2.4,
+            "size_min": 1.0,
+            "speed_max": 10.5,
+            "speed_min": 2.6,
             "spread": 0.48
-          },
-          "type": "particle_emitter"
+          }
         },
         {
           "id": "rare_golden_embers",
+          "type": "particle_emitter",
           "params": {
-            "color": "rgba(255,190,76,0.72)",
+            "color": "rgba(255,194,82,0.76)",
             "count": 12,
-            "direction": -1.57,
-            "lifetime_max": 34,
-            "lifetime_min": 15,
+            "direction": -1.68,
+            "lifetime_max": 32,
+            "lifetime_min": 14,
             "shape": "circle",
-            "size_max": 2.5,
+            "size_max": 2.6,
             "size_min": 0.8,
-            "speed_max": 7,
-            "speed_min": 1.8,
-            "spread": 0.36
-          },
-          "type": "particle_emitter"
+            "speed_max": 7.5,
+            "speed_min": 1.9,
+            "spread": 0.38
+          }
+        },
+        {
+          "id": "zixia_violet_memory",
+          "type": "particle_emitter",
+          "params": {
+            "color": "rgba(182,132,242,0.52)",
+            "count": 8,
+            "direction": -0.25,
+            "lifetime_max": 34,
+            "lifetime_min": 16,
+            "shape": "circle",
+            "size_max": 2.8,
+            "size_min": 1.0,
+            "speed_max": 3.8,
+            "speed_min": 1.1,
+            "spread": 0.55
+          }
         }
-      ],
-      "opacity": 0.5
+      ]
     },
     {
-      "blend": "screen",
       "id": "golden_vow",
+      "blend": "screen",
+      "opacity": 1,
       "nodes": [
         {
           "id": "golden_lotus",
+          "type": "sprite_overlay",
           "params": {
             "asset": "animation/assets/lotus.png",
             "blend": "screen",
-            "opacity": 0.38,
-            "rotation_seconds": 28,
-            "width_max": 68,
-            "width_min": 38,
-            "width_vw": 4,
-            "x": 0.385,
-            "y": 0.365
-          },
-          "type": "sprite_overlay"
+            "opacity": 0.36,
+            "rotation_seconds": 30,
+            "width_max": 64,
+            "width_min": 32,
+            "width_vw": 3.8,
+            "x": 0.402,
+            "y": 0.402
+          }
         }
-      ],
-      "opacity": 1
+      ]
     }
-  ],
-  "max_particles": 36,
-  "schema_version": 1
+  ]
 }
