@@ -5,4 +5,8 @@ package org.twelve.shared.dbops;
  */
 public interface DbOperationLogSink {
     void log(DbOperationLogEvent event);
+
+    default boolean isEnabled(boolean success) {
+        return true;
+    }
 }

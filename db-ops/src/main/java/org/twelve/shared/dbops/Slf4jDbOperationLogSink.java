@@ -17,8 +17,14 @@ public final class Slf4jDbOperationLogSink implements DbOperationLogSink {
     }
 
     @Override
+    public boolean isEnabled(boolean success) {
+        if (logger == null) return false;
+        return success ? logger.isInfoEnabled() : logger.isWarnEnabled();
+    }
+
+    @Override
     public void log(DbOperationLogEvent event) {
-        if (event == null || logger == null) return;
+        if (event == null || !isEnabled(event.success())) return;
         String ts = event.timestamp() != null
                 ? DateTimeFormatter.ISO_INSTANT.format(event.timestamp())
                 : "";
