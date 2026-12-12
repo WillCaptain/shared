@@ -253,22 +253,22 @@
         "zh": "孤圣西行"
       },
       "description": {
-        "en": "A solitary Great Sage in gold armor with a glowing violet tear over his heart, Zixia fading in violet mist, and the four pilgrims walking west.",
-        "zh": "孤身低首的大圣心悬紫霞泪、远处紫衣诀别与师徒西行背影，共立于赤焰暗金天宫之下。"
+        "en": "A bowed Great Sage in burnished gold armor with a glowing violet tear over his heart, distant Zixia, golden seal calligraphy, and the four pilgrims walking west.",
+        "zh": "低首的大圣、远处的紫霞、金色小篆佛号与师徒西行背影，共立于燃烧天宫之下。"
       },
       "builtin": true,
       "previewClass": "",
       "runtime": {
         "asset": "css/themes/crimson-sage/resources/background.jpg",
         "preview_asset": "css/themes/crimson-sage/resources/preview.png",
-        "opacity": 0.72,
-        "overlay": 0.18,
+        "opacity": 0.8,
+        "overlay": 0.12,
         "focal_x": 0.5,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.72,
-        "overlay": 0.18,
+        "opacity": 0.8,
+        "overlay": 0.12,
         "focal_x": 0.5,
         "focal_y": 0.5
       }

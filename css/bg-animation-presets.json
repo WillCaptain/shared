@@ -715,15 +715,15 @@
     {
       "id": "crimson-sage-heavenly-fire",
       "label": {
-        "en": "Waving Cape & Celestial Fire",
-        "zh": "猎猎孤袍·天火金誓"
+        "en": "Celestial Fire and Golden Vow",
+        "zh": "天火金誓"
       },
       "description": {
-        "en": "Wukong's crimson battle cape whips heroically in the gale while celestial fire embers, violet memory motes, and a dark-gold lotus drift quietly.",
-        "zh": "齐天大圣的赤红披风在风沙天火中猎猎翻涌，伴以赤金火星、紫霞微尘与紧箍旁静转的暗金莲花。"
+        "en": "A quiet golden lotus turns beside the floating circlet while slow celestial embers drift upward through the fiery clouds.",
+        "zh": "紧箍咒左上方暗金莲花缓慢旋转，赤金天火微尘在云海间静静升腾。"
       },
       "builtin": true,
-      "opacity": 0.9,
+      "opacity": 0.84,
       "previewClass": "",
       "previewAsset": "css/themes/crimson-sage/animation/preview.png",
       "preview": {
@@ -736,54 +736,27 @@
       "program": {
         "schema_version": 1,
         "fps": 30,
-        "max_particles": 44,
+        "max_particles": 36,
         "layers": [
-          {
-            "id": "wukong_waving_cape",
-            "blend": "source-over",
-            "opacity": 0.96,
-            "nodes": [
-              {
-                "id": "crimson_hero_cape",
-                "type": "sprite_overlay",
-                "params": {
-                  "asset": "animation/assets/cape.png",
-                  "x": 0.225,
-                  "y": 0.402,
-                  "width_min": 160,
-                  "width_vw": 47.8,
-                  "width_max": 1240,
-                  "opacity": 0.96,
-                  "blend": "source-over",
-                  "rotation_seconds": 0,
-                  "origin_x": 0.978,
-                  "origin_y": 0.036,
-                  "wind_seconds": 7.2,
-                  "wind_angle": 2.5,
-                  "wind_skew": 2.8
-                }
-              }
-            ]
-          },
           {
             "id": "celestial_fire",
             "blend": "screen",
-            "opacity": 0.56,
+            "opacity": 0.52,
             "nodes": [
               {
                 "id": "slow_red_embers",
                 "type": "particle_emitter",
                 "params": {
-                  "color": "rgba(232,77,31,0.68)",
+                  "color": "rgba(232,77,31,0.62)",
                   "count": 24,
-                  "direction": -1.72,
-                  "lifetime_max": 28,
-                  "lifetime_min": 11,
+                  "direction": -1.57,
+                  "lifetime_max": 30,
+                  "lifetime_min": 12,
                   "shape": "circle",
                   "size_max": 3.8,
                   "size_min": 1,
-                  "speed_max": 10.5,
-                  "speed_min": 2.6,
+                  "speed_max": 10,
+                  "speed_min": 2.4,
                   "spread": 0.48
                 }
               },
@@ -791,34 +764,17 @@
                 "id": "rare_golden_embers",
                 "type": "particle_emitter",
                 "params": {
-                  "color": "rgba(255,194,82,0.76)",
+                  "color": "rgba(255,190,76,0.72)",
                   "count": 12,
-                  "direction": -1.68,
-                  "lifetime_max": 32,
-                  "lifetime_min": 14,
-                  "shape": "circle",
-                  "size_max": 2.6,
-                  "size_min": 0.8,
-                  "speed_max": 7.5,
-                  "speed_min": 1.9,
-                  "spread": 0.38
-                }
-              },
-              {
-                "id": "zixia_violet_memory",
-                "type": "particle_emitter",
-                "params": {
-                  "color": "rgba(182,132,242,0.52)",
-                  "count": 8,
-                  "direction": -0.25,
+                  "direction": -1.57,
                   "lifetime_max": 34,
-                  "lifetime_min": 16,
+                  "lifetime_min": 15,
                   "shape": "circle",
-                  "size_max": 2.8,
-                  "size_min": 1,
-                  "speed_max": 3.8,
-                  "speed_min": 1.1,
-                  "spread": 0.55
+                  "size_max": 2.5,
+                  "size_min": 0.8,
+                  "speed_max": 7,
+                  "speed_min": 1.8,
+                  "spread": 0.36
                 }
               }
             ]
@@ -834,13 +790,13 @@
                 "params": {
                   "asset": "animation/assets/lotus.png",
                   "blend": "screen",
-                  "opacity": 0.36,
-                  "rotation_seconds": 30,
-                  "width_max": 64,
-                  "width_min": 32,
-                  "width_vw": 3.6,
-                  "x": 0.412,
-                  "y": 0.402
+                  "opacity": 0.38,
+                  "rotation_seconds": 28,
+                  "width_max": 68,
+                  "width_min": 38,
+                  "width_vw": 4,
+                  "x": 0.385,
+                  "y": 0.365
                 }
               }
             ]
@@ -853,33 +809,6 @@
         "max_particles": 0,
         "layers": [
           {
-            "id": "still_wukong_cape",
-            "blend": "source-over",
-            "opacity": 0.94,
-            "nodes": [
-              {
-                "id": "calm_crimson_cape",
-                "type": "sprite_overlay",
-                "params": {
-                  "asset": "animation/assets/cape.png",
-                  "x": 0.225,
-                  "y": 0.402,
-                  "width_min": 160,
-                  "width_vw": 47.8,
-                  "width_max": 1240,
-                  "opacity": 0.95,
-                  "blend": "source-over",
-                  "rotation_seconds": 0,
-                  "origin_x": 0.978,
-                  "origin_y": 0.036,
-                  "wind_seconds": 22,
-                  "wind_angle": 0.6,
-                  "wind_skew": 0.5
-                }
-              }
-            ]
-          },
-          {
             "id": "still_golden_vow",
             "blend": "screen",
             "opacity": 1,
@@ -890,13 +819,13 @@
                 "params": {
                   "asset": "animation/assets/lotus.png",
                   "blend": "screen",
-                  "opacity": 0.36,
+                  "opacity": 0.38,
                   "rotation_seconds": 0,
-                  "width_max": 64,
-                  "width_min": 32,
-                  "width_vw": 3.6,
-                  "x": 0.412,
-                  "y": 0.402
+                  "width_max": 68,
+                  "width_min": 38,
+                  "width_vw": 4,
+                  "x": 0.385,
+                  "y": 0.365
                 }
               }
             ]

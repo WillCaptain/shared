@@ -4,33 +4,6 @@
   "max_particles": 0,
   "layers": [
     {
-      "id": "still_wukong_cape",
-      "blend": "source-over",
-      "opacity": 0.94,
-      "nodes": [
-        {
-          "id": "calm_crimson_cape",
-          "type": "sprite_overlay",
-          "params": {
-            "asset": "animation/assets/cape.png",
-            "x": 0.225,
-            "y": 0.402,
-            "width_min": 160,
-            "width_vw": 47.8,
-            "width_max": 1240,
-            "opacity": 0.95,
-            "blend": "source-over",
-            "rotation_seconds": 0,
-            "origin_x": 0.978,
-            "origin_y": 0.036,
-            "wind_seconds": 22,
-            "wind_angle": 0.6,
-            "wind_skew": 0.5
-          }
-        }
-      ]
-    },
-    {
       "id": "still_golden_vow",
       "blend": "screen",
       "opacity": 1,
@@ -41,13 +14,13 @@
           "params": {
             "asset": "animation/assets/lotus.png",
             "blend": "screen",
-            "opacity": 0.36,
+            "opacity": 0.38,
             "rotation_seconds": 0,
-            "width_max": 64,
-            "width_min": 32,
-            "width_vw": 3.6,
-            "x": 0.412,
-            "y": 0.402
+            "width_max": 68,
+            "width_min": 38,
+            "width_vw": 4,
+            "x": 0.385,
+            "y": 0.365
           }
         }
       ]

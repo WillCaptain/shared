@@ -17,8 +17,8 @@
       "zh": "齐天大圣·赤焰孤誓"
     },
     "description": {
-      "en": "The bowed Great Sage in burnished gold beneath burning clouds, his crimson cape whipping in the gale as an undying violet memory gazes from afar.",
-      "zh": "赤焰暗金之下孤身低首的齐天大圣，猎猎红披风迎风翻涌，心藏一滴紫霞泪，义无反顾踏上西行路。"
+      "en": "A solitary eastern hero beneath the burning celestial court, bound by a golden vow and an undying violet memory.",
+      "zh": "天宫赤焰之下的东方孤勇者，以金色紧箍为誓，心藏一缕不灭紫霞。"
     },
     "atmosphere": "gradient-line",
     "fx": {
@@ -61,13 +61,11 @@
   },
   "resources": {
     "background": "resources/background.jpg",
-    "cape": "resources/cape.png",
     "icon": "resources/icon.png",
     "lotus": "resources/lotus.png",
     "preview": "resources/preview.png"
   },
   "animation_assets": {
-    "animation/assets/cape.png": "resources/cape.png",
     "animation/assets/lotus.png": "resources/lotus.png"
   },
   "background": {
@@ -76,25 +74,25 @@
       "zh": "孤圣西行"
     },
     "description": {
-      "en": "A solitary Great Sage in gold armor with a glowing violet tear over his heart, Zixia fading in violet mist, and the four pilgrims walking west.",
-      "zh": "孤身低首的大圣心悬紫霞泪、远处紫衣诀别与师徒西行背影，共立于赤焰暗金天宫之下。"
+      "en": "A bowed Great Sage in burnished gold armor with a glowing violet tear over his heart, distant Zixia, golden seal calligraphy, and the four pilgrims walking west.",
+      "zh": "低首的大圣、远处的紫霞、金色小篆佛号与师徒西行背影，共立于燃烧天宫之下。"
     },
-    "opacity": 0.72,
-    "overlay": 0.18,
+    "opacity": 0.80,
+    "overlay": 0.12,
     "focal_x": 0.5,
     "focal_y": 0.5
   },
   "animation": {
     "id": "crimson-sage-heavenly-fire",
     "label": {
-      "en": "Waving Cape & Celestial Fire",
-      "zh": "猎猎孤袍·天火金誓"
+      "en": "Celestial Fire and Golden Vow",
+      "zh": "天火金誓"
     },
     "description": {
-      "en": "Wukong's crimson battle cape whips heroically in the gale while celestial fire embers, violet memory motes, and a dark-gold lotus drift quietly.",
-      "zh": "齐天大圣的赤红披风在风沙天火中猎猎翻涌，伴以赤金火星、紫霞微尘与紧箍旁静转的暗金莲花。"
+      "en": "A quiet golden lotus turns beside the floating circlet while slow celestial embers drift upward through the fiery clouds.",
+      "zh": "紧箍咒左上方暗金莲花缓慢旋转，赤金天火微尘在云海间静静升腾。"
     },
-    "opacity": 0.90,
+    "opacity": 0.84,
     "preview": {
       "from": "#100203",
       "to": "#35120D",
