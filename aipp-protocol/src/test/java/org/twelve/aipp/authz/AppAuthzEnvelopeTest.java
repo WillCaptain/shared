@@ -19,7 +19,7 @@ class AppAuthzEnvelopeTest {
     static class SampleAnnotatedEndpoint {}
 
     @Test
-    void roundTripsEnvelopeAndEvaluatesPrecedenceDeterministically() {
+    void roundTripsEnvelopeAndKeepsPerFunctionReadableNodesStrictlyIsolated() {
         AppAuthzEnvelope env = new AppAuthzEnvelope(
                 AppAuthzEnvelope.SCHEMA,
                 "org_acme",
@@ -29,31 +29,48 @@ class AppAuthzEnvelopeTest {
                 true,
                 "",
                 "open",
-                List.of("note-one::note_search"),
+                List.of("note-one::fn_a", "note-one::fn_b"),
                 List.of("note-one::note_delete"),
-                Map.of("note-one::note_search", DataScope.NODE),
+                Map.of(
+                        "note-one::fn_a", new AppAuthzEnvelope.FunctionScopeRule(
+                                DataScope.CUSTOM_NODES, false, NodeResolutionMode.IDS,
+                                List.of("node_a"), List.of()),
+                        "note-one::fn_b", new AppAuthzEnvelope.FunctionScopeRule(
+                                DataScope.CUSTOM_NODES, true, NodeResolutionMode.IDS,
+                                List.of("node_b"), List.of())),
                 "n_rd",
                 List.of("n_rd"),
                 List.of("n_root", "n_rd"),
                 List.of("r_eng"),
-                List.of("n_rd", "n_rd_be"),
-                List.of("/n_root/n_rd/"),
-                NodeResolutionMode.IDS,
                 5L,
                 9L);
 
         AppAuthzEnvelope decoded = AppAuthzEnvelope.decodeHeader(env.encodeHeader());
         assertThat(decoded.tenantId()).isEqualTo("org_acme");
-        assertThat(decoded.evaluate("note_search", true).allowed()).isTrue();
+        assertThat(decoded.evaluate("fn_a", true).allowed()).isTrue();
         assertThat(decoded.evaluate("note_delete", false).allowed()).isFalse();
         assertThat(decoded.evaluate("note_delete", false).reason()).isEqualTo(AippFunctionAuthoritySpec.DENY_EXPLICIT_DENY);
         assertThat(decoded.evaluate("note_list", false).allowed()).isTrue();
         assertThat(decoded.evaluate("note_admin_wipe", true).allowed()).isFalse();
         assertThat(decoded.evaluate("note_admin_wipe", true).reason()).isEqualTo(AippFunctionAuthoritySpec.DENY_GRANT_REQUIRED);
 
-        DataScopeContext scope = decoded.resolveDataScope("note_search", DataScope.OWN);
-        assertThat(scope.scope()).isEqualTo(DataScope.NODE);
-        assertThat(scope.readableNodeIds()).containsExactly("n_rd", "n_rd_be");
+        // Per-function node isolation (P0-4): fn_a MUST NOT inherit node_b from fn_b
+        DataScopeContext scopeA = decoded.resolveDataScope("fn_a", DataScope.OWN);
+        assertThat(scopeA.scope()).isEqualTo(DataScope.CUSTOM_NODES);
+        assertThat(scopeA.includeOwn()).isFalse();
+        assertThat(scopeA.readableNodeIds()).containsExactly("node_a");
+        assertThat(DataScopeMatcher.matchesScope(scopeA, "org_acme", "other", "node_a", "/r/node_a/")).isTrue();
+        assertThat(DataScopeMatcher.matchesScope(scopeA, "org_acme", "other", "node_b", "/r/node_b/")).isFalse();
+
+        DataScopeContext scopeB = decoded.resolveDataScope("fn_b", DataScope.OWN);
+        assertThat(scopeB.readableNodeIds()).containsExactly("node_b");
+        assertThat(DataScopeMatcher.matchesScope(scopeB, "org_acme", "other", "node_a", "/r/node_a/")).isFalse();
+        assertThat(DataScopeMatcher.matchesScope(scopeB, "org_acme", "other", "node_b", "/r/node_b/")).isTrue();
+
+        // Unlisted function with NODE fallback in enterprise org narrows safely to OWN (no node leak)
+        DataScopeContext unlisted = decoded.resolveDataScope("note_list", DataScope.NODE);
+        assertThat(unlisted.scope()).isEqualTo(DataScope.OWN);
+        assertThat(unlisted.readableNodeIds()).isEmpty();
     }
 
     @Test

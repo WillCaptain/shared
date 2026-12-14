@@ -15,9 +15,11 @@ import java.util.Map;
  * Compact per-App authorization envelope injected by the Host onto outbound AIPP requests
  * ({@code X-Ones-App-Authz}, wire schema {@code shared.app-authz-envelope/v1}).
  *
- * <p>Allows an AIPP's lightweight {@code HandlerInterceptor} to enforce {@code @RequireFunctionAuthority}
- * by {@code function_id} locally in-memory for both tool calls and native REST endpoints,
- * with zero network calls and zero dependency on {@code user-one}.
+ * <p>Carries per-function data-scope rules ({@link FunctionScopeRule}) so readable nodes and
+ * resolution modes never bleed across distinct functions of the same App. Allows an AIPP's
+ * lightweight {@code HandlerInterceptor} to enforce {@code @RequireFunctionAuthority} locally
+ * in-memory for both tool calls and native REST endpoints, with zero network calls and zero
+ * dependency on the identity authority.
  */
 public record AppAuthzEnvelope(
         @JsonProperty("schema") String schema,
@@ -30,20 +32,17 @@ public record AppAuthzEnvelope(
         @JsonProperty("default_tool_policy") String defaultToolPolicy,
         @JsonProperty("allowed_function_ids") List<String> allowedFunctionIds,
         @JsonProperty("denied_function_ids") List<String> deniedFunctionIds,
-        @JsonProperty("function_scopes") Map<String, DataScope> functionScopes,
+        @JsonProperty("function_rules") Map<String, FunctionScopeRule> functionRules,
         @JsonProperty("primary_node_id") String primaryNodeId,
         @JsonProperty("member_node_ids") List<String> memberNodeIds,
         @JsonProperty("ancestor_node_ids") List<String> ancestorNodeIds,
         @JsonProperty("role_ids") List<String> roleIds,
-        @JsonProperty("readable_node_ids") List<String> readableNodeIds,
-        @JsonProperty("readable_node_paths") List<String> readableNodePaths,
-        @JsonProperty("node_resolution_mode") NodeResolutionMode resolutionMode,
         @JsonProperty("org_version") long orgVersion,
         @JsonProperty("policy_version") long policyVersion) {
 
     public static final String SCHEMA = "shared.app-authz-envelope/v1";
-    public static final int MAX_JSON_BYTES = 16 * 1024;
-    public static final int MAX_HEADER_CHARS = 24 * 1024;
+    public static final int MAX_JSON_BYTES = 32 * 1024;
+    public static final int MAX_HEADER_CHARS = 48 * 1024;
 
     private static final ObjectMapper JSON = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -51,6 +50,26 @@ public record AppAuthzEnvelope(
     public record Decision(boolean allowed, String reason) {
         public static Decision allow(String reason) { return new Decision(true, reason); }
         public static Decision deny(String reason) { return new Decision(false, reason); }
+    }
+
+    /** Per-function data-scope grant details preserved independently (never unioned across functions). */
+    public record FunctionScopeRule(
+            @JsonProperty("data_scope") DataScope scope,
+            @JsonProperty("include_own") boolean includeOwn,
+            @JsonProperty("node_resolution_mode") NodeResolutionMode resolutionMode,
+            @JsonProperty("readable_node_ids") List<String> readableNodeIds,
+            @JsonProperty("readable_node_paths") List<String> readableNodePaths) {
+        public FunctionScopeRule {
+            scope = scope == null ? DataScope.OWN : scope;
+            resolutionMode = resolutionMode == null ? NodeResolutionMode.IDS : resolutionMode;
+            readableNodeIds = readableNodeIds == null ? List.of() : List.copyOf(readableNodeIds);
+            readableNodePaths = readableNodePaths == null ? List.of() : List.copyOf(readableNodePaths);
+            if (scope == DataScope.NONE) {
+                includeOwn = false;
+                readableNodeIds = List.of();
+                readableNodePaths = List.of();
+            }
+        }
     }
 
     public AppAuthzEnvelope {
@@ -71,13 +90,10 @@ public record AppAuthzEnvelope(
         defaultToolPolicy = "allowlist".equalsIgnoreCase(defaultToolPolicy) ? "allowlist" : "open";
         allowedFunctionIds = allowedFunctionIds == null ? List.of() : List.copyOf(allowedFunctionIds);
         deniedFunctionIds = deniedFunctionIds == null ? List.of() : List.copyOf(deniedFunctionIds);
-        functionScopes = functionScopes == null ? Map.of() : Map.copyOf(new LinkedHashMap<>(functionScopes));
+        functionRules = functionRules == null ? Map.of() : Map.copyOf(new LinkedHashMap<>(functionRules));
         memberNodeIds = memberNodeIds == null ? List.of() : List.copyOf(memberNodeIds);
         ancestorNodeIds = ancestorNodeIds == null ? List.of() : List.copyOf(ancestorNodeIds);
         roleIds = roleIds == null ? List.of() : List.copyOf(roleIds);
-        readableNodeIds = readableNodeIds == null ? List.of() : List.copyOf(readableNodeIds);
-        readableNodePaths = readableNodePaths == null ? List.of() : List.copyOf(readableNodePaths);
-        resolutionMode = resolutionMode == null ? NodeResolutionMode.IDS : resolutionMode;
     }
 
     /**
@@ -105,10 +121,41 @@ public record AppAuthzEnvelope(
         return Decision.allow("default_open");
     }
 
-    /** Builds a {@link DataScopeContext} for {@code functionId} using envelope metadata. */
+    /**
+     * Builds a {@link DataScopeContext} strictly for {@code functionId} using only that function's
+     * own {@link FunctionScopeRule} — never merging readable nodes or modes from other functions.
+     */
     public DataScopeContext resolveDataScope(String functionId, DataScope fallbackScope) {
         String canonical = normalizeFunctionId(functionId);
-        DataScope scope = functionScopes.getOrDefault(canonical, fallbackScope == null ? DataScope.OWN : fallbackScope);
+        FunctionScopeRule rule = functionRules.get(canonical);
+        if (rule != null) {
+            return new DataScopeContext(
+                    DataScopeContext.SCHEMA,
+                    tenantId,
+                    orgType,
+                    userId,
+                    canonical,
+                    rule.scope(),
+                    rule.includeOwn(),
+                    rule.resolutionMode(),
+                    rule.readableNodeIds(),
+                    rule.readableNodePaths(),
+                    primaryNodeId,
+                    memberNodeIds,
+                    ancestorNodeIds,
+                    roleIds,
+                    orgVersion,
+                    policyVersion,
+                    Map.of());
+        }
+        DataScope scope = fallbackScope == null ? DataScope.OWN : fallbackScope;
+        if ("personal".equals(orgType) && scope != DataScope.NONE) {
+            scope = DataScope.ORG;
+        }
+        // Without an explicit per-function rule, never grant node-scoped access to arbitrary nodes.
+        if (scope == DataScope.NODE || scope == DataScope.SELF_NODE || scope == DataScope.CUSTOM_NODES) {
+            scope = DataScope.OWN;
+        }
         return new DataScopeContext(
                 DataScopeContext.SCHEMA,
                 tenantId,
@@ -116,10 +163,10 @@ public record AppAuthzEnvelope(
                 userId,
                 canonical,
                 scope,
-                true,
-                resolutionMode,
-                readableNodeIds,
-                readableNodePaths,
+                scope != DataScope.NONE,
+                NodeResolutionMode.IDS,
+                List.of(),
+                List.of(),
                 primaryNodeId,
                 memberNodeIds,
                 ancestorNodeIds,

@@ -12,6 +12,7 @@ import org.twelve.aipp.AippFunctionAuthoritySpec;
 import org.twelve.aipp.authz.AppAuthzEnvelope;
 import org.twelve.aipp.authz.AuthzContextHolder;
 import org.twelve.aipp.authz.DataScope;
+import org.twelve.aipp.authz.DataScopeContext;
 import org.twelve.aipp.authz.NodeResolutionMode;
 import org.twelve.aipp.authz.RequireFunctionAuthority;
 import org.twelve.aipp.host.AippProxyHeaders;
@@ -36,7 +37,9 @@ class AippFunctionAuthorityInterceptorTest {
             return Map.of(
                     "ok", true,
                     "tenant", AuthzContextHolder.currentTenantId(),
-                    "scope", scope == null ? "" : scope.scope().wire());
+                    "function_id", scope == null ? "" : scope.functionId(),
+                    "scope", scope == null ? "" : scope.scope().wire(),
+                    "nodes", scope == null ? List.of() : scope.readableNodeIds());
         }
 
         @DeleteMapping("/api/demo/wipe")
@@ -47,7 +50,7 @@ class AippFunctionAuthorityInterceptorTest {
     }
 
     @Test
-    void filterAndInterceptorEnforceEnvelopeAndBindResolvedDataScope() throws Exception {
+    void filterAndInterceptorEnforceEnvelopeAndOverrideGenericDataScopePerFunction() throws Exception {
         MockMvc mvc = MockMvcBuilders.standaloneSetup(new DemoController())
                 .addFilters(new AippAuthzContextFilter())
                 .addInterceptors(new AippFunctionAuthorityInterceptor("demo-one", true))
@@ -64,26 +67,28 @@ class AippFunctionAuthorityInterceptorTest {
                 "open",
                 List.of("demo-one::demo_search"),
                 List.of("demo-one::demo_wipe"),
-                Map.of("demo-one::demo_search", DataScope.NODE),
+                Map.of("demo-one::demo_search", new AppAuthzEnvelope.FunctionScopeRule(
+                        DataScope.NODE, true, NodeResolutionMode.IDS, List.of("n_rd"), List.of())),
                 "n_rd",
                 List.of("n_rd"),
                 List.of("n_root", "n_rd"),
                 List.of("r_eng"),
-                List.of("n_rd"),
-                List.of("/n_root/n_rd/"),
-                NodeResolutionMode.IDS,
                 2L,
                 4L);
         String encoded = env.encodeHeader();
+        // Generic proxy header with empty functionId and OWN scope must be replaced with demo_search's NODE rule
+        String genericScopeHeader = DataScopeContext.ownOnly("org_acme", "enterprise", "u-1", "").encodeHeader();
 
-        // Allowed endpoint receives bound tenant and resolved NODE DataScopeContext
         mvc.perform(get("/api/demo/search")
                         .header(AippProxyHeaders.USER_ID, "u-1")
                         .header(AippProxyHeaders.ORG_ID, "org_acme")
+                        .header(AippProxyHeaders.AUTHZ_CONTEXT, genericScopeHeader)
                         .header(AippProxyHeaders.APP_AUTHZ, encoded))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.tenant").value("org_acme"))
-                .andExpect(jsonPath("$.scope").value("node"));
+                .andExpect(jsonPath("$.function_id").value("demo-one::demo_search"))
+                .andExpect(jsonPath("$.scope").value("node"))
+                .andExpect(jsonPath("$.nodes[0]").value("n_rd"));
 
         // Explicitly denied endpoint is blocked with 403 JSON before controller runs
         mvc.perform(delete("/api/demo/wipe")
@@ -98,7 +103,18 @@ class AippFunctionAuthorityInterceptorTest {
         // Missing envelope under requireEnvelope=true fails closed
         mvc.perform(get("/api/demo/search"))
                 .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.reason").value(AippFunctionAuthoritySpec.DENY_GRANT_REQUIRED));
+                .andExpect(jsonPath("$.reason").value(AippFunctionAuthoritySpec.DENY_AUTHORITY_UNAVAILABLE));
+
+        // Even with requireEnvelope=false, a multi-tenant Host request (X-Ones-Org-Id present) without envelope fails closed
+        MockMvc softMvc = MockMvcBuilders.standaloneSetup(new DemoController())
+                .addFilters(new AippAuthzContextFilter())
+                .addInterceptors(new AippFunctionAuthorityInterceptor("demo-one", false))
+                .build();
+        softMvc.perform(get("/api/demo/search")
+                        .header(AippProxyHeaders.USER_ID, "u-1")
+                        .header(AippProxyHeaders.ORG_ID, "org_acme"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.reason").value(AippFunctionAuthoritySpec.DENY_AUTHORITY_UNAVAILABLE));
 
         // Mismatched tenant header fails closed in filter
         MockHttpServletRequest badReq = new MockHttpServletRequest("GET", "/api/demo/search");

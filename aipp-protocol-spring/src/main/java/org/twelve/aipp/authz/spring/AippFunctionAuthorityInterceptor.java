@@ -52,10 +52,11 @@ public class AippFunctionAuthorityInterceptor implements HandlerInterceptor {
         FunctionPointDescriptor desc = FunctionPointDescriptor.fromAnnotation(defaultAppId, ann);
         AppAuthzEnvelope envelope = AuthzContextHolder.currentEnvelope();
         if (envelope == null) {
-            if (!requireEnvelope) {
+            boolean hasHostIdentity = AuthzContextHolder.currentTenantId() != null;
+            if (!requireEnvelope && !hasHostIdentity && !desc.requiresAuthority()) {
                 return true;
             }
-            writeDenied(response, desc.functionId(), AippFunctionAuthoritySpec.DENY_GRANT_REQUIRED);
+            writeDenied(response, desc.functionId(), AippFunctionAuthoritySpec.DENY_AUTHORITY_UNAVAILABLE);
             return false;
         }
 
@@ -66,7 +67,8 @@ public class AippFunctionAuthorityInterceptor implements HandlerInterceptor {
         }
 
         DataScopeContext existingScope = AuthzContextHolder.currentDataScope();
-        if (existingScope == null && desc.supportsDataScope()) {
+        if (desc.supportsDataScope()
+                && (existingScope == null || !desc.functionId().equals(existingScope.functionId()))) {
             AuthzContextHolder.updateDataScope(envelope.resolveDataScope(desc.functionId(), desc.defaultDataScope()));
         }
         return true;

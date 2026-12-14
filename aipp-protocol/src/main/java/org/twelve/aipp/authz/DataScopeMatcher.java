@@ -37,8 +37,12 @@ public final class DataScopeMatcher {
         if (ctx.scope() == DataScope.OWN) {
             return false;
         }
+        if (recordNodeId != null && !ctx.readableNodeIds().isEmpty()
+                && ctx.readableNodeIds().contains(recordNodeId)) {
+            return true;
+        }
         if (ctx.resolutionMode() == NodeResolutionMode.IDS) {
-            return recordNodeId != null && ctx.readableNodeIds().contains(recordNodeId);
+            return false;
         }
         if (recordNodePath == null || recordNodePath.isBlank()) {
             return false;

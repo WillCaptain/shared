@@ -51,6 +51,25 @@ class DataScopeMatcherTest {
     }
 
     @Test
+    void exactNodeIdsStayExactEvenAlongsidePathPrefixSubtrees() {
+        DataScopeContext mixed = new DataScopeContext(
+                DataScopeContext.SCHEMA, "org_big", "enterprise", "director", "note-one::note_search",
+                DataScope.CUSTOM_NODES, false, NodeResolutionMode.PATH_PREFIX,
+                List.of("n_exact_parent"), List.of("/n_root/n_subtree/"),
+                "n_hq", List.of("n_hq"), List.of("n_root", "n_hq"), List.of("r_dir"), 1, 2, Map.of());
+
+        // Exact node matches itself
+        assertThat(DataScopeMatcher.matchesScope(mixed, "org_big", "other", "n_exact_parent", "/n_root/n_exact_parent/"))
+                .isTrue();
+        // Child of exact node MUST NOT match (no accidental prefix expansion)
+        assertThat(DataScopeMatcher.matchesScope(mixed, "org_big", "other", "n_exact_child", "/n_root/n_exact_parent/n_exact_child/"))
+                .isFalse();
+        // Descendant of explicit subtree prefix matches
+        assertThat(DataScopeMatcher.matchesScope(mixed, "org_big", "other", "n_sub_child", "/n_root/n_subtree/n_sub_child/"))
+                .isTrue();
+    }
+
+    @Test
     void matchesResourceAclWithoutOrgTreeCallbackAndBlocksNoneScope() {
         DataScopeContext ctx = new DataScopeContext(
                 DataScopeContext.SCHEMA, "org_acme", "enterprise", "alice", "note-one::note_search",
