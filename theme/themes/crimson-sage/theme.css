@@ -1,11 +1,11 @@
 /* Theme-local CSS for crimson-sage. Loaded after shared standard CSS. */
 html[data-aipp-background="crimson-sage"] {
-  --aipp-shell-wall-opacity: 0.68;
+  --aipp-shell-wall-opacity: 0.72;
   --aipp-shell-wall-image: url("./resources/background.jpg");
   --aipp-shell-wall-position: 50% 50%;
   --aipp-shell-wall-overlay:
-    radial-gradient(circle at 57% 47%, rgba(168, 42, 16, .08), transparent 36%),
-    linear-gradient(180deg, rgba(16, 2, 3, .18), rgba(16, 2, 3, .32));
+    radial-gradient(circle at 61% 47%, rgba(168, 42, 16, .08), transparent 36%),
+    linear-gradient(180deg, rgba(16, 2, 3, .16), rgba(16, 2, 3, .28));
 }
 
 html[data-aipp-palette="crimson-sage"] .topbar,

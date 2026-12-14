@@ -74,11 +74,11 @@
       "en": "Backlit against a swirling gold-foil fire vortex, Sun Wukong rises with the Ruyi Jingu Bang while his tattered crimson cape sweeps across obsidian darkness.",
       "zh": "玄暗虚空之中金箔烈焰旋涡奔涌，齐天大圣背影负棒踏光而起，赤红长披风如泼墨长虹掠过暗夜。"
     },
-    "opacity": 0.68,
-    "overlay": 0.26,
+    "opacity": 0.72,
+    "overlay": 0.22,
     "focal_x": 0.5,
     "focal_y": 0.5,
-    "narrow_focal_x": 0.57
+    "narrow_focal_x": 0.61
   },
   "animation": {
     "id": "crimson-sage-heavenly-fire",

@@ -12,7 +12,7 @@
           "id": "still_molten_halo",
           "type": "magic_mist",
           "params": {
-            "x": 0.57,
+            "x": 0.61,
             "y": 0.47,
             "radius": 170,
             "orbit_radius": 48,
