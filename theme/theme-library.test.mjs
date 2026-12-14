@@ -23,7 +23,8 @@ test('all built-in themes are discovered from self-contained directories', () =>
   const ids = library.themes.map((theme) => theme.id);
   assert.deepEqual(ids, [
     'arc-grid', 'bamboo-night', 'catppuccin-mocha', 'celadon-tea', 'crimson-sage', 'dark', 'default', 'default-dark',
-    'gilded-confluence', 'hatsune-miku', 'light', 'panda', 'rose-pine-dawn', 'sakura-pop',
+    'dunhuang-silk', 'gilded-confluence', 'hatsune-miku', 'jiangnan-rain', 'light', 'midnight-study', 'panda',
+    'rose-pine-dawn', 'sakura-pop',
   ]);
   for (const theme of library.themes) {
     assert.equal(theme.manifest.id, theme.id);
@@ -96,8 +97,8 @@ test('theme catalog is ordered light, dark, then featured', () => {
     new URL('../css/theme-presets.json', import.meta.url), 'utf8')).presets.map((item) => item.id);
   assert.deepEqual(ids, [
     'default', 'light', 'rose-pine-dawn', 'sakura-pop', 'panda', 'celadon-tea',
-    'default-dark', 'dark', 'catppuccin-mocha', 'arc-grid', 'bamboo-night',
-    'hatsune-miku', 'gilded-confluence', 'crimson-sage',
+    'default-dark', 'dark', 'catppuccin-mocha', 'arc-grid', 'bamboo-night', 'midnight-study',
+    'dunhuang-silk', 'hatsune-miku', 'jiangnan-rain', 'gilded-confluence', 'crimson-sage',
   ]);
 });
 

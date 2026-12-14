@@ -1,67 +1,77 @@
 {
   "schema_version": 1,
   "fps": 30,
-  "max_particles": 36,
+  "max_particles": 40,
   "layers": [
     {
-      "id": "celestial_fire",
+      "id": "vortex_fire_aura",
       "blend": "screen",
-      "opacity": 0.52,
+      "opacity": 0.44,
       "nodes": [
         {
-          "id": "slow_red_embers",
-          "type": "particle_emitter",
+          "id": "molten_vortex_breath",
+          "type": "magic_mist",
           "params": {
-            "color": "rgba(232,77,31,0.62)",
-            "count": 24,
-            "direction": -1.57,
-            "lifetime_max": 30,
-            "lifetime_min": 12,
-            "shape": "circle",
-            "size_max": 3.8,
-            "size_min": 1,
-            "speed_max": 10,
-            "speed_min": 2.4,
-            "spread": 0.48
-          }
-        },
-        {
-          "id": "rare_golden_embers",
-          "type": "particle_emitter",
-          "params": {
-            "color": "rgba(255,190,76,0.72)",
-            "count": 12,
-            "direction": -1.57,
-            "lifetime_max": 34,
-            "lifetime_min": 15,
-            "shape": "circle",
-            "size_max": 2.5,
-            "size_min": 0.8,
-            "speed_max": 7,
-            "speed_min": 1.8,
-            "spread": 0.36
+            "x": 0.67,
+            "y": 0.47,
+            "radius": 170,
+            "orbit_radius": 52,
+            "blobs": 6,
+            "speed": 0.24,
+            "blur": 56,
+            "color": "rgba(255,214,102,0.44)",
+            "color_alt": "rgba(229,84,45,0.40)",
+            "intensity": 0.36
           }
         }
       ]
     },
     {
-      "id": "golden_vow",
+      "id": "celestial_embers",
       "blend": "screen",
-      "opacity": 1,
+      "opacity": 0.68,
       "nodes": [
         {
-          "id": "golden_lotus",
-          "type": "sprite_overlay",
+          "id": "ember_wind_pointer",
+          "type": "pointer_field",
           "params": {
-            "asset": "animation/assets/lotus.png",
-            "blend": "screen",
-            "opacity": 0.34,
-            "rotation_seconds": 30,
-            "width_max": 60,
-            "width_min": 30,
-            "width_vw": 3.4,
-            "x": 0.432,
-            "y": 0.435
+            "radius": 0.24,
+            "strength": -0.6,
+            "swirl": 2.2
+          }
+        },
+        {
+          "id": "rising_crimson_embers",
+          "type": "particle_emitter",
+          "params": {
+            "color": "rgba(232,77,31,0.65)",
+            "count": 24,
+            "direction": -1.70,
+            "lifetime_max": 30,
+            "lifetime_min": 12,
+            "shape": "circle",
+            "size_max": 3.4,
+            "size_min": 1.0,
+            "speed_max": 9.0,
+            "speed_min": 2.2,
+            "spread": 0.52
+          }
+        },
+        {
+          "id": "molten_gold_sparks",
+          "type": "particle_emitter",
+          "params": {
+            "color": "rgba(255,212,106,0.78)",
+            "count": 16,
+            "direction": -1.65,
+            "lifetime_max": 34,
+            "lifetime_min": 14,
+            "shape": "circle",
+            "size_max": 2.4,
+            "size_min": 0.8,
+            "speed_max": 7.4,
+            "speed_min": 1.8,
+            "spread": 0.42
           }
         }
       ]

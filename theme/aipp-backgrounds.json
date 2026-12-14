@@ -249,12 +249,12 @@
     {
       "id": "crimson-sage",
       "label": {
-        "en": "Sunset Rampart Vow",
-        "zh": "城楼夕照·孤圣西行"
+        "en": "Golden Vortex Ascension",
+        "zh": "金焰归来 · 佛魔一念"
       },
       "description": {
-        "en": "Wukong and Zixia stand on opposing twilight battlements above a sea of burning clouds, separated by the floating golden circlet as the four pilgrims walk west.",
-        "zh": "夕照古城断垣两侧，大圣心怀紫霞泪、紫霞执剑凝望，金箍悬于赤焰云海之间，师徒四人踏入西行金光。"
+        "en": "Backlit against a swirling gold-foil fire vortex, Sun Wukong rises with the Ruyi Jingu Bang while his tattered crimson cape sweeps across obsidian darkness.",
+        "zh": "玄暗虚空之中金箔烈焰旋涡奔涌，齐天大圣背影负棒踏光而起，赤红长披风如泼墨长虹掠过暗夜。"
       },
       "builtin": true,
       "previewClass": "",

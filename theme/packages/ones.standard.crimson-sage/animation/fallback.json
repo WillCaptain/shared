@@ -4,23 +4,24 @@
   "max_particles": 0,
   "layers": [
     {
-      "id": "still_golden_vow",
+      "id": "quiet_vortex_halo",
       "blend": "screen",
-      "opacity": 1,
+      "opacity": 0.24,
       "nodes": [
         {
-          "id": "still_golden_lotus",
-          "type": "sprite_overlay",
+          "id": "still_molten_halo",
+          "type": "magic_mist",
           "params": {
-            "asset": "animation/assets/lotus.png",
-            "blend": "screen",
-            "opacity": 0.34,
-            "rotation_seconds": 0,
-            "width_max": 60,
-            "width_min": 30,
-            "width_vw": 3.4,
-            "x": 0.432,
-            "y": 0.435
+            "x": 0.67,
+            "y": 0.47,
+            "radius": 170,
+            "orbit_radius": 48,
+            "blobs": 5,
+            "speed": 0,
+            "blur": 64,
+            "color": "rgba(255,214,102,0.34)",
+            "color_alt": "rgba(229,84,45,0.28)",
+            "intensity": 0.30
           }
         }
       ]

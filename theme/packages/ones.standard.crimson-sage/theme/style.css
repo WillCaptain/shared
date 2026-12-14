@@ -2,5 +2,5 @@
 :theme .topbar { position: relative; border-bottom-color: transparent; }
 :theme .topbar::after {
   content:""; position:absolute; left:0; right:0; bottom:0; height:1px; pointer-events:none;
-  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--aipp-accent) 70%,transparent),#c4a7e7,#89b4fa,transparent); opacity:.85;
+  background:linear-gradient(90deg,transparent 2%,rgba(166,55,24,.45) 20%,#d7a047 48%,#e5542d 74%,transparent 98%); opacity:.9;
 }
