@@ -83,4 +83,45 @@ class AppAuthzEnvelopeTest {
         assertThat(desc.requiresAuthority()).isTrue();
         assertThat(desc.toWireMap()).containsEntry(AippFunctionAuthoritySpec.FIELD_FUNCTION_ID, "note-one::note_delete");
     }
+
+    @Test
+    void deduplicatesSharedNodeSetsFor14FunctionsWith60UuidsWithinHeaderBudget() {
+        List<String> shared60 = new java.util.ArrayList<>();
+        for (int i = 0; i < 60; i++) {
+            shared60.add(java.util.UUID.randomUUID().toString());
+        }
+        String isolatedExtra = java.util.UUID.randomUUID().toString();
+
+        List<String> allowed = new java.util.ArrayList<>();
+        Map<String, AppAuthzEnvelope.FunctionScopeRule> rules = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < 14; i++) {
+            String fid = "memory-one::fn_" + i;
+            allowed.add(fid);
+            rules.put(fid, new AppAuthzEnvelope.FunctionScopeRule(
+                    DataScope.CUSTOM_NODES, true, NodeResolutionMode.IDS, shared60, List.of()));
+        }
+        // Add a 15th function with a distinct node to prove deduplication never merges distinct sets
+        allowed.add("memory-one::fn_isolated");
+        rules.put("memory-one::fn_isolated", new AppAuthzEnvelope.FunctionScopeRule(
+                DataScope.CUSTOM_NODES, false, NodeResolutionMode.IDS, List.of(isolatedExtra), List.of()));
+
+        AppAuthzEnvelope env = new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org_acme", "enterprise", "u-1", "memory-one",
+                true, "", "allowlist", allowed, List.of(), rules,
+                shared60.get(0), List.of(shared60.get(0)), List.of("root", shared60.get(0)),
+                List.of("r_member"), 1L, 1L);
+
+        assertThat(env.nodeSets()).hasSize(2);
+        String encoded = env.encodeHeader();
+        assertThat(encoded.length()).isLessThan(8_000);
+
+        AppAuthzEnvelope decoded = AppAuthzEnvelope.decodeHeader(encoded);
+        DataScopeContext fn0 = decoded.resolveDataScope("memory-one::fn_0", DataScope.OWN);
+        assertThat(fn0.readableNodeIds()).containsExactlyElementsOf(shared60);
+        assertThat(fn0.readableNodeIds()).doesNotContain(isolatedExtra);
+
+        DataScopeContext iso = decoded.resolveDataScope("memory-one::fn_isolated", DataScope.OWN);
+        assertThat(iso.readableNodeIds()).containsExactly(isolatedExtra);
+        assertThat(iso.readableNodeIds()).doesNotContain(shared60.get(0));
+    }
 }

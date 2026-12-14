@@ -1,5 +1,6 @@
 package org.twelve.aipp.authz;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,12 +16,12 @@ import java.util.Map;
  * Compact per-App authorization envelope injected by the Host onto outbound AIPP requests
  * ({@code X-Ones-App-Authz}, wire schema {@code shared.app-authz-envelope/v1}).
  *
- * <p>Carries per-function data-scope rules ({@link FunctionScopeRule}) so readable nodes and
- * resolution modes never bleed across distinct functions of the same App. Allows an AIPP's
- * lightweight {@code HandlerInterceptor} to enforce {@code @RequireFunctionAuthority} locally
- * in-memory for both tool calls and native REST endpoints, with zero network calls and zero
- * dependency on the identity authority.
+ * <p>Carries per-function data-scope rules ({@link FunctionScopeRule}) while deduplicating
+ * identical node/path sets into {@code node_sets} referenced by {@code node_set_ref}. This keeps
+ * functions strictly isolated (never unioning nodes across functions) while staying well within
+ * HTTP header budgets even when dozens of functions share the same 60–200 UUID node set.
  */
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public record AppAuthzEnvelope(
         @JsonProperty("schema") String schema,
         @JsonProperty("tenant_id") String tenantId,
@@ -33,6 +34,7 @@ public record AppAuthzEnvelope(
         @JsonProperty("allowed_function_ids") List<String> allowedFunctionIds,
         @JsonProperty("denied_function_ids") List<String> deniedFunctionIds,
         @JsonProperty("function_rules") Map<String, FunctionScopeRule> functionRules,
+        @JsonProperty("node_sets") Map<String, NodeSet> nodeSets,
         @JsonProperty("primary_node_id") String primaryNodeId,
         @JsonProperty("member_node_ids") List<String> memberNodeIds,
         @JsonProperty("ancestor_node_ids") List<String> ancestorNodeIds,
@@ -45,31 +47,85 @@ public record AppAuthzEnvelope(
     public static final int MAX_HEADER_CHARS = 48 * 1024;
 
     private static final ObjectMapper JSON = new ObjectMapper()
-            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+            .setSerializationInclusion(JsonInclude.Include.NON_NULL);
 
     public record Decision(boolean allowed, String reason) {
         public static Decision allow(String reason) { return new Decision(true, reason); }
         public static Decision deny(String reason) { return new Decision(false, reason); }
     }
 
+    /** Deduplicated readable node/path set referenced by one or more {@link FunctionScopeRule}s. */
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    public record NodeSet(
+            @JsonProperty("readable_node_ids") List<String> readableNodeIds,
+            @JsonProperty("readable_node_paths") List<String> readableNodePaths) {
+        public NodeSet {
+            readableNodeIds = readableNodeIds == null ? List.of() : List.copyOf(readableNodeIds);
+            readableNodePaths = readableNodePaths == null ? List.of() : List.copyOf(readableNodePaths);
+        }
+
+        public boolean isEmpty() {
+            return readableNodeIds.isEmpty() && readableNodePaths.isEmpty();
+        }
+    }
+
     /** Per-function data-scope grant details preserved independently (never unioned across functions). */
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     public record FunctionScopeRule(
             @JsonProperty("data_scope") DataScope scope,
             @JsonProperty("include_own") boolean includeOwn,
             @JsonProperty("node_resolution_mode") NodeResolutionMode resolutionMode,
             @JsonProperty("readable_node_ids") List<String> readableNodeIds,
-            @JsonProperty("readable_node_paths") List<String> readableNodePaths) {
+            @JsonProperty("readable_node_paths") List<String> readableNodePaths,
+            @JsonProperty("node_set_ref") String nodeSetRef) {
+
+        public FunctionScopeRule(
+                DataScope scope,
+                boolean includeOwn,
+                NodeResolutionMode resolutionMode,
+                List<String> readableNodeIds,
+                List<String> readableNodePaths) {
+            this(scope, includeOwn, resolutionMode, readableNodeIds, readableNodePaths, null);
+        }
+
         public FunctionScopeRule {
             scope = scope == null ? DataScope.OWN : scope;
             resolutionMode = resolutionMode == null ? NodeResolutionMode.IDS : resolutionMode;
             readableNodeIds = readableNodeIds == null ? List.of() : List.copyOf(readableNodeIds);
             readableNodePaths = readableNodePaths == null ? List.of() : List.copyOf(readableNodePaths);
+            nodeSetRef = (nodeSetRef == null || nodeSetRef.isBlank()) ? null : nodeSetRef.trim();
             if (scope == DataScope.NONE) {
                 includeOwn = false;
                 readableNodeIds = List.of();
                 readableNodePaths = List.of();
+                nodeSetRef = null;
             }
         }
+    }
+
+    /** Convenience constructor that automatically deduplicates identical node sets across functions. */
+    public AppAuthzEnvelope(
+            String schema,
+            String tenantId,
+            String orgType,
+            String userId,
+            String appId,
+            boolean appAllowed,
+            String appDenyReason,
+            String defaultToolPolicy,
+            List<String> allowedFunctionIds,
+            List<String> deniedFunctionIds,
+            Map<String, FunctionScopeRule> functionRules,
+            String primaryNodeId,
+            List<String> memberNodeIds,
+            List<String> ancestorNodeIds,
+            List<String> roleIds,
+            long orgVersion,
+            long policyVersion) {
+        this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
+                allowedFunctionIds, deniedFunctionIds, functionRules, null,
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion);
     }
 
     public AppAuthzEnvelope {
@@ -90,10 +146,52 @@ public record AppAuthzEnvelope(
         defaultToolPolicy = "allowlist".equalsIgnoreCase(defaultToolPolicy) ? "allowlist" : "open";
         allowedFunctionIds = allowedFunctionIds == null ? List.of() : List.copyOf(allowedFunctionIds);
         deniedFunctionIds = deniedFunctionIds == null ? List.of() : List.copyOf(deniedFunctionIds);
-        functionRules = functionRules == null ? Map.of() : Map.copyOf(new LinkedHashMap<>(functionRules));
         memberNodeIds = memberNodeIds == null ? List.of() : List.copyOf(memberNodeIds);
         ancestorNodeIds = ancestorNodeIds == null ? List.of() : List.copyOf(ancestorNodeIds);
         roleIds = roleIds == null ? List.of() : List.copyOf(roleIds);
+
+        // Automatically compact repeated inline NodeSets into node_sets references while preserving
+        // exact per-function independence.
+        Map<String, NodeSet> resolvedSets = new LinkedHashMap<>();
+        if (nodeSets != null) {
+            resolvedSets.putAll(nodeSets);
+        }
+        Map<String, FunctionScopeRule> rawRules = functionRules == null ? Map.of() : functionRules;
+        Map<NodeSet, String> reverseIndex = new LinkedHashMap<>();
+        for (Map.Entry<String, NodeSet> e : resolvedSets.entrySet()) {
+            if (e.getValue() != null && !e.getValue().isEmpty()) {
+                reverseIndex.putIfAbsent(e.getValue(), e.getKey());
+            }
+        }
+        Map<String, FunctionScopeRule> compactedRules = new LinkedHashMap<>();
+        int nextRef = resolvedSets.size();
+        for (Map.Entry<String, FunctionScopeRule> e : rawRules.entrySet()) {
+            FunctionScopeRule rule = e.getValue();
+            if (rule == null) continue;
+            if (rule.nodeSetRef() != null) {
+                compactedRules.put(e.getKey(), rule);
+                continue;
+            }
+            NodeSet candidate = new NodeSet(rule.readableNodeIds(), rule.readableNodePaths());
+            if (candidate.isEmpty()) {
+                compactedRules.put(e.getKey(), rule);
+                continue;
+            }
+            String ref = reverseIndex.get(candidate);
+            if (ref == null) {
+                ref = "s" + (nextRef++);
+                while (resolvedSets.containsKey(ref)) {
+                    ref = "s" + (nextRef++);
+                }
+                resolvedSets.put(ref, candidate);
+                reverseIndex.put(candidate, ref);
+            }
+            compactedRules.put(e.getKey(), new FunctionScopeRule(
+                    rule.scope(), rule.includeOwn(), rule.resolutionMode(),
+                    List.of(), List.of(), ref));
+        }
+        functionRules = Map.copyOf(compactedRules);
+        nodeSets = resolvedSets.isEmpty() ? Map.of() : Map.copyOf(resolvedSets);
     }
 
     /**
@@ -129,6 +227,18 @@ public record AppAuthzEnvelope(
         String canonical = normalizeFunctionId(functionId);
         FunctionScopeRule rule = functionRules.get(canonical);
         if (rule != null) {
+            List<String> nodeIds = rule.readableNodeIds();
+            List<String> nodePaths = rule.readableNodePaths();
+            if (rule.nodeSetRef() != null) {
+                NodeSet set = nodeSets.get(rule.nodeSetRef());
+                if (set != null) {
+                    nodeIds = set.readableNodeIds();
+                    nodePaths = set.readableNodePaths();
+                } else {
+                    nodeIds = List.of();
+                    nodePaths = List.of();
+                }
+            }
             return new DataScopeContext(
                     DataScopeContext.SCHEMA,
                     tenantId,
@@ -138,8 +248,8 @@ public record AppAuthzEnvelope(
                     rule.scope(),
                     rule.includeOwn(),
                     rule.resolutionMode(),
-                    rule.readableNodeIds(),
-                    rule.readableNodePaths(),
+                    nodeIds,
+                    nodePaths,
                     primaryNodeId,
                     memberNodeIds,
                     ancestorNodeIds,

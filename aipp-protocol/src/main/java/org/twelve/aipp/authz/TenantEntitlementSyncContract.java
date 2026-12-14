@@ -38,5 +38,12 @@ public final class TenantEntitlementSyncContract {
     public record EntitlementSyncPayload(
             @JsonProperty("plan_code") String planCode,
             @JsonProperty("seat_limit") Integer seatLimit,
-            @JsonProperty("apps") List<AppEntitlementGrant> apps) {}
+            @JsonProperty("apps") List<AppEntitlementGrant> apps,
+            @JsonProperty("event_id") String eventId,
+            @JsonProperty("sync_version") Long syncVersion) {
+
+        public EntitlementSyncPayload(String planCode, Integer seatLimit, List<AppEntitlementGrant> apps) {
+            this(planCode, seatLimit, apps, null, null);
+        }
+    }
 }
