@@ -124,5 +124,17 @@ class AippFunctionAuthorityInterceptorTest {
         MockHttpServletResponse badRes = new MockHttpServletResponse();
         new AippAuthzContextFilter().doFilter(badReq, badRes, (r, s) -> {});
         assertThat(badRes.getStatus()).isEqualTo(403);
+
+        // P0-2: envelope issued for another app (even with default_tool_policy=open) MUST be rejected with 403
+        AppAuthzEnvelope otherAppEnv = new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org_acme", "enterprise", "u-1", "other-app",
+                true, "", "open", List.of(), List.of(), Map.of(),
+                "n_rd", List.of("n_rd"), List.of("n_root", "n_rd"), List.of("r_eng"), 1L, 1L);
+        mvc.perform(get("/api/demo/search")
+                        .header(AippProxyHeaders.USER_ID, "u-1")
+                        .header(AippProxyHeaders.ORG_ID, "org_acme")
+                        .header(AippProxyHeaders.APP_AUTHZ, otherAppEnv.encodeHeader()))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.reason").value(AppAuthzEnvelope.DENY_APP_MISMATCH));
     }
 }

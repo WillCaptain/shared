@@ -7,7 +7,7 @@ package org.twelve.aipp.authz;
  */
 public final class AuthzContextHolder {
 
-    private static final InheritableThreadLocal<RequestAuthzContext> CURRENT = new InheritableThreadLocal<>();
+    private static final ThreadLocal<RequestAuthzContext> CURRENT = new ThreadLocal<>();
 
     private AuthzContextHolder() {}
 
@@ -23,6 +23,16 @@ public final class AuthzContextHolder {
             }
             if (appEnvelope != null && appEnvelope.primaryNodeId() != null && !appEnvelope.primaryNodeId().isBlank()) {
                 return appEnvelope.primaryNodeId();
+            }
+            return null;
+        }
+
+        public String ownerNodePath() {
+            if (dataScope != null && dataScope.primaryNodePath() != null && !dataScope.primaryNodePath().isBlank()) {
+                return dataScope.primaryNodePath();
+            }
+            if (appEnvelope != null && appEnvelope.primaryNodePath() != null && !appEnvelope.primaryNodePath().isBlank()) {
+                return appEnvelope.primaryNodePath();
             }
             return null;
         }
@@ -60,6 +70,22 @@ public final class AuthzContextHolder {
     public static String currentOwnerNodeId() {
         RequestAuthzContext ctx = CURRENT.get();
         return ctx == null ? null : ctx.ownerNodeId();
+    }
+
+    public static String currentOwnerNodePath() {
+        RequestAuthzContext ctx = CURRENT.get();
+        return ctx == null ? null : ctx.ownerNodePath();
+    }
+
+    /** Explicitly binds a captured {@link RequestAuthzContext} onto a worker thread. */
+    public static Scope bindSnapshot(RequestAuthzContext snapshot) {
+        RequestAuthzContext prev = CURRENT.get();
+        if (snapshot == null) CURRENT.remove();
+        else CURRENT.set(snapshot);
+        return () -> {
+            if (prev == null) CURRENT.remove();
+            else CURRENT.set(prev);
+        };
     }
 
     public static Scope bind(String userId, String tenantId, DataScopeContext dataScope, AppAuthzEnvelope appEnvelope) {

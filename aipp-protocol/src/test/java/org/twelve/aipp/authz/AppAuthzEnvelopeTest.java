@@ -124,4 +124,52 @@ class AppAuthzEnvelopeTest {
         assertThat(iso.readableNodeIds()).containsExactly(isolatedExtra);
         assertThat(iso.readableNodeIds()).doesNotContain(shared60.get(0));
     }
+
+    @Test
+    void enforcesAppIdMatchPrimaryNodePathValidationAndNonInheritableThreadLocal() throws Exception {
+        // P0-2: cross-app envelope replay must fail closed even when default_tool_policy=open
+        AppAuthzEnvelope appA = new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org_acme", "enterprise", "u-1", "app-a",
+                true, "", "open", List.of(), List.of(), Map.of(), Map.of(),
+                "n_be", List.of("n_be"), List.of("n_root", "n_be"), List.of("r_eng"),
+                1L, 2L, "/n_root/n_rd/n_be/");
+        assertThat(appA.evaluate("app-b::read_secret", false).allowed()).isFalse();
+        assertThat(appA.evaluate("app-b::read_secret", false).reason()).isEqualTo(AppAuthzEnvelope.DENY_APP_MISMATCH);
+        assertThat(appA.evaluateForApp("app-b", "read_secret", false).allowed()).isFalse();
+
+        // P0-4: primary_node_path survives encode/decode & resolveDataScope even for OWN write tools
+        AppAuthzEnvelope decoded = AppAuthzEnvelope.decodeHeader(appA.encodeHeader());
+        assertThat(decoded.primaryNodePath()).isEqualTo("/n_root/n_rd/n_be/");
+        DataScopeContext ownScope = decoded.resolveDataScope("app-a::write_doc", DataScope.OWN);
+        assertThat(ownScope.primaryNodePath()).isEqualTo("/n_root/n_rd/n_be/");
+        assertThat(ownScope.readableNodePaths()).isEmpty();
+
+        // P1-1: AuthzContextHolder must NOT leak into child threads
+        var leaked = new java.util.concurrent.atomic.AtomicReference<String>();
+        try (var ignored = AuthzContextHolder.bind("u-1", "org_acme", ownScope, decoded)) {
+            assertThat(AuthzContextHolder.currentOwnerNodePath()).isEqualTo("/n_root/n_rd/n_be/");
+            Thread child = new Thread(() -> leaked.set(AuthzContextHolder.currentTenantId()));
+            child.start();
+            child.join();
+        }
+        assertThat(leaked.get()).isNull();
+
+        // P2-1: malformed fields fail with IllegalArgumentException (never 500)
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "bad tenant!", "enterprise", "u-1", "app-a",
+                true, "", "open", List.of(), List.of(), Map.of(), "n1", List.of(), List.of(), List.of(), 1L, 1L))
+                .isInstanceOf(IllegalArgumentException.class);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org_acme", "invalid_type", "u-1", "app-a",
+                true, "", "open", List.of(), List.of(), Map.of(), "n1", List.of(), List.of(), List.of(), 1L, 1L))
+                .isInstanceOf(IllegalArgumentException.class);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org_acme", "enterprise", "u-1", "app-a",
+                true, "", "open", List.of(), List.of(),
+                Map.of("app-a::fn", new AppAuthzEnvelope.FunctionScopeRule(
+                        DataScope.NODE, true, NodeResolutionMode.IDS, List.of(), List.of(), "missing_ref")),
+                Map.of(), "n1", List.of(), List.of(), List.of(), 1L, 1L, null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("unknown node_set_ref");
+    }
 }

@@ -40,9 +40,11 @@ public record AppAuthzEnvelope(
         @JsonProperty("ancestor_node_ids") List<String> ancestorNodeIds,
         @JsonProperty("role_ids") List<String> roleIds,
         @JsonProperty("org_version") long orgVersion,
-        @JsonProperty("policy_version") long policyVersion) {
+        @JsonProperty("policy_version") long policyVersion,
+        @JsonProperty("primary_node_path") String primaryNodePath) {
 
     public static final String SCHEMA = "shared.app-authz-envelope/v1";
+    public static final String DENY_APP_MISMATCH = "app_envelope_mismatch";
     public static final int MAX_JSON_BYTES = 32 * 1024;
     public static final int MAX_HEADER_CHARS = 48 * 1024;
 
@@ -61,8 +63,8 @@ public record AppAuthzEnvelope(
             @JsonProperty("readable_node_ids") List<String> readableNodeIds,
             @JsonProperty("readable_node_paths") List<String> readableNodePaths) {
         public NodeSet {
-            readableNodeIds = readableNodeIds == null ? List.of() : List.copyOf(readableNodeIds);
-            readableNodePaths = readableNodePaths == null ? List.of() : List.copyOf(readableNodePaths);
+            readableNodeIds = cleanList(readableNodeIds);
+            readableNodePaths = cleanPaths(readableNodePaths);
         }
 
         public boolean isEmpty() {
@@ -92,8 +94,8 @@ public record AppAuthzEnvelope(
         public FunctionScopeRule {
             scope = scope == null ? DataScope.OWN : scope;
             resolutionMode = resolutionMode == null ? NodeResolutionMode.IDS : resolutionMode;
-            readableNodeIds = readableNodeIds == null ? List.of() : List.copyOf(readableNodeIds);
-            readableNodePaths = readableNodePaths == null ? List.of() : List.copyOf(readableNodePaths);
+            readableNodeIds = cleanList(readableNodeIds);
+            readableNodePaths = cleanPaths(readableNodePaths);
             nodeSetRef = (nodeSetRef == null || nodeSetRef.isBlank()) ? null : nodeSetRef.trim();
             if (scope == DataScope.NONE) {
                 includeOwn = false;
@@ -104,7 +106,7 @@ public record AppAuthzEnvelope(
         }
     }
 
-    /** Convenience constructor that automatically deduplicates identical node sets across functions. */
+    /** Convenience constructor (17 args) without explicit nodeSets or primaryNodePath. */
     public AppAuthzEnvelope(
             String schema,
             String tenantId,
@@ -125,7 +127,32 @@ public record AppAuthzEnvelope(
             long policyVersion) {
         this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
                 allowedFunctionIds, deniedFunctionIds, functionRules, null,
-                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion);
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion, null);
+    }
+
+    /** Convenience constructor (18 args) with explicit nodeSets and optional primaryNodePath omitted. */
+    public AppAuthzEnvelope(
+            String schema,
+            String tenantId,
+            String orgType,
+            String userId,
+            String appId,
+            boolean appAllowed,
+            String appDenyReason,
+            String defaultToolPolicy,
+            List<String> allowedFunctionIds,
+            List<String> deniedFunctionIds,
+            Map<String, FunctionScopeRule> functionRules,
+            Map<String, NodeSet> nodeSets,
+            String primaryNodeId,
+            List<String> memberNodeIds,
+            List<String> ancestorNodeIds,
+            List<String> roleIds,
+            long orgVersion,
+            long policyVersion) {
+        this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
+                allowedFunctionIds, deniedFunctionIds, functionRules, nodeSets,
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion, null);
     }
 
     public AppAuthzEnvelope {
@@ -135,26 +162,46 @@ public record AppAuthzEnvelope(
         if (tenantId == null || tenantId.isBlank()) {
             throw new IllegalArgumentException("tenant_id is required");
         }
+        tenantId = tenantId.trim();
+        if (tenantId.length() > 120 || !tenantId.matches("[A-Za-z0-9._:-]+")) {
+            throw new IllegalArgumentException("invalid tenant_id");
+        }
         if (userId == null || userId.isBlank()) {
             throw new IllegalArgumentException("user_id is required");
         }
+        userId = userId.trim();
         if (appId == null || appId.isBlank()) {
             throw new IllegalArgumentException("app_id is required");
         }
+        appId = appId.trim();
         orgType = (orgType == null || orgType.isBlank()) ? "enterprise" : orgType.trim();
+        if (!"personal".equals(orgType) && !"enterprise".equals(orgType)) {
+            throw new IllegalArgumentException("unsupported org_type: " + orgType);
+        }
+        if (orgVersion < 0) {
+            throw new IllegalArgumentException("org_version must be >= 0");
+        }
+        if (policyVersion < 0) {
+            throw new IllegalArgumentException("policy_version must be >= 0");
+        }
+        primaryNodeId = (primaryNodeId == null || primaryNodeId.isBlank()) ? null : primaryNodeId.trim();
+        primaryNodePath = normalizeOptionalPath(primaryNodePath);
         appDenyReason = appDenyReason == null ? "" : appDenyReason.trim();
         defaultToolPolicy = "allowlist".equalsIgnoreCase(defaultToolPolicy) ? "allowlist" : "open";
-        allowedFunctionIds = allowedFunctionIds == null ? List.of() : List.copyOf(allowedFunctionIds);
-        deniedFunctionIds = deniedFunctionIds == null ? List.of() : List.copyOf(deniedFunctionIds);
-        memberNodeIds = memberNodeIds == null ? List.of() : List.copyOf(memberNodeIds);
-        ancestorNodeIds = ancestorNodeIds == null ? List.of() : List.copyOf(ancestorNodeIds);
-        roleIds = roleIds == null ? List.of() : List.copyOf(roleIds);
+        allowedFunctionIds = cleanList(allowedFunctionIds);
+        deniedFunctionIds = cleanList(deniedFunctionIds);
+        memberNodeIds = cleanList(memberNodeIds);
+        ancestorNodeIds = cleanList(ancestorNodeIds);
+        roleIds = cleanList(roleIds);
 
         // Automatically compact repeated inline NodeSets into node_sets references while preserving
-        // exact per-function independence.
+        // exact per-function independence, and validate every node_set_ref / PATH_PREFIX invariant.
         Map<String, NodeSet> resolvedSets = new LinkedHashMap<>();
         if (nodeSets != null) {
-            resolvedSets.putAll(nodeSets);
+            for (Map.Entry<String, NodeSet> e : nodeSets.entrySet()) {
+                if (e.getKey() == null || e.getKey().isBlank() || e.getValue() == null) continue;
+                resolvedSets.put(e.getKey().trim(), e.getValue());
+            }
         }
         Map<String, FunctionScopeRule> rawRules = functionRules == null ? Map.of() : functionRules;
         Map<NodeSet, String> reverseIndex = new LinkedHashMap<>();
@@ -169,9 +216,15 @@ public record AppAuthzEnvelope(
             FunctionScopeRule rule = e.getValue();
             if (rule == null) continue;
             if (rule.nodeSetRef() != null) {
+                NodeSet referenced = resolvedSets.get(rule.nodeSetRef());
+                if (referenced == null) {
+                    throw new IllegalArgumentException("unknown node_set_ref: " + rule.nodeSetRef());
+                }
+                validatePathPrefixRule(rule.scope(), rule.resolutionMode(), referenced.readableNodePaths());
                 compactedRules.put(e.getKey(), rule);
                 continue;
             }
+            validatePathPrefixRule(rule.scope(), rule.resolutionMode(), rule.readableNodePaths());
             NodeSet candidate = new NodeSet(rule.readableNodeIds(), rule.readableNodePaths());
             if (candidate.isEmpty()) {
                 compactedRules.put(e.getKey(), rule);
@@ -195,15 +248,34 @@ public record AppAuthzEnvelope(
     }
 
     /**
+     * Evaluates whether the caller is authorized for {@code functionId}, enforcing that the envelope's
+     * {@code app_id} matches {@code expectedAppId} (and any app prefix in {@code functionId}).
+     */
+    public Decision evaluateForApp(String expectedAppId, String functionId, boolean requiresAuthority) {
+        if (expectedAppId != null && !expectedAppId.isBlank() && !expectedAppId.trim().equals(appId)) {
+            return Decision.deny(DENY_APP_MISMATCH);
+        }
+        return evaluate(functionId, requiresAuthority);
+    }
+
+    /**
      * Evaluates whether the caller is authorized for {@code functionId}.
-     * Precedence mirrors the authority compiler: app entitlement -> explicit deny -> explicit allow -> policy default.
+     * Precedence mirrors the authority compiler: app_id match -> app entitlement -> explicit deny -> explicit allow -> policy default.
      */
     public Decision evaluate(String functionId, boolean requiresAuthority) {
+        String raw = functionId == null ? "" : functionId.trim();
+        int sep = raw.indexOf("::");
+        if (sep > 0) {
+            String targetApp = raw.substring(0, sep).trim();
+            if (!targetApp.equals(appId)) {
+                return Decision.deny(DENY_APP_MISMATCH);
+            }
+        }
         if (!appAllowed) {
             return Decision.deny(appDenyReason.isEmpty()
                     ? AippFunctionAuthoritySpec.DENY_PLAN_ENTITLEMENT_REQUIRED : appDenyReason);
         }
-        String canonical = normalizeFunctionId(functionId);
+        String canonical = normalizeFunctionId(raw);
         if (deniedFunctionIds.contains(canonical) || deniedFunctionIds.contains(appId + "::*")) {
             return Decision.deny(AippFunctionAuthoritySpec.DENY_EXPLICIT_DENY);
         }
@@ -256,7 +328,8 @@ public record AppAuthzEnvelope(
                     roleIds,
                     orgVersion,
                     policyVersion,
-                    Map.of());
+                    Map.of(),
+                    primaryNodePath);
         }
         DataScope scope = fallbackScope == null ? DataScope.OWN : fallbackScope;
         if ("personal".equals(orgType) && scope != DataScope.NONE) {
@@ -283,7 +356,8 @@ public record AppAuthzEnvelope(
                 roleIds,
                 orgVersion,
                 policyVersion,
-                Map.of());
+                Map.of(),
+                primaryNodePath);
     }
 
     public String encodeHeader() {
@@ -326,5 +400,46 @@ public record AppAuthzEnvelope(
         String clean = raw == null ? "" : raw.trim();
         if (clean.isEmpty()) return appId + "::";
         return clean.contains("::") ? clean : appId + "::" + clean;
+    }
+
+    private static void validatePathPrefixRule(
+            DataScope scope, NodeResolutionMode mode, List<String> paths) {
+        if (mode == NodeResolutionMode.PATH_PREFIX
+                && (scope == DataScope.SELF_NODE || scope == DataScope.NODE || scope == DataScope.CUSTOM_NODES)
+                && (paths == null || paths.isEmpty())) {
+            throw new IllegalArgumentException("readable_node_paths is required in path_prefix mode");
+        }
+    }
+
+    private static List<String> cleanList(List<String> input) {
+        if (input == null || input.isEmpty()) return List.of();
+        return input.stream()
+                .filter(s -> s != null && !s.isBlank())
+                .map(String::trim)
+                .distinct()
+                .toList();
+    }
+
+    private static List<String> cleanPaths(List<String> input) {
+        if (input == null || input.isEmpty()) return List.of();
+        return input.stream()
+                .filter(s -> s != null && !s.isBlank())
+                .map(String::trim)
+                .peek(path -> {
+                    if (!path.startsWith("/") || !path.endsWith("/") || path.length() < 3) {
+                        throw new IllegalArgumentException("invalid materialized path: " + path);
+                    }
+                })
+                .distinct()
+                .toList();
+    }
+
+    private static String normalizeOptionalPath(String path) {
+        if (path == null || path.isBlank()) return null;
+        String trimmed = path.trim();
+        if (!trimmed.startsWith("/") || !trimmed.endsWith("/") || trimmed.length() < 3) {
+            throw new IllegalArgumentException("invalid primary_node_path: " + trimmed);
+        }
+        return trimmed;
     }
 }

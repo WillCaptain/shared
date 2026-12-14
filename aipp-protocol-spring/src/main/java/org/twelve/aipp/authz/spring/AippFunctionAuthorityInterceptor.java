@@ -60,7 +60,9 @@ public class AippFunctionAuthorityInterceptor implements HandlerInterceptor {
             return false;
         }
 
-        AppAuthzEnvelope.Decision decision = envelope.evaluate(desc.functionId(), desc.requiresAuthority());
+        String expectedApp = !desc.appId().isBlank() ? desc.appId() : defaultAppId;
+        AppAuthzEnvelope.Decision decision = envelope.evaluateForApp(
+                expectedApp, desc.functionId(), desc.requiresAuthority());
         if (!decision.allowed()) {
             writeDenied(response, desc.functionId(), decision.reason());
             return false;

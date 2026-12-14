@@ -34,7 +34,8 @@ public record DataScopeContext(
         @JsonProperty("role_ids") List<String> roleIds,
         @JsonProperty("org_version") long orgVersion,
         @JsonProperty("policy_version") long policyVersion,
-        @JsonProperty("constraints") Map<String, Object> constraints) {
+        @JsonProperty("constraints") Map<String, Object> constraints,
+        @JsonProperty("primary_node_path") String primaryNodePath) {
 
     public static final String SCHEMA = "shared.data-scope-context/v1";
     public static final int MAX_JSON_BYTES = 16 * 1024;
@@ -42,6 +43,29 @@ public record DataScopeContext(
 
     private static final ObjectMapper JSON = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
+    public DataScopeContext(
+            String schema,
+            String tenantId,
+            String orgType,
+            String userId,
+            String functionId,
+            DataScope scope,
+            boolean includeOwn,
+            NodeResolutionMode resolutionMode,
+            List<String> readableNodeIds,
+            List<String> readableNodePaths,
+            String primaryNodeId,
+            List<String> memberNodeIds,
+            List<String> ancestorNodeIds,
+            List<String> roleIds,
+            long orgVersion,
+            long policyVersion,
+            Map<String, Object> constraints) {
+        this(schema, tenantId, orgType, userId, functionId, scope, includeOwn, resolutionMode,
+                readableNodeIds, readableNodePaths, primaryNodeId, memberNodeIds, ancestorNodeIds,
+                roleIds, orgVersion, policyVersion, constraints, null);
+    }
 
     public DataScopeContext {
         if (!SCHEMA.equals(schema)) {
@@ -64,6 +88,7 @@ public record DataScopeContext(
         readableNodeIds = cleanList(readableNodeIds);
         readableNodePaths = cleanPaths(readableNodePaths);
         primaryNodeId = primaryNodeId == null || primaryNodeId.isBlank() ? null : primaryNodeId.trim();
+        primaryNodePath = normalizeOptionalPath(primaryNodePath);
         memberNodeIds = cleanList(memberNodeIds);
         ancestorNodeIds = cleanList(ancestorNodeIds);
         roleIds = cleanList(roleIds);
@@ -171,6 +196,17 @@ public record DataScopeContext(
                 .map(String::trim)
                 .distinct()
                 .toList();
+    }
+
+    private static String normalizeOptionalPath(String path) {
+        if (path == null || path.isBlank()) {
+            return null;
+        }
+        String trimmed = path.trim();
+        if (!trimmed.startsWith("/") || !trimmed.endsWith("/") || trimmed.length() < 3) {
+            throw new IllegalArgumentException("invalid primary_node_path: " + trimmed);
+        }
+        return trimmed;
     }
 
     private static List<String> cleanPaths(List<String> input) {
