@@ -261,14 +261,14 @@
       "runtime": {
         "asset": "css/themes/crimson-sage/resources/background.jpg",
         "preview_asset": "css/themes/crimson-sage/resources/preview.png",
-        "opacity": 0.72,
-        "overlay": 0.22,
+        "opacity": 0.68,
+        "overlay": 0.26,
         "focal_x": 0.5,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.72,
-        "overlay": 0.22,
+        "opacity": 0.68,
+        "overlay": 0.26,
         "focal_x": 0.5,
         "focal_y": 0.5
       }
