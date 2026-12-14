@@ -2883,3 +2883,237 @@ button.aipp-mail-att-chip {
   margin-top: 12px;
 }
 .aipp-tree-prop--top { align-items: flex-start; }
+
+/* ── Unified standard system widgets (shared by Desktop Once & Mobile /ones/m/) ── */
+.aipp-sys-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aipp-sys-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  background: color-mix(in srgb, var(--aipp-accent) 13%, transparent);
+  color: var(--aipp-accent);
+}
+.aipp-sys-badge--warn {
+  background: color-mix(in srgb, var(--aipp-warning, var(--aipp-accent)) 16%, transparent);
+  color: var(--aipp-warning, var(--aipp-accent));
+}
+.aipp-sys-badge--danger {
+  background: color-mix(in srgb, var(--aipp-danger) 14%, transparent);
+  color: var(--aipp-danger);
+}
+.aipp-sys-badge--done {
+  background: color-mix(in srgb, var(--aipp-success, var(--aipp-accent)) 14%, transparent);
+  color: var(--aipp-success, var(--aipp-accent));
+}
+.aipp-sys-badge--muted {
+  background: var(--aipp-surface2);
+  color: var(--aipp-text-dim);
+}
+.aipp-sys-meta {
+  font-size: 11px;
+  color: var(--aipp-text-dim);
+}
+.aipp-sys-card {
+  border-radius: var(--aipp-radius-lg, 14px);
+  padding: 13px 14px;
+  gap: 10px;
+}
+.aipp-sys-card.aipp-panel--danger {
+  border-color: color-mix(in srgb, var(--aipp-danger) 48%, var(--aipp-border));
+  background: color-mix(in srgb, var(--aipp-danger) 4%, var(--aipp-surface));
+}
+.aipp-sys-card .aipp-title,
+.aipp-sys-card .aipp-param-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: normal;
+}
+.aipp-sys-card .aipp-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.aipp-sys-card .aipp-btn {
+  min-height: 34px;
+  padding: 7px 14px;
+  border-radius: var(--aipp-radius, 9px);
+  font-weight: 600;
+}
+.aipp-sys-done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: var(--aipp-radius, 10px);
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.45;
+  background: color-mix(in srgb, var(--aipp-success, var(--aipp-accent)) 12%, transparent);
+  color: var(--aipp-success, var(--aipp-accent));
+  word-break: break-word;
+}
+.aipp-sys-done--cancelled {
+  background: var(--aipp-surface2);
+  color: var(--aipp-text-dim);
+}
+.aipp-sys-done--failed {
+  background: color-mix(in srgb, var(--aipp-danger) 12%, transparent);
+  color: var(--aipp-danger);
+}
+
+/* Visible quick-pick chips for sys.parameter-missing & sys.approval */
+.aipp-param-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.aipp-param-quick-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--aipp-border);
+  background: var(--aipp-surface2);
+  color: var(--aipp-text);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+  cursor: pointer;
+  text-align: left;
+  max-width: 100%;
+  word-break: break-word;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.aipp-param-quick-chip:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--aipp-accent) 55%, var(--aipp-border));
+  background: color-mix(in srgb, var(--aipp-accent) 8%, var(--aipp-surface2));
+}
+.aipp-param-quick-chip.is-selected {
+  background: color-mix(in srgb, var(--aipp-accent) 14%, transparent);
+  border-color: var(--aipp-accent);
+  color: var(--aipp-accent);
+  font-weight: 600;
+}
+.aipp-param-quick-chip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Enriched markdown blocks inside widgets */
+.aipp-md-pre {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--aipp-surface3, var(--aipp-surface2));
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.aipp-md-quote {
+  margin: 6px 0;
+  padding: 3px 0 3px 10px;
+  border-left: 3px solid var(--aipp-accent);
+  color: var(--aipp-text-dim);
+}
+.aipp-md-hr {
+  border: 0;
+  border-top: 1px solid var(--aipp-border);
+  margin: 8px 0;
+}
+
+/* Enriched sys.progress bar & sys.alert tones */
+.aipp-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--aipp-surface2);
+  overflow: hidden;
+}
+.aipp-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--aipp-accent);
+  transition: width 0.25s ease;
+}
+.aipp-progress-fill--indeterminate {
+  width: 42%;
+  animation: aipp-prog-slide 1.2s ease-in-out infinite;
+}
+@keyframes aipp-prog-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+.aipp-alert--info { border-color: color-mix(in srgb, var(--aipp-info, var(--aipp-accent)) 40%, var(--aipp-border)); }
+.aipp-alert--success { border-color: color-mix(in srgb, var(--aipp-success, var(--aipp-accent)) 45%, var(--aipp-border)); }
+.aipp-alert--warning { border-color: color-mix(in srgb, var(--aipp-warning, var(--aipp-accent)) 50%, var(--aipp-border)); }
+.aipp-alert--danger { border-color: color-mix(in srgb, var(--aipp-danger) 50%, var(--aipp-border)); }
+
+/* Enriched selection list card */
+.aipp-sel-card {
+  gap: 8px;
+}
+.aipp-sel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aipp-sel-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--aipp-radius, 10px);
+  border: 1px solid var(--aipp-border);
+  background: var(--aipp-surface2);
+  color: var(--aipp-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.aipp-sel-opt:hover:not(:disabled) {
+  border-color: var(--aipp-accent);
+  background: color-mix(in srgb, var(--aipp-accent) 10%, var(--aipp-surface2));
+}
+.aipp-sel-opt:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.aipp-sel-opt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.aipp-sel-opt-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--aipp-text);
+}
+.aipp-sel-opt-desc {
+  font-size: 12px;
+  color: var(--aipp-text-dim);
+  line-height: 1.4;
+}
+.aipp-sel-opt-chev {
+  flex: 0 0 auto;
+  color: var(--aipp-text-dim);
+  font-size: 15px;
+}
