@@ -12,6 +12,10 @@ class AippFunctionAuthoritySpecTest {
         assertThat(AippFunctionAuthoritySpec.FIELD_FUNCTION_ID).isEqualTo("function_id");
         assertThat(AippFunctionAuthoritySpec.FIELD_REQUIRES_AUTHORITY)
                 .isEqualTo("requires_authority");
+        assertThat(AippFunctionAuthoritySpec.SCHEMA_VERSION_V2).isEqualTo("2.0");
+        assertThat(AippFunctionAuthoritySpec.FIELD_DATA_SCOPE).isEqualTo("data_scope");
+        assertThat(AippFunctionAuthoritySpec.DENY_PLAN_ENTITLEMENT_REQUIRED)
+                .isEqualTo("plan_entitlement_required");
     }
 
     @Test
