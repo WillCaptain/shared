@@ -31,8 +31,8 @@ public record BillingUsageEvent(
         invocationId = bounded(invocationId, "invocationId", 64);
         serviceIdentity = required(serviceIdentity, "serviceIdentity");
         originService = originService == null || originService.isBlank() ? serviceIdentity : originService.strip();
-        // Keep the existing origin boundary; only the new, authenticated AIPP is added.
-        if (!Set.of("world-one", "note-one", "memory-one", "ontology-rag").contains(originService))
+        // Keep the existing origin boundary; only authenticated AIPPs are added.
+        if (!Set.of("world-one", "note-one", "memory-one", "ontology-rag", "anna-one").contains(originService))
             throw new IllegalArgumentException("originService must be a registered billing origin");
         operation = required(operation, "operation");
         provider = required(provider, "provider");

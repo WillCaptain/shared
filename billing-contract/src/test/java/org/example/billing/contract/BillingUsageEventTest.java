@@ -5,11 +5,13 @@ import java.time.Instant;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BillingUsageEventTest {
-    @Test void accepts_existing_origins_and_the_new_ontology_aipp() {
-        for (String origin : new String[]{"world-one", "note-one", "memory-one", "ontology-rag"})
+    @Test void accepts_existing_origins_and_registered_aipps() {
+        for (String origin : new String[]{"world-one", "note-one", "memory-one", "ontology-rag", "anna-one"})
             assertEquals(origin, event("world-one", origin).originService());
         assertEquals("ontology-rag", event("ontology-rag", null).originService());
         assertEquals("ontology-rag", event("world-one", " ontology-rag ").originService());
+        assertEquals("anna-one", event("anna-one", null).originService());
+        assertEquals("anna-one", event("world-one", " anna-one ").originService());
     }
 
     @Test void rejects_unregistered_and_malformed_origins() {
