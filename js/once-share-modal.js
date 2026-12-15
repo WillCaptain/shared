@@ -14,7 +14,7 @@ import {
   renderOnceCardHtml,
   channelLabel,
   formatCardAsShareText,
-} from './once-card-renderer.js?v=20261212-close-cross';
+} from './once-card-renderer.js?v=20261215-my-app-share';
 
 function esc(s) {
   return String(s ?? '')

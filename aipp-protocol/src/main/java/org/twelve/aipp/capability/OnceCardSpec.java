@@ -19,7 +19,7 @@ public final class OnceCardSpec {
 
     public static final Set<String> VALID_KINDS = Set.of(
             "mail", "anna", "document", "schedule", "work_item", "contact",
-            "chat_bundle", "file", "knowledge", "link", "notice");
+            "chat_bundle", "file", "knowledge", "link", "notice", "my_app");
 
     private static final int MAX_TITLE = 240;
     private static final int MAX_SUBTITLE = 300;

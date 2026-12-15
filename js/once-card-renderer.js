@@ -25,6 +25,7 @@ const KIND_META = {
   file:        { icon: '📎', en: 'File',         zh: '文件' },
   knowledge:   { icon: '📚', en: 'Knowledge',    zh: '知识库' },
   link:        { icon: '🔗', en: 'Link',         zh: '链接' },
+  my_app:      { icon: '🧩', en: 'App',          zh: '应用' },
   notice:      { icon: '✦',  en: 'Card',         zh: '卡片' },
 };
 
@@ -164,15 +165,25 @@ export function renderOnceCardHtml(card, { lang = 'en', compact = false, interac
   const c = card && typeof card === 'object' ? card : {};
   const isZh = String(lang || 'en').toLowerCase().startsWith('zh');
   const kind = String(c.kind || 'notice').toLowerCase();
+  const isMyApp = kind === 'my_app' || String(c.source?.provider || '').toLowerCase() === 'my_app';
   if (kind === 'chat_bundle') {
     return renderChatBundleCardHtml(c, { lang, compact, interactive });
   }
-  const km = KIND_META[kind] || KIND_META.notice;
+  const effectiveKind = isMyApp ? 'my_app' : kind;
+  const km = KIND_META[effectiveKind] || KIND_META.notice;
   const kindText = isZh ? km.zh : km.en;
+  const appMode = isMyApp
+    ? String(c.fields?.mode || (c.fields?.visibility === 'public' ? 'public' : 'private_copy')).toLowerCase()
+    : '';
+  const appIcon = isMyApp && c.fields?.icon ? String(c.fields.icon) : km.icon;
   const providerName = String(c.source?.provider_name || '').trim();
-  const badgeText = providerName && providerName.toLowerCase() !== kindText.toLowerCase()
-    ? `${kindText} · ${providerName}`
-    : kindText;
+  const badgeText = isMyApp
+    ? (appMode === 'public'
+      ? (isZh ? '组织公开应用' : 'Public · Org App')
+      : (isZh ? '个人本地应用（将复制到本机）' : 'Private App · Local Copy'))
+    : (providerName && providerName.toLowerCase() !== kindText.toLowerCase()
+      ? `${kindText} · ${providerName}`
+      : kindText);
   const accent = String(c.accent || 'accent').toLowerCase();
 
   const metaRows = Array.isArray(c.meta) ? c.meta.slice(0, compact ? 3 : 6) : [];
@@ -209,6 +220,12 @@ export function renderOnceCardHtml(card, { lang = 'en', compact = false, interac
   const shareLabel = isZh ? '转发' : 'Share';
 
   const footerActions = [];
+  if (interactive && isMyApp) {
+    const ctaLabel = appMode === 'public'
+      ? (isZh ? '打开应用 ↗' : 'Open App ↗')
+      : (isZh ? '打开本地应用' : 'Open Locally');
+    footerActions.push(`<button type="button" class="aipp-btn aipp-btn--primary aipp-scard__act-btn" data-scard-action="open-my-app">${esc(ctaLabel)}</button>`);
+  }
   if (interactive) {
     actions.slice(0, 3).forEach((act, idx) => {
       if (!act || !act.label) return;
@@ -219,19 +236,19 @@ export function renderOnceCardHtml(card, { lang = 'en', compact = false, interac
       }
     });
   }
-  if (interactive && hasFull && !compact && String(c.body_preview || '').trim()) {
+  if (interactive && hasFull && !compact && !isMyApp && String(c.body_preview || '').trim()) {
     footerActions.push(`<button type="button" class="aipp-btn aipp-btn--secondary aipp-scard__act-btn" data-scard-action="preview">${esc(viewLabel)}</button>`);
   }
-  if (interactive && safeUrl && !actions.some((a) => a?.kind === 'url')) {
+  if (interactive && safeUrl && !isMyApp && !actions.some((a) => a?.kind === 'url')) {
     footerActions.push(`<a class="aipp-btn aipp-btn--secondary aipp-scard__act-btn" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(openLabel)} ↗</a>`);
   }
   if (interactive && !compact) {
     footerActions.push(`<button type="button" class="aipp-btn aipp-btn--secondary aipp-scard__act-btn" data-scard-action="reshare">↗ ${esc(shareLabel)}</button>`);
   }
 
-  return `<article class="aipp-scard aipp-scard--${esc(accent)}${compact ? ' aipp-scard--compact' : ''}" data-once-card>
+  return `<article class="aipp-scard aipp-scard--${esc(accent)}${compact ? ' aipp-scard--compact' : ''}${isMyApp && interactive && !compact ? ' is-clickable' : ''}" data-once-card data-once-card-kind="${esc(effectiveKind)}">
     <div class="aipp-scard__head">
-      <span class="aipp-scard__kind"><span aria-hidden="true">${km.icon}</span><span>${esc(badgeText)}</span></span>
+      <span class="aipp-scard__kind"><span aria-hidden="true">${esc(appIcon)}</span><span>${esc(badgeText)}</span></span>
       ${channelsHtml}
     </div>
     <h4 class="aipp-scard__title">${esc(c.title || 'Once Card')}</h4>
@@ -240,6 +257,7 @@ export function renderOnceCardHtml(card, { lang = 'en', compact = false, interac
     ${metaHtml}
     ${summary ? `<div class="aipp-scard__summary">${esc(summary)}</div>` : ''}
     ${attHtml}
+    <div class="aipp-scard__status" data-scard-status style="display:none;margin-top:6px;font-size:12px"></div>
     ${footerActions.length ? `<div class="aipp-scard__foot">${footerActions.join('')}</div>` : ''}
   </article>`;
 }
@@ -397,6 +415,117 @@ export function bindOnceCardInteractions(containerEl, card, opts = {}) {
       if (ev.target?.closest?.('a, button')) return;
       ev.preventDefault();
       openOnceCardPreviewModal(card, opts);
+    });
+  });
+
+  const openSharedMyApp = async (triggerBtn) => {
+    const isZh = String(opts.lang || 'en').toLowerCase().startsWith('zh');
+    const statusEl = containerEl.querySelector('[data-scard-status]');
+    const showStatus = (msg, isErr = false) => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.style.display = msg ? '' : 'none';
+      statusEl.style.color = isErr ? '#f87171' : '#2dd4bf';
+    };
+    const fields = card?.fields && typeof card.fields === 'object' ? card.fields : {};
+    const mode = String(fields.mode || (fields.visibility === 'public' ? 'public' : 'private_copy')).toLowerCase();
+    const shareId = String(fields.share_id || '').trim();
+    const directUrl = String(fields.public_url || card?.source?.url || '').trim();
+
+    if (mode === 'public' && /^https?:\/\//i.test(directUrl)) {
+      window.open(directUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    const proxy = typeof hostApi?.proxyTool === 'function'
+      ? hostApi.proxyTool.bind(hostApi)
+      : (typeof hostApi?.callTool === 'function' ? hostApi.callTool.bind(hostApi) : null);
+
+    const origText = triggerBtn?.textContent || '';
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.classList.add('aipp-btn--busy');
+    }
+    try {
+      let accepted = null;
+      if (shareId && proxy) {
+        const res = await proxy('builder_one_app_accept_share', { share_id: shareId }, {
+          busy: false,
+          bindSessionResource: false,
+          handleEffect: false,
+        });
+        accepted = res?.result && typeof res.result === 'object' ? res.result : res;
+      } else if (fields.my_app_id && proxy) {
+        const res = await proxy('builder_one_app_get', { id: String(fields.my_app_id) }, {
+          busy: false,
+          bindSessionResource: false,
+          handleEffect: false,
+        });
+        accepted = res?.result && typeof res.result === 'object' ? res.result : res;
+      }
+
+      if (accepted?.ok === false) {
+        showStatus(accepted.error || (isZh ? '打开应用失败' : 'Failed to open app'), true);
+        return;
+      }
+
+      if (accepted?.mode === 'public' && /^https?:\/\//i.test(String(accepted.public_url || ''))) {
+        window.open(String(accepted.public_url), '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const app = accepted?.app;
+      if (!app || !app.id) {
+        showStatus(isZh ? '应用已保存到「我的应用」' : 'Saved to My Apps', false);
+        return;
+      }
+
+      const hasDesktopMyApp = typeof window !== 'undefined'
+        && window.once && window.once.myApp && typeof window.once.myApp.launch === 'function';
+      if (hasDesktopMyApp) {
+        const launched = await window.once.myApp.launch({
+          appId: String(app.id),
+          name: String(app.name || app.id),
+          files: app.files || {},
+          schemaSql: String(app.schema_sql || app.files?.['schema.sql'] || ''),
+        });
+        if (launched?.ok) {
+          showStatus(isZh
+            ? `已在本地启动 (${launched.url || '127.0.0.1'})`
+            : `Launched locally at ${launched.url || '127.0.0.1'}`, false);
+        } else {
+          showStatus(launched?.error || (isZh ? '本地启动失败' : 'Local launch failed'), true);
+        }
+      } else {
+        showStatus(isZh
+          ? '已复制到你的「我的应用」— 请在 Once 桌面端 (Mac/Win) 打开运行'
+          : 'Copied to your My Apps — open Once PC (Mac/Win) to launch locally at 127.0.0.1', false);
+      }
+    } catch (err) {
+      showStatus(err?.message || String(err), true);
+    } finally {
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.classList.remove('aipp-btn--busy');
+        triggerBtn.textContent = origText;
+      }
+    }
+  };
+
+  containerEl.querySelectorAll('[data-scard-action="open-my-app"]').forEach((btn) => {
+    btn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      void openSharedMyApp(btn);
+    });
+  });
+
+  containerEl.querySelectorAll('[data-once-card-kind="my_app"].is-clickable').forEach((cardEl) => {
+    cardEl.addEventListener('click', (ev) => {
+      if (ev.target?.closest?.('a, button')) return;
+      ev.preventDefault();
+      const btn = cardEl.querySelector('[data-scard-action="open-my-app"]');
+      void openSharedMyApp(btn);
     });
   });
 
