@@ -1,2 +1,3 @@
 org.twelve.aipp.host.spring.AippHostAttachAutoConfiguration
 org.twelve.aipp.scheduler.spring.AippSchedulerAutoConfiguration
+org.twelve.aipp.authz.spring.AippAuthzAutoConfiguration

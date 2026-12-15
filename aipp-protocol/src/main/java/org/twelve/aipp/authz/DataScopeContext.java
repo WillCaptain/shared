@@ -1,0 +1,227 @@
+package org.twelve.aipp.authz;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Authoritative, per-invocation data-scope authorization context pushed by a Host to an AIPP.
+ *
+ * <p>Wire schema: {@code shared.data-scope-context/v1}. Consumers MUST fail closed if required
+ * fields are missing or invalid, and MUST NOT allow model-supplied parameters to override
+ * {@code tenantId}, {@code userId}, or resolved node scopes.
+ */
+public record DataScopeContext(
+        @JsonProperty("schema") String schema,
+        @JsonProperty("tenant_id") String tenantId,
+        @JsonProperty("org_type") String orgType,
+        @JsonProperty("user_id") String userId,
+        @JsonProperty("function_id") String functionId,
+        @JsonProperty("data_scope") DataScope scope,
+        @JsonProperty("include_own") boolean includeOwn,
+        @JsonProperty("node_resolution_mode") NodeResolutionMode resolutionMode,
+        @JsonProperty("readable_node_ids") List<String> readableNodeIds,
+        @JsonProperty("readable_node_paths") List<String> readableNodePaths,
+        @JsonProperty("primary_node_id") String primaryNodeId,
+        @JsonProperty("member_node_ids") List<String> memberNodeIds,
+        @JsonProperty("ancestor_node_ids") List<String> ancestorNodeIds,
+        @JsonProperty("role_ids") List<String> roleIds,
+        @JsonProperty("org_version") long orgVersion,
+        @JsonProperty("policy_version") long policyVersion,
+        @JsonProperty("constraints") Map<String, Object> constraints,
+        @JsonProperty("primary_node_path") String primaryNodePath) {
+
+    public static final String SCHEMA = "shared.data-scope-context/v1";
+    public static final int MAX_JSON_BYTES = 16 * 1024;
+    public static final int MAX_HEADER_CHARS = 24 * 1024;
+
+    private static final ObjectMapper JSON = new ObjectMapper()
+            .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
+    public DataScopeContext(
+            String schema,
+            String tenantId,
+            String orgType,
+            String userId,
+            String functionId,
+            DataScope scope,
+            boolean includeOwn,
+            NodeResolutionMode resolutionMode,
+            List<String> readableNodeIds,
+            List<String> readableNodePaths,
+            String primaryNodeId,
+            List<String> memberNodeIds,
+            List<String> ancestorNodeIds,
+            List<String> roleIds,
+            long orgVersion,
+            long policyVersion,
+            Map<String, Object> constraints) {
+        this(schema, tenantId, orgType, userId, functionId, scope, includeOwn, resolutionMode,
+                readableNodeIds, readableNodePaths, primaryNodeId, memberNodeIds, ancestorNodeIds,
+                roleIds, orgVersion, policyVersion, constraints, null);
+    }
+
+    public DataScopeContext {
+        if (!SCHEMA.equals(schema)) {
+            throw new IllegalArgumentException("unsupported data-scope context schema: " + schema);
+        }
+        tenantId = requireNonBlank(tenantId, "tenant_id");
+        if (tenantId.length() > 120 || !tenantId.matches("[A-Za-z0-9._:-]+")) {
+            throw new IllegalArgumentException("invalid tenant_id");
+        }
+        orgType = (orgType == null || orgType.isBlank()) ? "enterprise" : orgType.trim();
+        if (!"personal".equals(orgType) && !"enterprise".equals(orgType)) {
+            throw new IllegalArgumentException("unsupported org_type: " + orgType);
+        }
+        userId = requireNonBlank(userId, "user_id");
+        functionId = functionId == null ? "" : functionId.trim();
+        if (scope == null) {
+            throw new IllegalArgumentException("data_scope is required");
+        }
+        resolutionMode = resolutionMode == null ? NodeResolutionMode.IDS : resolutionMode;
+        readableNodeIds = cleanList(readableNodeIds);
+        readableNodePaths = cleanPaths(readableNodePaths);
+        primaryNodeId = primaryNodeId == null || primaryNodeId.isBlank() ? null : primaryNodeId.trim();
+        primaryNodePath = normalizeOptionalPath(primaryNodePath);
+        memberNodeIds = cleanList(memberNodeIds);
+        ancestorNodeIds = cleanList(ancestorNodeIds);
+        roleIds = cleanList(roleIds);
+        if (orgVersion < 0) {
+            throw new IllegalArgumentException("org_version must be >= 0");
+        }
+        if (policyVersion < 0) {
+            throw new IllegalArgumentException("policy_version must be >= 0");
+        }
+        constraints = constraints == null ? Map.of() : Map.copyOf(new LinkedHashMap<>(constraints));
+        if (scope == DataScope.NONE) {
+            includeOwn = false;
+            readableNodeIds = List.of();
+            readableNodePaths = List.of();
+        }
+        if (resolutionMode == NodeResolutionMode.PATH_PREFIX
+                && (scope == DataScope.SELF_NODE || scope == DataScope.NODE || scope == DataScope.CUSTOM_NODES)
+                && readableNodePaths.isEmpty()) {
+            throw new IllegalArgumentException("readable_node_paths is required in path_prefix mode");
+        }
+    }
+
+    /** Convenience factory for a minimal own-only scope (e.g., v1 fallback or personal owner). */
+    public static DataScopeContext ownOnly(String tenantId, String orgType, String userId, String functionId) {
+        return new DataScopeContext(
+                SCHEMA, tenantId, orgType, userId, functionId,
+                DataScope.OWN, true, NodeResolutionMode.IDS,
+                List.of(), List.of(), null, List.of(), List.of(), List.of(),
+                0L, 0L, Map.of());
+    }
+
+    public String toJson() {
+        try {
+            byte[] bytes = JSON.writeValueAsBytes(this);
+            if (bytes.length > MAX_JSON_BYTES) {
+                throw new IllegalArgumentException("DataScopeContext exceeds max size of " + MAX_JSON_BYTES + " bytes");
+            }
+            return new String(bytes, StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to serialize DataScopeContext", e);
+        }
+    }
+
+    public String encodeHeader() {
+        byte[] bytes = toJson().getBytes(StandardCharsets.UTF_8);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
+
+    public static DataScopeContext fromJson(String rawJson) {
+        if (rawJson == null || rawJson.isBlank()) {
+            throw new IllegalArgumentException("data-scope context JSON is required");
+        }
+        byte[] bytes = rawJson.getBytes(StandardCharsets.UTF_8);
+        if (bytes.length > MAX_JSON_BYTES) {
+            throw new IllegalArgumentException("data-scope context exceeds max bytes");
+        }
+        try {
+            return JSON.readValue(bytes, DataScopeContext.class);
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Exception e) {
+            Throwable cause = e.getCause();
+            if (cause instanceof IllegalArgumentException iae) {
+                throw iae;
+            }
+            throw new IllegalArgumentException("invalid data-scope context JSON", e);
+        }
+    }
+
+    public static DataScopeContext decodeHeader(String headerValue) {
+        if (headerValue == null || headerValue.isBlank()) {
+            throw new IllegalArgumentException("X-Ones-Authz-Context header is required");
+        }
+        String trimmed = headerValue.trim();
+        if (trimmed.length() > MAX_HEADER_CHARS) {
+            throw new IllegalArgumentException("X-Ones-Authz-Context header exceeds max length");
+        }
+        byte[] decoded;
+        try {
+            decoded = Base64.getUrlDecoder().decode(trimmed);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("invalid Base64URL in X-Ones-Authz-Context", e);
+        }
+        if (decoded.length > MAX_JSON_BYTES) {
+            throw new IllegalArgumentException("decoded X-Ones-Authz-Context exceeds max bytes");
+        }
+        return fromJson(new String(decoded, StandardCharsets.UTF_8));
+    }
+
+    private static String requireNonBlank(String value, String field) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(field + " is required");
+        }
+        return value.trim();
+    }
+
+    private static List<String> cleanList(List<String> input) {
+        if (input == null || input.isEmpty()) {
+            return List.of();
+        }
+        return input.stream()
+                .filter(s -> s != null && !s.isBlank())
+                .map(String::trim)
+                .distinct()
+                .toList();
+    }
+
+    private static String normalizeOptionalPath(String path) {
+        if (path == null || path.isBlank()) {
+            return null;
+        }
+        String trimmed = path.trim();
+        if (!trimmed.startsWith("/") || !trimmed.endsWith("/") || trimmed.length() < 3) {
+            throw new IllegalArgumentException("invalid primary_node_path: " + trimmed);
+        }
+        return trimmed;
+    }
+
+    private static List<String> cleanPaths(List<String> input) {
+        if (input == null || input.isEmpty()) {
+            return List.of();
+        }
+        return input.stream()
+                .filter(s -> s != null && !s.isBlank())
+                .map(String::trim)
+                .peek(path -> {
+                    if (!path.startsWith("/") || !path.endsWith("/") || path.length() < 3) {
+                        throw new IllegalArgumentException("invalid materialized path: " + path);
+                    }
+                })
+                .distinct()
+                .toList();
+    }
+}
