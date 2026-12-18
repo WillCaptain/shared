@@ -335,8 +335,15 @@ public final class AippSkillPackages {
         }
     }
 
-    private static void collectFromJarRoot(URL root, Set<String> ids) throws IOException {
+    private static JarURLConnection openPrivateJar(URL root) throws IOException {
         JarURLConnection conn = (JarURLConnection) root.openConnection();
+        // Both scans close their JarFile. A cached handle may still be serving another resource.
+        conn.setUseCaches(false);
+        return conn;
+    }
+
+    private static void collectFromJarRoot(URL root, Set<String> ids) throws IOException {
+        JarURLConnection conn = openPrivateJar(root);
         String entryPrefix = conn.getEntryName();
         if (entryPrefix == null) entryPrefix = SKILLS_ROOT + "/";
         if (!entryPrefix.endsWith("/")) entryPrefix = entryPrefix + "/";
@@ -355,7 +362,7 @@ public final class AippSkillPackages {
 
     private static void collectJarFiles(URL root, String prefix, Map<String, MutableNode> nodes)
             throws IOException {
-        JarURLConnection conn = (JarURLConnection) root.openConnection();
+        JarURLConnection conn = openPrivateJar(root);
         String entryPrefix = conn.getEntryName();
         if (entryPrefix == null) entryPrefix = prefix;
         if (!entryPrefix.endsWith("/")) entryPrefix = entryPrefix + "/";
