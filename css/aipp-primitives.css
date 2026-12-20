@@ -1703,10 +1703,62 @@ body.session-readonly .aipp-card__actions {
 }
 .aipp-preview-card__body {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  min-height: 60px;
+  flex-direction: column;
+  gap: 6px;
   padding: 8px 10px;
+}
+.aipp-preview-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.aipp-preview-card__footer .aipp-preview-card__copy > :first-child {
+  margin-top: 0;
+}
+.aipp-preview-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.aipp-preview-card__actions .aipp-split-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 0;
+  border-top: 0;
+}
+.aipp-preview-card__actions .aipp-split-actions button.aipp-split-actions__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--aipp-text-muted);
+}
+.aipp-preview-card__actions .aipp-split-actions button.aipp-split-actions__icon + button {
+  border-left: 0;
+}
+.aipp-preview-card__actions .aipp-split-actions button.aipp-split-actions__icon:hover {
+  color: var(--aipp-text);
+  background: var(--aipp-active);
+}
+.aipp-preview-card__actions .aipp-preview-card__icon-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 0;
+}
+.aipp-preview-card__actions .aipp-preview-card__icon-btn {
+  width: 24px;
+  height: 24px;
+}
+.aipp-preview-card__actions .aipp-preview-card__icon-btn:hover {
+  background: var(--aipp-active);
 }
 .aipp-preview-card__media {
   display: grid;
