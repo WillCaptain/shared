@@ -1709,7 +1709,7 @@ body.session-readonly .aipp-card__actions {
 }
 .aipp-preview-card__footer {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
