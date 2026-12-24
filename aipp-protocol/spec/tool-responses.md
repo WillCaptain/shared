@@ -224,3 +224,7 @@ Provider-opted-in `userMessage` and `activeSkill` carry invocation context
 (see skills.md). These fields are not authentication or authorization evidence:
 providers must still validate identity, permissions, resource binding and approval
 before mutation. Ordinary API callers need not supply these fields.
+
+## Reversible writes
+
+For answer-level Revert, implement [answer snapshots v1](snapshots.md). Declare `snapshot_restore_tool`, capture an owner-scoped inverse, return `_snapshot` only for committed changes, and test duplicate delivery, authorization and stale edits.

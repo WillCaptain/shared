@@ -259,6 +259,7 @@ public class AippAppSpec {
         assertThat(toolsResponse.get("tools").size())
                 .as("[AIPP] 'tools' 数组不能为空").isGreaterThan(0);
         assertValidHttpOperationRoutes(toolsResponse.get("tools"));
+        org.twelve.aipp.host.AippSnapshotContract.validate(toolsResponse.get("tools"));
 
         if (toolsResponse.has("system_prompt")
                 && !toolsResponse.path("system_prompt").asText("").isBlank()) {

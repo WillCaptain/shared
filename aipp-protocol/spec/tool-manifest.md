@@ -211,3 +211,7 @@ Each entry has `version: 1`, `source_tool`, `scope`, `context_text`, optional pr
 providers must validate references against trusted identity/scope and handle truncation.
 No receipt proves model consumption or supplies durable turn coverage by implication.
 These fields are hidden from model tool schemas. Legacy text-only tools remain compatible.
+
+## Reversible writes
+
+For answer-level Revert, implement [answer snapshots v1](snapshots.md). Declare `snapshot_restore_tool`, capture an owner-scoped inverse, return `_snapshot` only for committed changes, and test duplicate delivery, authorization and stale edits.

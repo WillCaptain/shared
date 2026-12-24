@@ -114,3 +114,7 @@ harness so `SKILL.md`, `agents/`, and `references/` remain together.
 ## What this is NOT
 
 Host `/api/skills` is for **end-user** business playbooks at runtime — not for teaching coding agents the protocol. This development skill is a repo/harness artifact and must never be served by `worldone-system` or any app's skills endpoint.
+
+## Reversible writes
+
+For answer-level Revert, implement [answer snapshots v1](../../spec/snapshots.md). Declare `snapshot_restore_tool`, capture an owner-scoped inverse, return `_snapshot` only for committed changes, and test duplicate delivery, authorization and stale edits.

@@ -18,6 +18,7 @@
 | `GET /api/app` manifest | [`app-manifest.md`](app-manifest.md) | `assertValidAppManifest` |
 | `GET /api/tools` manifest | [`tool-manifest.md`](tool-manifest.md) + [`host-decoupling.md`](host-decoupling.md) | `assertValidToolsApiStructure` |
 | `POST /api/tools/{name}` + responses | [`tool-responses.md`](tool-responses.md) | Response `assert*` |
+| Answer undo and Revert | [`snapshots.md`](snapshots.md) | `AippSnapshotContract` + retry and conflict tests |
 | Opaque completed-effect identity (Host replay, AIPP computes) | [`effect-identity.md`](effect-identity.md) | `assertValidEffectIdentityField` |
 | `GET /api/skills` + SKILL.md | [`skills.md`](skills.md) | `assertValidSkillsApiStructure` |
 | `GET /api/widgets` + ESM frontend | [`widgets.md`](widgets.md) | `AippWidgetSpec` |
@@ -130,6 +131,7 @@
 | [`client-execution.md`](client-execution.md) | Client surface + Once executor + `context.env` |
 | [`client-packages.md`](client-packages.md) | Developer standard: tool-owned `client_package` and extension packs |
 | [`aipp-extension-packs.md`](aipp-extension-packs.md) | Host-published overlays: skills, client tools, `capability_extension` |
+| [`snapshots.md`](snapshots.md) | Answer-level restore and provider receipts |
 | [`effect-identity.md`](effect-identity.md) | Opaque completed-effect identity; Host does not interpret operators |
 | [`decision-reactor-integration.md`](decision-reactor-integration.md) | Decision reactor: catalog REST + session push |
 | [`entitir-capability.md`](entitir-capability.md) | Entitir capability: `entitir_*` contract for data applications, `requires` bundles, provider rules, availability |
