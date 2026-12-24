@@ -214,4 +214,4 @@ These fields are hidden from model tool schemas. Legacy text-only tools remain c
 
 ## Reversible writes
 
-For answer-level Revert, implement [answer snapshots v1](snapshots.md). Declare `snapshot_restore_tool`, capture an owner-scoped inverse, return `_snapshot` only for committed changes, and test duplicate delivery, authorization and stale edits.
+For answer-level Revert, implement `AippSnapshotProvider.snapshot(resource)` and `revert(resource, snapshot)` per [answer snapshots v1](snapshots.md). Declare `snapshot_restore_tool`, capture an owner-scoped snapshot before the first write, return `_snapshot` only for committed changes, and test duplicate delivery, authorization and stale edits.

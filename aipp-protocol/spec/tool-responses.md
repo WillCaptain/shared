@@ -227,4 +227,4 @@ before mutation. Ordinary API callers need not supply these fields.
 
 ## Reversible writes
 
-For answer-level Revert, implement [answer snapshots v1](snapshots.md). Declare `snapshot_restore_tool`, capture an owner-scoped inverse, return `_snapshot` only for committed changes, and test duplicate delivery, authorization and stale edits.
+For answer-level Revert, implement `AippSnapshotProvider.snapshot(resource)` and `revert(resource, snapshot)` per [answer snapshots v1](snapshots.md). Declare `snapshot_restore_tool`, capture an owner-scoped snapshot before the first write, return `_snapshot` only for committed changes, and test duplicate delivery, authorization and stale edits.
