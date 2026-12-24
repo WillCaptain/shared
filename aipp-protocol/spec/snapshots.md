@@ -14,13 +14,21 @@ Declare both tools in the same tools manifest. The restore tool takes one requir
 ]
 ```
 
-When the trusted Host sends `_context.snapshotVersion: 1` on a write, bind the pre-change state or inverse and resulting version to the authenticated user, organization, uiSessionId, turnId and resource. Persist the inverse with the write where possible. Return a fresh opaque random ID on a successful change. A retry of the same committed action must reuse its receipt. Omit the field on reads, no-ops, failures, unsupported edits and legacy calls.
+When the trusted Host sends `_context.snapshotVersion: 1` on a write, bind the pre-change state or inverse and resulting version to the authenticated user, organization, uiSessionId, turnId and resource. Persist the inverse with the write where possible. Return an opaque random ID for the checkpoint on a successful change. A retry of the same committed action must reuse its receipt. Omit the field on reads, no-ops, failures, unsupported edits and legacy calls.
 
 ```json
 {"ok":true,"_snapshot":{"id":"08e76f96-98ea-4ed2-b5b7-5477b49fe728","resource_id":"graph-42","label":"Edit cover"}}
 ```
 
 IDs are nonempty strings up to 200 characters. The optional display label has the same limit. Never include secrets, document bytes, inverse arguments or callback URLs. The Host consumes the top-level field before model delivery. Only accept receipts from the registered provider over authenticated tool transport. Persist the original app and tool binding. Never derive a destination from a result.
+
+## One checkpoint per answer and resource
+
+When the provider owns a complete saved document, capture its state before the first edit. Keep that original state immutable and return the same receipt for later edits to the same resource within the same authenticated user, organization, chat and turn. Update the expected final state on every successful edit in the same transaction. The Host deduplicates the receipt. A new turn or a different resource gets a new checkpoint. Never extend a checkpoint across an intervening external edit.
+
+Revert restores that original state in one transaction at a fresh revision. Check the content and access rights before writing. Exclude database-maintained update timestamps from content comparison. Preserve the full original data for restoration. On a conflict leave the drawing and its checkpoint untouched. Users choose the answer once, regardless of how many tool calls edited a document.
+
+Providers with separate live transactions may use guarded inverses. Older groups of receipts can be restored together when the provider verifies the entire chain under the same lock. Subsequent delivery of any consumed receipt must be idempotent.
 
 ## Restore
 

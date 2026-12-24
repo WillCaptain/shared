@@ -117,4 +117,4 @@ Host `/api/skills` is for **end-user** business playbooks at runtime — not for
 
 ## Reversible writes
 
-For answer-level Revert, implement [answer snapshots v1](../../spec/snapshots.md). Declare `snapshot_restore_tool`, capture an owner-scoped inverse, return `_snapshot` only for committed changes, and test duplicate delivery, authorization and stale edits.
+For answer-level Revert, implement [answer snapshots v1](../../spec/snapshots.md). Declare `snapshot_restore_tool`, capture the original state before the first edit, and return `_snapshot` only for committed changes. Reuse one receipt per saved resource in the same authenticated turn and update its expected final state. Restore once atomically. Test multiple writes, duplicate delivery, authorization, database timestamps and genuine conflicts.
