@@ -58,6 +58,13 @@ const COPY = {
     individualMultiHint: 'Will be sent one by one ({n} messages)',
     kindAnna: 'Anna Preview Card',
     kindCard: 'Card',
+    shareModeLegend: 'Permission mode',
+    modeEdit: 'Edit',
+    modePresent: 'Present',
+    modeRuntime: 'Runtime',
+    modeEditHint: 'Full access: view, present, and edit',
+    modePresentHint: 'Preview & fullscreen presentation (read-only)',
+    modeRuntimeHint: 'Live interactive runtime widget with fullscreen',
   },
   zh: {
     titleCard: '分享',
@@ -92,6 +99,13 @@ const COPY = {
     individualMultiHint: '将逐条发送（共 {n} 条）',
     kindAnna: 'Anna 预览卡片',
     kindCard: '卡片',
+    shareModeLegend: '分享模式',
+    modeEdit: '编辑',
+    modePresent: '演示',
+    modeRuntime: '运行',
+    modeEditHint: '完整权限：可浏览、演示并编辑',
+    modePresentHint: '仅预览与全屏演示（不可编辑）',
+    modeRuntimeHint: '作为实时交互运行组件展示（支持全屏）',
   },
 };
 
@@ -179,6 +193,13 @@ function renderIndividualPreviewHtml(items, T) {
   </div>`;
 }
 
+const ANNA_ACTION_KINDS = new Set(['poll', 'jielong', 'relay', 'form', 'quiz']);
+
+function normalizeAnnaMode(raw) {
+  const clean = String(raw || '').trim().toLowerCase();
+  return clean === 'edit' || clean === 'present' || clean === 'runtime' ? clean : '';
+}
+
 export async function openOnceShareModal(card, hostApi, opts = {}) {
   if (typeof document === 'undefined') return;
   const rawItems = Array.isArray(opts.items) ? opts.items.filter(Boolean) : [];
@@ -193,6 +214,25 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
 
   const annaGraph = opts.annaGraph || card?.fields?.anna_graph || null;
   const stingCard = opts.stingCard || card?.fields?.sting_card || null;
+
+  const rawAnnaInteraction = String(annaGraph?.interaction || '').trim().toLowerCase();
+  const annaShapeKind = String(annaGraph?.shape_kind || annaGraph?.shapeKind || '').trim().toLowerCase();
+  const annaFormPres = String(annaGraph?.form_presentation || annaGraph?.formPresentation || '').trim().toLowerCase();
+  const isAnnaActionOrEditWidget = rawAnnaInteraction === 'edit_widget'
+    || ANNA_ACTION_KINDS.has(annaShapeKind)
+    || ANNA_ACTION_KINDS.has(annaFormPres);
+  const annaModeApplicable = Boolean(
+    deliveryMode === 'card' && annaGraph && annaGraph.graph_id && !isAnnaActionOrEditWidget,
+  );
+  const sourceAnnaMode = annaModeApplicable
+    ? (normalizeAnnaMode(opts.sourceAccessMode || annaGraph?.source_access_mode || annaGraph?.access_mode) || 'edit')
+    : '';
+  const allowAnnaModeSelect = annaModeApplicable
+    && opts.allowModeSelect !== false
+    && sourceAnnaMode === 'edit';
+  const initialAnnaMode = annaModeApplicable
+    ? (allowAnnaModeSelect ? 'present' : sourceAnnaMode)
+    : '';
 
   const existing = document.getElementById('aipp-once-share-overlay');
   if (existing) existing.remove();
@@ -209,6 +249,7 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     directoryError: false,
     search: '',
     comment: '',
+    annaMode: initialAnnaMode,
     selfUser: null,
     contacts: [],
     groups: [],
@@ -433,9 +474,33 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     } else {
       const contactsCountSuffix = shownContacts.length ? ` (${shownContacts.length})` : '';
       const groupsCountSuffix = shownGroups.length ? ` (${shownGroups.length})` : '';
+      const modeHintKey = state.annaMode === 'edit'
+        ? 'modeEditHint'
+        : (state.annaMode === 'runtime' ? 'modeRuntimeHint' : 'modePresentHint');
+      const modeSelectorHtml = allowAnnaModeSelect
+        ? `<fieldset class="aipp-share-mode" ${state.sending ? 'disabled' : ''}>
+            <legend class="aipp-share-mode-label">${esc(T('shareModeLegend'))}</legend>
+            <div class="aipp-share-mode-group">
+              ${[
+                ['edit', T('modeEdit')],
+                ['present', T('modePresent')],
+                ['runtime', T('modeRuntime')],
+              ].map(([value, label]) => {
+                const inputId = `aipp-share-mode-${value}`;
+                const checked = state.annaMode === value;
+                return `<span class="aipp-share-mode-opt">
+                  <input type="radio" class="aipp-visually-hidden" id="${inputId}" name="aipp-share-anna-mode" value="${value}" data-share-mode="${value}" ${checked ? 'checked' : ''} ${state.sending ? 'disabled' : ''} />
+                  <label for="${inputId}" class="aipp-share-mode-pill${checked ? ' is-selected' : ''}">${esc(label)}</label>
+                </span>`;
+              }).join('')}
+            </div>
+            <div class="aipp-share-mode-hint">${esc(T(modeHintKey))}</div>
+          </fieldset>`
+        : '';
       bodyHtml = `<div class="aipp-share-preview">
           ${renderPreviewBlock()}
         </div>
+        ${modeSelectorHtml}
         <textarea class="aipp-input aipp-share-note" rows="2" data-share-note placeholder="${esc(T('notePh'))}" ${state.sending ? 'disabled' : ''}>${esc(state.comment)}</textarea>
         <div class="aipp-share-directory">
           <input type="search" class="aipp-input aipp-share-search" data-share-search value="${esc(state.search)}" placeholder="${esc(T('searchPh'))}" ${state.sending ? 'disabled' : ''} />
@@ -515,6 +580,17 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
 
     const noteEl = overlay.querySelector('[data-share-note]');
     noteEl?.addEventListener('input', () => { state.comment = noteEl.value; });
+
+    overlay.querySelectorAll('[data-share-mode]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const nextMode = normalizeAnnaMode(radio.getAttribute('data-share-mode'));
+        if (!nextMode || nextMode === state.annaMode) return;
+        state.annaMode = nextMode;
+        render();
+        const refocused = overlay.querySelector(`#aipp-share-mode-${nextMode}`);
+        refocused?.focus?.();
+      });
+    });
 
     const searchEl = overlay.querySelector('[data-share-search]');
     searchEl?.addEventListener('input', () => {
@@ -618,9 +694,33 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
           groups,
           confirmed: true,
         };
-        if (card) reqPayload.card = card;
+        let effectiveAnnaGraph = annaGraph && annaGraph.graph_id ? { ...annaGraph } : null;
+        let effectiveCard = card ? { ...card } : null;
+        if (effectiveAnnaGraph) {
+          delete effectiveAnnaGraph.source_access_mode;
+          if (annaModeApplicable && state.annaMode) {
+            effectiveAnnaGraph.access_mode = state.annaMode;
+            effectiveAnnaGraph.interaction = state.annaMode === 'runtime' ? 'runtime' : 'preview';
+          }
+        }
+        if (effectiveCard && effectiveAnnaGraph) {
+          const prevFields = effectiveCard.fields && typeof effectiveCard.fields === 'object'
+            ? { ...effectiveCard.fields } : {};
+          prevFields.anna_graph = { ...effectiveAnnaGraph };
+          effectiveCard.fields = prevFields;
+          if (Array.isArray(effectiveCard.actions) && annaModeApplicable && state.annaMode) {
+            effectiveCard.actions = effectiveCard.actions.map((act) => {
+              if (!act || act.id !== 'open_anna') return act;
+              return {
+                ...act,
+                args: { ...(act.args || {}), access_mode: state.annaMode },
+              };
+            });
+          }
+        }
+        if (effectiveCard) reqPayload.card = effectiveCard;
         if (deliveryMode === 'individual' && rawItems.length) reqPayload.items = rawItems;
-        if (annaGraph && annaGraph.graph_id) reqPayload.anna_graph = annaGraph;
+        if (effectiveAnnaGraph && effectiveAnnaGraph.graph_id) reqPayload.anna_graph = effectiveAnnaGraph;
         if (stingCard) reqPayload.sting_card = stingCard;
 
         const resp = await apiJson(resolveUrl('/api/capabilities/slots/share-card'), {
