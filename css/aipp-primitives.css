@@ -3138,6 +3138,12 @@ body.session-readonly .aipp-card__actions {
   gap: 8px;
   flex-wrap: wrap;
 }
+.aipp-scard__head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
 .aipp-scard__kind {
   display: inline-flex;
   align-items: center;
@@ -3416,69 +3422,88 @@ body.session-readonly .aipp-card__actions {
   border: 0 !important;
   white-space: nowrap !important;
 }
-.aipp-share-mode {
-  margin: 0;
-  padding: 8px 10px;
-  border: 1px solid var(--aipp-border);
-  border-radius: 10px;
-  background: var(--aipp-bg);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex-shrink: 0;
-}
-.aipp-share-mode-label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--aipp-text-dim);
-  padding: 0 2px;
-}
-.aipp-share-mode-group {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
-.aipp-share-mode-opt {
-  position: relative;
-  display: flex;
-}
-.aipp-share-mode-pill {
-  flex: 1;
-  min-block-size: 30px;
+.aipp-share-mode-wrap {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 4px 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.aipp-share-mode-select {
+  min-width: 84px;
+  height: 24px;
+  padding: 0 22px 0 8px;
   border: 1px solid var(--aipp-border);
-  border-radius: 8px;
-  background: var(--aipp-surface);
-  color: var(--aipp-text-dim);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  user-select: none;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
-}
-.aipp-share-mode-pill:hover {
+  border-radius: 6px;
+  background-color: var(--aipp-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%238b949e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 11px 11px;
   color: var(--aipp-text);
-  border-color: color-mix(in srgb, var(--aipp-accent) 45%, var(--aipp-border));
-}
-.aipp-share-mode-opt input:checked + .aipp-share-mode-pill,
-.aipp-share-mode-pill.is-selected {
-  color: var(--aipp-accent);
-  border-color: color-mix(in srgb, var(--aipp-accent) 60%, var(--aipp-border));
-  background: color-mix(in srgb, var(--aipp-accent) 13%, var(--aipp-surface));
-}
-.aipp-share-mode-opt input:focus-visible + .aipp-share-mode-pill {
-  outline: 2px solid var(--aipp-accent);
-  outline-offset: 2px;
-}
-.aipp-share-mode-hint {
+  font-family: inherit;
   font-size: 11.5px;
-  line-height: 1.4;
-  color: var(--aipp-text-dim);
+  font-weight: 600;
+  line-height: 22px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.aipp-share-mode-select:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--aipp-accent) 55%, var(--aipp-border));
+}
+.aipp-share-mode-select:focus-visible {
+  outline: 2px solid var(--aipp-accent);
+  outline-offset: 1px;
+}
+.aipp-share-mode-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.aipp-share-mode-select option {
+  background: var(--aipp-surface);
+  color: var(--aipp-text);
+}
+@supports (appearance: base-select) {
+  .aipp-share-mode-select,
+  .aipp-share-mode-select::picker(select) {
+    appearance: base-select;
+  }
+  .aipp-share-mode-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    background-image: none;
+  }
+  .aipp-share-mode-select::picker-icon {
+    color: var(--aipp-text-dim);
+    font-size: 10px;
+  }
+  .aipp-share-mode-select::picker(select) {
+    min-width: 112px;
+    padding: 4px;
+    border: 1px solid var(--aipp-border);
+    border-radius: 8px;
+    background: var(--aipp-surface);
+    color: var(--aipp-text);
+    box-shadow: var(--aipp-shadow-md, 0 8px 24px rgba(0, 0, 0, 0.28));
+  }
+  .aipp-share-mode-select option {
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--aipp-text);
+    cursor: pointer;
+  }
+  .aipp-share-mode-select option:hover {
+    background: color-mix(in srgb, var(--aipp-accent) 14%, var(--aipp-surface));
+  }
+  .aipp-share-mode-select option::checkmark {
+    color: var(--aipp-accent);
+    font-size: 11px;
+  }
 }
 .aipp-share-items-preview {
   border: 1px solid var(--aipp-border);

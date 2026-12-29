@@ -161,7 +161,7 @@ function renderChatBundleCardHtml(c, { lang = 'en', compact = false, interactive
   </article>`;
 }
 
-export function renderOnceCardHtml(card, { lang = 'en', compact = false, interactive = true } = {}) {
+export function renderOnceCardHtml(card, { lang = 'en', compact = false, interactive = true, headTrailingHtml = '' } = {}) {
   const c = card && typeof card === 'object' ? card : {};
   const isZh = String(lang || 'en').toLowerCase().startsWith('zh');
   const kind = String(c.kind || 'notice').toLowerCase();
@@ -246,10 +246,14 @@ export function renderOnceCardHtml(card, { lang = 'en', compact = false, interac
     footerActions.push(`<button type="button" class="aipp-btn aipp-btn--secondary aipp-scard__act-btn" data-scard-action="reshare">↗ ${esc(shareLabel)}</button>`);
   }
 
+  const headRightHtml = headTrailingHtml && channelsHtml
+    ? `<div class="aipp-scard__head-right">${channelsHtml}${headTrailingHtml}</div>`
+    : (headTrailingHtml || channelsHtml);
+
   return `<article class="aipp-scard aipp-scard--${esc(accent)}${compact ? ' aipp-scard--compact' : ''}${isMyApp && interactive && !compact ? ' is-clickable' : ''}" data-once-card data-once-card-kind="${esc(effectiveKind)}">
     <div class="aipp-scard__head">
       <span class="aipp-scard__kind"><span aria-hidden="true">${esc(appIcon)}</span><span>${esc(badgeText)}</span></span>
-      ${channelsHtml}
+      ${headRightHtml}
     </div>
     <h4 class="aipp-scard__title">${esc(c.title || 'Once Card')}</h4>
     ${c.subtitle ? `<div class="aipp-scard__subtitle">${esc(c.subtitle)}</div>` : ''}

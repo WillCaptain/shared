@@ -14,7 +14,7 @@ import {
   renderOnceCardHtml,
   channelLabel,
   formatCardAsShareText,
-} from './once-card-renderer.js?v=20261215-my-app-share';
+} from './once-card-renderer.js?v=20261229-anna-modes-2';
 
 function esc(s) {
   return String(s ?? '')
@@ -432,11 +432,39 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     return `<div class="aipp-share-ch-row">${pills.join('')}</div>`;
   }
 
+  function modeHintText(mode) {
+    return mode === 'edit'
+      ? T('modeEditHint')
+      : (mode === 'runtime' ? T('modeRuntimeHint') : T('modePresentHint'));
+  }
+
+  function renderModeSelectHtml() {
+    if (!allowAnnaModeSelect) return '';
+    const options = [
+      ['edit', T('modeEdit')],
+      ['present', T('modePresent')],
+      ['runtime', T('modeRuntime')],
+    ];
+    return `<span class="aipp-share-mode-wrap">
+      <label class="aipp-visually-hidden" for="aipp-share-mode-select">${esc(T('shareModeLegend'))}</label>
+      <select id="aipp-share-mode-select" class="aipp-share-mode-select" name="aipp-share-anna-mode" data-share-mode-select title="${esc(modeHintText(state.annaMode))}" ${state.sending ? 'disabled' : ''}>
+        ${options.map(([value, label]) => (
+          `<option value="${value}" ${state.annaMode === value ? 'selected' : ''}>${esc(label)}</option>`
+        )).join('')}
+      </select>
+    </span>`;
+  }
+
   function renderPreviewBlock() {
     if (deliveryMode === 'individual' && rawItems.length) {
       return renderIndividualPreviewHtml(rawItems, T);
     }
-    return renderOnceCardHtml(card, { lang, compact: true, interactive: false });
+    return renderOnceCardHtml(card, {
+      lang,
+      compact: true,
+      interactive: false,
+      headTrailingHtml: renderModeSelectHtml(),
+    });
   }
 
   function render() {
@@ -474,33 +502,9 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     } else {
       const contactsCountSuffix = shownContacts.length ? ` (${shownContacts.length})` : '';
       const groupsCountSuffix = shownGroups.length ? ` (${shownGroups.length})` : '';
-      const modeHintKey = state.annaMode === 'edit'
-        ? 'modeEditHint'
-        : (state.annaMode === 'runtime' ? 'modeRuntimeHint' : 'modePresentHint');
-      const modeSelectorHtml = allowAnnaModeSelect
-        ? `<fieldset class="aipp-share-mode" ${state.sending ? 'disabled' : ''}>
-            <legend class="aipp-share-mode-label">${esc(T('shareModeLegend'))}</legend>
-            <div class="aipp-share-mode-group">
-              ${[
-                ['edit', T('modeEdit')],
-                ['present', T('modePresent')],
-                ['runtime', T('modeRuntime')],
-              ].map(([value, label]) => {
-                const inputId = `aipp-share-mode-${value}`;
-                const checked = state.annaMode === value;
-                return `<span class="aipp-share-mode-opt">
-                  <input type="radio" class="aipp-visually-hidden" id="${inputId}" name="aipp-share-anna-mode" value="${value}" data-share-mode="${value}" ${checked ? 'checked' : ''} ${state.sending ? 'disabled' : ''} />
-                  <label for="${inputId}" class="aipp-share-mode-pill${checked ? ' is-selected' : ''}">${esc(label)}</label>
-                </span>`;
-              }).join('')}
-            </div>
-            <div class="aipp-share-mode-hint">${esc(T(modeHintKey))}</div>
-          </fieldset>`
-        : '';
       bodyHtml = `<div class="aipp-share-preview">
           ${renderPreviewBlock()}
         </div>
-        ${modeSelectorHtml}
         <textarea class="aipp-input aipp-share-note" rows="2" data-share-note placeholder="${esc(T('notePh'))}" ${state.sending ? 'disabled' : ''}>${esc(state.comment)}</textarea>
         <div class="aipp-share-directory">
           <input type="search" class="aipp-input aipp-share-search" data-share-search value="${esc(state.search)}" placeholder="${esc(T('searchPh'))}" ${state.sending ? 'disabled' : ''} />
@@ -581,15 +585,12 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
     const noteEl = overlay.querySelector('[data-share-note]');
     noteEl?.addEventListener('input', () => { state.comment = noteEl.value; });
 
-    overlay.querySelectorAll('[data-share-mode]').forEach((radio) => {
-      radio.addEventListener('change', () => {
-        const nextMode = normalizeAnnaMode(radio.getAttribute('data-share-mode'));
-        if (!nextMode || nextMode === state.annaMode) return;
-        state.annaMode = nextMode;
-        render();
-        const refocused = overlay.querySelector(`#aipp-share-mode-${nextMode}`);
-        refocused?.focus?.();
-      });
+    const modeSelect = overlay.querySelector('[data-share-mode-select]');
+    modeSelect?.addEventListener('change', () => {
+      const nextMode = normalizeAnnaMode(modeSelect.value);
+      if (!nextMode) return;
+      state.annaMode = nextMode;
+      modeSelect.title = modeHintText(nextMode);
     });
 
     const searchEl = overlay.querySelector('[data-share-search]');
