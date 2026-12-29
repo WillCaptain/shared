@@ -32,6 +32,9 @@
 | Shared capability provider (memory-one / outline-one) + `requires` | [`capability-providers.md`](capability-providers.md) | Registry warns on unmet `requires` |
 | Contacts provider / consumer | [`contacts.md`](contacts.md) + [`capability-providers.md`](capability-providers.md) | `ContactsCapabilitySpec` |
 | User profile provider / consumer | [`user-profile.md`](user-profile.md) + [`capability-providers.md`](capability-providers.md) | `UserProfileCapabilitySpec` |
+| Org roles & assignee resolution (`resolve_assignees`) | [`org-roles-assignees.md`](org-roles-assignees.md) + [`capability-providers.md`](capability-providers.md) | `OrgAssigneeCapabilitySpec` |
+| Stateful decisions, Outline `parameter_validate` & standard widgets | [`decision-instance-widgets.md`](decision-instance-widgets.md) | `DecisionTaskContract` |
+| EAI-One integration (evolves & replaces Decision Reactor) | [`eai-integration.md`](eai-integration.md) | `DecisionTaskContract`, `DecisionReactorEntryTemplatesTest` |
 | **Tricky fields** (placement vs refresh) | [`field-semantics.md`](field-semantics.md) | `ToolPlacementTest` |
 | Tool placement (`visibility`, `owner_widget`, …) | [`field-semantics.md`](field-semantics.md) + [`host-decoupling.md`](host-decoupling.md) §7 | `ToolPlacementTest` |
 | Widget refresh after edits | [`widgets.md`](widgets.md) §5 + [`host-decoupling.md`](host-decoupling.md) §8 | `assertWidgetDeclaresRefreshTool` |

@@ -234,6 +234,26 @@ public final class AippSystemWidget {
      */
     public static final String IMAGES = "sys.images";
 
+    /**
+     * Dynamic auto-generated parameter form emitted when a decision or tool lacks
+     * required inputs (see {@code spec/system-widgets.md}).
+     */
+    public static final String PARAMETER_MISSING = "sys.parameter-missing";
+
+    /**
+     * Generic human approval widget (Approve / Reject + optional fields).
+     */
+    public static final String APPROVAL = "sys.approval";
+
+    /**
+     * Standard declarative Decision Widget combining read-only entity/process context,
+     * bound decision parameter controls, and submit or approve/reject actions.
+     * Rendered natively by Host on Desktop, Web, and Mobile using standard ESM + {@code .aipp-*} CSS.
+     *
+     * <p>See {@code spec/decision-instance-widgets.md}.
+     */
+    public static final String DECISION_WIDGET = "sys.decision-widget";
+
     // ── 工具方法 ─────────────────────────────────────────────────────────────
 
     /** 检查给定的 widget_type 是否为系统内置 widget（sys.* 前缀）。 */

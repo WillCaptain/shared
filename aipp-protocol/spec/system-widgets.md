@@ -113,6 +113,7 @@ canvas.put("widget_type", AippSystemWidget.SELECTION);
 | `sys.app-list` | AIPP List | Host skill | ❌ |
 | `sys.parameter-missing` | Parameter Missing | Host（`parameter_missing` 事件） | ❌ |
 | `sys.approval` | Approval | Host（决策审批 / HITL） | ⚠️ 一般不由业务 AIPP 直接拼 |
+| `sys.decision-widget` | Decision Widget | Host / Entitir（声明式决策表单与审批卡片） | ✅（见 [`decision-instance-widgets.md`](decision-instance-widgets.md)） |
 | `sys.plan` | Collaborative Plan | **Host Free Planner** | ❌ |
 | `sys.todo` | Work TODO | **Host adaptive loop** (`todo` meta tool) | ❌ |
 | `sys.work` | Work | **Host WorkService** (`run_work`) | ❌ |
