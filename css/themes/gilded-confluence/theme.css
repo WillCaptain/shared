@@ -4,13 +4,13 @@
  */
 
 [data-aipp-palette="gilded-confluence"] {
-  --aipp-bg: #050B16;
-  --aipp-surface: #08111E;
-  --aipp-surface2: #102033;
-  --aipp-assistant-surface: #102033;
-  --aipp-surface3: #172A3D;
+  --aipp-bg: #070d17;
+  --aipp-surface: #0b1421;
+  --aipp-surface2: #122134;
+  --aipp-assistant-surface: #122134;
+  --aipp-surface3: #1a2d43;
   --aipp-text: #E8E4D5;
-  --aipp-text-dim: #96A5B2;
+  --aipp-text-dim: #a8b6c2;
   --aipp-text-muted: #7f92a3;
   --aipp-border: #294356;
   --aipp-border2: #806A3E;
@@ -21,7 +21,7 @@
   --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
   --aipp-bottom-nav-blur: 2px;
   --aipp-bottom-nav-active: var(--aipp-accent-hover);
-  --aipp-danger: #D95B62;
+  --aipp-danger: #e3676e;
   --aipp-success: #32C997;
   --aipp-warning: #D6A84B;
   --aipp-info: #65A9DD;
@@ -34,8 +34,8 @@
   --aipp-radius-sm: 3px;
   --aipp-radius-lg: 8px;
   --aipp-radius-pill: 999px;
-  --aipp-on-accent: #050B16;
-  --aipp-on-danger: #050B16;
+  --aipp-on-accent: #070d17;
+  --aipp-on-danger: #070d17;
   --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
   --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
   --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);

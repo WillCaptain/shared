@@ -4,20 +4,20 @@
  */
 
 [data-aipp-palette="arc-grid"] {
-  --aipp-bg: #03070A;
-  --aipp-surface: #071119;
-  --aipp-surface2: #0B1B26;
-  --aipp-assistant-surface: #0B1B26;
-  --aipp-surface3: #102A36;
-  --aipp-text: #D7F7F6;
-  --aipp-text-dim: #7FB9BA;
-  --aipp-text-muted: #5C878A;
-  --aipp-border: #0D5964;
-  --aipp-border2: #13889A;
-  --aipp-accent: #35F2E4;
-  --aipp-accent-hover: #7CFFF4;
-  --aipp-accent-glow: rgba(53,242,228,0.26);
-  --aipp-active: rgba(53,242,228,0.14);
+  --aipp-bg: #060c12;
+  --aipp-surface: #0b151e;
+  --aipp-surface2: #11202d;
+  --aipp-assistant-surface: #11202d;
+  --aipp-surface3: #182c3d;
+  --aipp-text: #d1e9ec;
+  --aipp-text-dim: #8bbbc0;
+  --aipp-text-muted: #6d989e;
+  --aipp-border: #174854;
+  --aipp-border2: #216978;
+  --aipp-accent: #32ded0;
+  --aipp-accent-hover: #68f0e4;
+  --aipp-accent-glow: rgba(50,222,208,0.20);
+  --aipp-active: rgba(50,222,208,0.13);
   --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
   --aipp-bottom-nav-blur: 2px;
   --aipp-bottom-nav-active: var(--aipp-accent-hover);
@@ -34,8 +34,8 @@
   --aipp-radius-sm: 2px;
   --aipp-radius-lg: 7px;
   --aipp-radius-pill: 999px;
-  --aipp-on-accent: #03070A;
-  --aipp-on-danger: #03070A;
+  --aipp-on-accent: #060c12;
+  --aipp-on-danger: #060c12;
   --aipp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30), 0 1px 2px rgba(0, 0, 0, 0.20);
   --aipp-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
   --aipp-shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54), 0 6px 18px rgba(0, 0, 0, 0.30);
@@ -49,8 +49,8 @@
 [data-aipp-palette="arc-grid"] .task-panel,
 [data-aipp-palette="arc-grid"] .style-panel,
 [data-aipp-palette="arc-grid"] .input-shell {
-  border-color: color-mix(in srgb, #7cfff4 48%, var(--aipp-border));
-  box-shadow: inset 0 0 0 1px rgba(124,255,244,.10), 0 0 14px rgba(53,242,228,.18);
+  border-color: color-mix(in srgb, #5ee8dc 32%, var(--aipp-border));
+  box-shadow: inset 0 0 0 1px rgba(94,232,220,.06), 0 0 12px rgba(50,222,208,.10);
 }
 [data-aipp-palette="arc-grid"] .topbar {
   position: relative;
@@ -64,12 +64,12 @@
   bottom: 0;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(124,255,244,.72) 18%, #7cfff4 42%, #ff9b62 68%, rgba(255,155,98,.72) 82%, transparent);
-  box-shadow: 0 0 7px rgba(53,242,228,.34), 0 0 12px rgba(255,107,61,.24);
+  background: linear-gradient(90deg, transparent, rgba(94,232,220,.56) 18%, #5ee8dc 42%, #f59862 68%, rgba(245,152,98,.56) 82%, transparent);
+  box-shadow: 0 0 6px rgba(50,222,208,.22), 0 0 10px rgba(245,152,98,.16);
 }
 [data-aipp-palette="arc-grid"] .fb-btn.active,
 [data-aipp-palette="arc-grid"] .panel-filter.active,
 [data-aipp-palette="arc-grid"] .send-btn {
-  border-color: #7cfff4;
-  box-shadow: inset 0 0 8px rgba(53,242,228,.20), 0 0 10px rgba(53,242,228,.28);
+  border-color: #5ee8dc;
+  box-shadow: inset 0 0 7px rgba(50,222,208,.14), 0 0 8px rgba(50,222,208,.18);
 }

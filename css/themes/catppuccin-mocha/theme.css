@@ -6,14 +6,14 @@
 [data-aipp-palette="catppuccin-mocha"] {
   --aipp-bg: #1e1e2e;
   --aipp-surface: #181825;
-  --aipp-surface2: #313244;
-  --aipp-assistant-surface: #313244;
-  --aipp-surface3: #45475a;
+  --aipp-surface2: #262738;
+  --aipp-assistant-surface: #262738;
+  --aipp-surface3: #34364a;
   --aipp-text: #cdd6f4;
-  --aipp-text-dim: #a6adc8;
-  --aipp-text-muted: #8b91ab;
-  --aipp-border: #3e4057;
-  --aipp-border2: #585b70;
+  --aipp-text-dim: #acb3cd;
+  --aipp-text-muted: #9299b4;
+  --aipp-border: #3a3c52;
+  --aipp-border2: #52556e;
   --aipp-accent: #cba6f7;
   --aipp-accent-hover: #b4befe;
   --aipp-accent-glow: rgba(203,166,247,0.22);

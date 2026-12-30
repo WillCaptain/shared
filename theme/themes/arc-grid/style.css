@@ -4,8 +4,8 @@
 :theme .task-panel,
 :theme .style-panel,
 :theme .input-shell {
-  border-color: color-mix(in srgb, #7cfff4 48%, var(--aipp-border));
-  box-shadow: inset 0 0 0 1px rgba(124,255,244,.10), 0 0 14px rgba(53,242,228,.18);
+  border-color: color-mix(in srgb, #5ee8dc 32%, var(--aipp-border));
+  box-shadow: inset 0 0 0 1px rgba(94,232,220,.06), 0 0 12px rgba(50,222,208,.10);
 }
 :theme .topbar {
   position: relative;
@@ -19,12 +19,12 @@
   bottom: 0;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(124,255,244,.72) 18%, #7cfff4 42%, #ff9b62 68%, rgba(255,155,98,.72) 82%, transparent);
-  box-shadow: 0 0 7px rgba(53,242,228,.34), 0 0 12px rgba(255,107,61,.24);
+  background: linear-gradient(90deg, transparent, rgba(94,232,220,.56) 18%, #5ee8dc 42%, #f59862 68%, rgba(245,152,98,.56) 82%, transparent);
+  box-shadow: 0 0 6px rgba(50,222,208,.22), 0 0 10px rgba(245,152,98,.16);
 }
 :theme .fb-btn.active,
 :theme .panel-filter.active,
 :theme .send-btn {
-  border-color: #7cfff4;
-  box-shadow: inset 0 0 8px rgba(53,242,228,.20), 0 0 10px rgba(53,242,228,.28);
+  border-color: #5ee8dc;
+  box-shadow: inset 0 0 7px rgba(50,222,208,.14), 0 0 8px rgba(50,222,208,.18);
 }

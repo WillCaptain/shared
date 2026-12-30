@@ -38,12 +38,12 @@
       },
       "previewAsset": "css/themes/default/resources/preview.png",
       "preview": {
-        "bg": "#f4f6f9",
-        "surface": "#ffffff",
-        "surface2": "#edf1f7",
-        "text": "#141d2b",
-        "textDim": "#42526b",
-        "border": "#d7dfe9",
+        "bg": "#f1f4f8",
+        "surface": "#f8f9fb",
+        "surface2": "#e9eef5",
+        "text": "#1a2433",
+        "textDim": "#3d4d66",
+        "border": "#d0dae6",
         "accent": "#2558a8"
       }
     },
@@ -81,10 +81,10 @@
       "previewAsset": "css/themes/light/resources/preview.png",
       "preview": {
         "bg": "#f5f0e3",
-        "surface": "#fbf9f2",
+        "surface": "#f9f7f0",
         "surface2": "#ebe8df",
         "text": "#222c29",
-        "textDim": "#45524e",
+        "textDim": "#3c4a46",
         "border": "#d8d3c7",
         "accent": "#4b6d82"
       }
@@ -124,13 +124,13 @@
       },
       "previewAsset": "css/themes/rose-pine-dawn/resources/preview.png",
       "preview": {
-        "bg": "#faf4ed",
-        "surface": "#fffaf3",
-        "surface2": "#f2e9e1",
-        "text": "#3b3556",
-        "textDim": "#524b6e",
-        "border": "#dfdad9",
-        "accent": "#796196"
+        "bg": "#f6efe8",
+        "surface": "#faf4ec",
+        "surface2": "#ede3db",
+        "text": "#2e2847",
+        "textDim": "#463f62",
+        "border": "#d7cfc9",
+        "accent": "#6d558a"
       }
     },
     {
@@ -168,13 +168,13 @@
       },
       "previewAsset": "css/themes/sakura-pop/resources/preview.png",
       "preview": {
-        "bg": "#fff0f6",
-        "surface": "#ffffff",
-        "surface2": "#ffe8f2",
-        "text": "#442b3e",
-        "textDim": "#5d4256",
-        "border": "#f0c8d8",
-        "accent": "#b83a71"
+        "bg": "#f5ecf0",
+        "surface": "#faf5f7",
+        "surface2": "#eee0e6",
+        "text": "#3c2437",
+        "textDim": "#563b50",
+        "border": "#e3c5d3",
+        "accent": "#ad3368"
       }
     },
     {
@@ -213,13 +213,13 @@
       },
       "previewAsset": "css/themes/panda/resources/preview.png",
       "preview": {
-        "bg": "#f0f7f1",
-        "surface": "#f9fdf9",
-        "surface2": "#e2efe5",
-        "text": "#1b2e22",
-        "textDim": "#3b5645",
-        "border": "#c8decd",
-        "accent": "#267d4c"
+        "bg": "#edf5ee",
+        "surface": "#f4faf5",
+        "surface2": "#dfece2",
+        "text": "#182b1f",
+        "textDim": "#314c3b",
+        "border": "#c2d9c7",
+        "accent": "#207243"
       }
     },
     {
@@ -258,13 +258,13 @@
       },
       "previewAsset": "css/themes/celadon-tea/resources/preview.png",
       "preview": {
-        "bg": "#ebf3f4",
-        "surface": "#f7fbfc",
-        "surface2": "#dcebed",
-        "text": "#1a3038",
-        "textDim": "#3b5963",
-        "border": "#c2d9dd",
-        "accent": "#277583"
+        "bg": "#e9f1f2",
+        "surface": "#f4f8f9",
+        "surface2": "#dce9ec",
+        "text": "#182d35",
+        "textDim": "#33505a",
+        "border": "#bdd5d9",
+        "accent": "#226d7a"
       }
     },
     {
@@ -391,10 +391,10 @@
       "preview": {
         "bg": "#1e1e2e",
         "surface": "#181825",
-        "surface2": "#313244",
+        "surface2": "#262738",
         "text": "#cdd6f4",
-        "textDim": "#a6adc8",
-        "border": "#3e4057",
+        "textDim": "#acb3cd",
+        "border": "#3a3c52",
         "accent": "#cba6f7"
       }
     },
@@ -433,13 +433,13 @@
       },
       "previewAsset": "css/themes/arc-grid/resources/preview.png",
       "preview": {
-        "bg": "#03070A",
-        "surface": "#071119",
-        "surface2": "#0B1B26",
-        "text": "#D7F7F6",
-        "textDim": "#7FB9BA",
-        "border": "#0D5964",
-        "accent": "#35F2E4"
+        "bg": "#060c12",
+        "surface": "#0b151e",
+        "surface2": "#11202d",
+        "text": "#d1e9ec",
+        "textDim": "#8bbbc0",
+        "border": "#174854",
+        "accent": "#32ded0"
       }
     },
     {
@@ -569,9 +569,9 @@
       "previewAsset": "css/themes/dunhuang-silk/resources/preview.png",
       "preview": {
         "bg": "#f5efe2",
-        "surface": "#fcf9f1",
+        "surface": "#faf6ed",
         "surface2": "#ebe1cd",
-        "text": "#261d14",
+        "text": "#2a2016",
         "textDim": "#4e3f2f",
         "border": "#d6c5a7",
         "accent": "#235c86"
@@ -612,12 +612,12 @@
       },
       "previewAsset": "css/themes/hatsune-miku/resources/preview.png",
       "preview": {
-        "bg": "#061315",
-        "surface": "#0b1d20",
-        "surface2": "#102a2d",
-        "text": "#dcfffb",
-        "textDim": "#91d8d2",
-        "border": "#17494b",
+        "bg": "#071316",
+        "surface": "#0d1c20",
+        "surface2": "#13292e",
+        "text": "#d3efed",
+        "textDim": "#94cfc9",
+        "border": "#1b484c",
         "accent": "#39C5BB"
       }
     },
@@ -657,12 +657,12 @@
       },
       "previewAsset": "css/themes/jiangnan-rain/resources/preview.png",
       "preview": {
-        "bg": "#eef2f0",
-        "surface": "#f8faf9",
-        "surface2": "#dfe8e5",
+        "bg": "#ecf1ef",
+        "surface": "#f4f7f6",
+        "surface2": "#dde6e3",
         "text": "#1b2b2e",
-        "textDim": "#3d5357",
-        "border": "#c3d2ce",
+        "textDim": "#364c50",
+        "border": "#bdc9c5",
         "accent": "#2b5d66"
       }
     },
@@ -702,11 +702,11 @@
       },
       "previewAsset": "css/themes/gilded-confluence/resources/preview.png",
       "preview": {
-        "bg": "#050B16",
-        "surface": "#08111E",
-        "surface2": "#102033",
+        "bg": "#070d17",
+        "surface": "#0b1421",
+        "surface2": "#122134",
         "text": "#E8E4D5",
-        "textDim": "#96A5B2",
+        "textDim": "#a8b6c2",
         "border": "#294356",
         "accent": "#22D3B6"
       }

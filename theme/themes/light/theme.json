@@ -22,13 +22,13 @@
       "src": "css/themes/light/resources/icon.png"
     },
     "bg": "#f5f0e3",
-    "surface": "#fbf9f2",
+    "surface": "#f9f7f0",
     "surface2": "#ebe8df",
     "assistantSurface": "#f2efe7",
     "surface3": "#dddcd4",
     "text": "#222c29",
-    "textDim": "#45524e",
-    "textMuted": "#5f6c68",
+    "textDim": "#3c4a46",
+    "textMuted": "#55635f",
     "border": "#d8d3c7",
     "border2": "#c5c2b8",
     "accent": "#4b6d82",
@@ -38,10 +38,10 @@
     "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
     "bottomNavBlur": "2px",
     "bottomNavActive": "var(--aipp-accent-hover)",
-    "danger": "#cc2f4b",
-    "success": "#1f7a56",
-    "warning": "#a15504",
-    "info": "#2563eb",
+    "danger": "#bc2843",
+    "success": "#1c714f",
+    "warning": "#904b03",
+    "info": "#1f57d4",
     "background": {
       "kind": "preset",
       "id": "light"
@@ -62,8 +62,8 @@
       "en": "A pale Song-style morning landscape where the sun becomes Once.",
       "zh": "宋风晨景，朝阳化作 Once，七里十二斋隐于烟岚。"
     },
-    "opacity": 0.7,
-    "overlay": 0.06,
+    "opacity": 0.58,
+    "overlay": 0,
     "focal_x": 0.5,
     "focal_y": 0.5
   },

@@ -4,16 +4,16 @@
  */
 
 [data-aipp-palette="default"] {
-  --aipp-bg: #f4f6f9;
-  --aipp-surface: #ffffff;
-  --aipp-surface2: #edf1f7;
-  --aipp-assistant-surface: #f5f7fb;
-  --aipp-surface3: #e1e7f0;
-  --aipp-text: #141d2b;
-  --aipp-text-dim: #42526b;
-  --aipp-text-muted: #5c6d85;
-  --aipp-border: #d7dfe9;
-  --aipp-border2: #b8c5d6;
+  --aipp-bg: #f1f4f8;
+  --aipp-surface: #f8f9fb;
+  --aipp-surface2: #e9eef5;
+  --aipp-assistant-surface: #f2f5f9;
+  --aipp-surface3: #dce3ee;
+  --aipp-text: #1a2433;
+  --aipp-text-dim: #3d4d66;
+  --aipp-text-muted: #54657e;
+  --aipp-border: #d0dae6;
+  --aipp-border2: #aebdd0;
   --aipp-accent: #2558a8;
   --aipp-accent-hover: #1c4587;
   --aipp-accent-glow: rgba(37,88,168,0.16);
@@ -23,7 +23,7 @@
   --aipp-bottom-nav-active: var(--aipp-accent);
   --aipp-danger: #c63445;
   --aipp-success: #1b7a4a;
-  --aipp-warning: #9e620d;
+  --aipp-warning: #8e5609;
   --aipp-info: #2558a8;
   --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;

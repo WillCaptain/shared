@@ -97,7 +97,7 @@
         "zh": "缓慢的青橙能量光幕掠过网格上空，间歇闪现数据信号。"
       },
       "builtin": true,
-      "opacity": 0.9,
+      "opacity": 0.72,
       "previewClass": "",
       "previewAsset": "css/themes/arc-grid/animation/preview.png",
       "preview": {
@@ -358,7 +358,7 @@
       "previewAsset": "css/themes/catppuccin-mocha/animation/preview.png",
       "preview": {
         "from": "#1e1e2e",
-        "to": "#313244",
+        "to": "#262738",
         "left": "rgba(203,166,247,0.22)",
         "right": "#89b4fa",
         "focus_y": 0.5
@@ -1398,8 +1398,8 @@
       "previewClass": "",
       "previewAsset": "css/themes/hatsune-miku/animation/preview.png",
       "preview": {
-        "from": "#061315",
-        "to": "#102a2d",
+        "from": "#071316",
+        "to": "#13292e",
         "left": "rgba(57,197,187,0.30)",
         "right": "#48BFE3",
         "focus_y": 0.5
@@ -1939,10 +1939,10 @@
       "previewClass": "",
       "previewAsset": "css/themes/rose-pine-dawn/animation/preview.png",
       "preview": {
-        "from": "#faf4ed",
-        "to": "#f2e9e1",
+        "from": "#f6efe8",
+        "to": "#ede3db",
         "left": "rgba(121,97,150,0.16)",
-        "right": "#367680",
+        "right": "#2b6670",
         "focus_y": 0.5
       },
       "program": {
@@ -2031,10 +2031,10 @@
       "previewClass": "",
       "previewAsset": "css/themes/sakura-pop/animation/preview.png",
       "preview": {
-        "from": "#fff0f6",
-        "to": "#ffe8f2",
+        "from": "#f5ecf0",
+        "to": "#eee0e6",
         "left": "rgba(197,72,125,0.18)",
-        "right": "#6c5fb5",
+        "right": "#6053a8",
         "focus_y": 0.5
       },
       "program": {

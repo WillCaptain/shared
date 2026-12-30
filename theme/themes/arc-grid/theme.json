@@ -34,19 +34,19 @@
       "id": "arc-grid",
       "src": "css/themes/arc-grid/resources/icon.png"
     },
-    "bg": "#03070A",
-    "surface": "#071119",
-    "surface2": "#0B1B26",
-    "surface3": "#102A36",
-    "text": "#D7F7F6",
-    "textDim": "#7FB9BA",
-    "textMuted": "#5C878A",
-    "border": "#0D5964",
-    "border2": "#13889A",
-    "accent": "#35F2E4",
-    "accentHover": "#7CFFF4",
-    "accentGlow": "rgba(53,242,228,0.26)",
-    "active": "rgba(53,242,228,0.14)",
+    "bg": "#060c12",
+    "surface": "#0b151e",
+    "surface2": "#11202d",
+    "surface3": "#182c3d",
+    "text": "#d1e9ec",
+    "textDim": "#8bbbc0",
+    "textMuted": "#6d989e",
+    "border": "#174854",
+    "border2": "#216978",
+    "accent": "#32ded0",
+    "accentHover": "#68f0e4",
+    "accentGlow": "rgba(50,222,208,0.20)",
+    "active": "rgba(50,222,208,0.13)",
     "bottomNavSurface": "color-mix(in srgb, var(--aipp-surface) 20%, transparent)",
     "bottomNavBlur": "2px",
     "bottomNavActive": "var(--aipp-accent-hover)",
@@ -73,8 +73,8 @@
       "en": "A dual-era energy landscape converging on a distant gate.",
       "zh": "双纪元能量景观汇聚于远方弧光门。"
     },
-    "opacity": 0.62,
-    "overlay": 0.28,
+    "opacity": 0.58,
+    "overlay": 0.3,
     "focal_x": 0.5,
     "focal_y": 0.42
   },
@@ -88,7 +88,7 @@
       "en": "Slow cyan and orange energy veils drift through the upper Grid with intermittent data signals.",
       "zh": "缓慢的青橙能量光幕掠过网格上空，间歇闪现数据信号。"
     },
-    "opacity": 0.9,
+    "opacity": 0.72,
     "preview": {
       "from": "#03070A",
       "to": "#102A36",
@@ -103,10 +103,10 @@
   "package_shell": {
     "chrome": {
       "mode": "luminous-lines",
-      "line": "#7CFFF4",
-      "line_alt": "#FF9B62",
-      "glow": "rgba(53,242,228,0.34)",
-      "glow_alt": "rgba(255,107,61,0.24)"
+      "line": "#5ee8dc",
+      "line_alt": "#f59862",
+      "glow": "rgba(50,222,208,0.22)",
+      "glow_alt": "rgba(245,152,98,0.16)"
     }
   }
 }

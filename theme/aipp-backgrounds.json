@@ -153,14 +153,14 @@
       "runtime": {
         "asset": "css/themes/arc-grid/resources/background.jpg",
         "preview_asset": "css/themes/arc-grid/resources/preview.png",
-        "opacity": 0.62,
-        "overlay": 0.28,
+        "opacity": 0.58,
+        "overlay": 0.3,
         "focal_x": 0.5,
         "focal_y": 0.42
       },
       "package": {
-        "opacity": 0.62,
-        "overlay": 0.28,
+        "opacity": 0.58,
+        "overlay": 0.3,
         "focal_x": 0.5,
         "focal_y": 0.42
       }
@@ -234,14 +234,14 @@
       "runtime": {
         "asset": "css/themes/celadon-tea/resources/background.jpg",
         "preview_asset": "css/themes/celadon-tea/resources/preview.png",
-        "opacity": 0.7,
-        "overlay": 0.04,
+        "opacity": 0.56,
+        "overlay": 0,
         "focal_x": 0.62,
         "focal_y": 0.56
       },
       "package": {
-        "opacity": 0.7,
-        "overlay": 0.04,
+        "opacity": 0.56,
+        "overlay": 0,
         "focal_x": 0.62,
         "focal_y": 0.56
       }
@@ -316,13 +316,13 @@
         "asset": "css/themes/default/resources/background.jpg",
         "preview_asset": "css/themes/default/resources/preview.png",
         "opacity": 0.56,
-        "overlay": 0.02,
+        "overlay": 0,
         "focal_x": 0.5,
         "focal_y": 0.5
       },
       "package": {
         "opacity": 0.56,
-        "overlay": 0.02,
+        "overlay": 0,
         "focal_x": 0.5,
         "focal_y": 0.5
       }
@@ -369,14 +369,14 @@
       "runtime": {
         "asset": "css/themes/dunhuang-silk/resources/background.jpg",
         "preview_asset": "css/themes/dunhuang-silk/resources/preview.png",
-        "opacity": 0.72,
-        "overlay": 0.03,
+        "opacity": 0.68,
+        "overlay": 0,
         "focal_x": 0.52,
         "focal_y": 0.48
       },
       "package": {
-        "opacity": 0.72,
-        "overlay": 0.03,
+        "opacity": 0.68,
+        "overlay": 0,
         "focal_x": 0.52,
         "focal_y": 0.48
       }
@@ -423,14 +423,14 @@
       "runtime": {
         "asset": "css/themes/hatsune-miku/resources/background.jpg",
         "preview_asset": "css/themes/hatsune-miku/resources/preview.png",
-        "opacity": 0.7,
-        "overlay": 0.22,
+        "opacity": 0.56,
+        "overlay": 0.3,
         "focal_x": 0.72,
         "focal_y": 0.3
       },
       "package": {
-        "opacity": 0.7,
-        "overlay": 0.22,
+        "opacity": 0.56,
+        "overlay": 0.3,
         "focal_x": 0.72,
         "focal_y": 0.3
       }
@@ -450,14 +450,14 @@
       "runtime": {
         "asset": "css/themes/jiangnan-rain/resources/background.jpg",
         "preview_asset": "css/themes/jiangnan-rain/resources/preview.png",
-        "opacity": 0.74,
-        "overlay": 0.03,
+        "opacity": 0.64,
+        "overlay": 0,
         "focal_x": 0.52,
         "focal_y": 0.56
       },
       "package": {
-        "opacity": 0.74,
-        "overlay": 0.03,
+        "opacity": 0.64,
+        "overlay": 0,
         "focal_x": 0.52,
         "focal_y": 0.56
       }
@@ -477,14 +477,14 @@
       "runtime": {
         "asset": "css/themes/light/resources/background.jpg",
         "preview_asset": "css/themes/light/resources/preview.png",
-        "opacity": 0.7,
-        "overlay": 0.06,
+        "opacity": 0.58,
+        "overlay": 0,
         "focal_x": 0.5,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.7,
-        "overlay": 0.06,
+        "opacity": 0.58,
+        "overlay": 0,
         "focal_x": 0.5,
         "focal_y": 0.5
       }
@@ -531,14 +531,14 @@
       "runtime": {
         "asset": "css/themes/panda/resources/background.jpg",
         "preview_asset": "css/themes/panda/resources/preview.png",
-        "opacity": 0.68,
-        "overlay": 0.06,
+        "opacity": 0.48,
+        "overlay": 0,
         "focal_x": 0.62,
         "focal_y": 0.56
       },
       "package": {
-        "opacity": 0.68,
-        "overlay": 0.06,
+        "opacity": 0.48,
+        "overlay": 0,
         "focal_x": 0.62,
         "focal_y": 0.56
       }
@@ -558,14 +558,14 @@
       "runtime": {
         "asset": "css/themes/rose-pine-dawn/resources/background.jpg",
         "preview_asset": "css/themes/rose-pine-dawn/resources/preview.png",
-        "opacity": 0.58,
-        "overlay": 0.08,
+        "opacity": 0.5,
+        "overlay": 0,
         "focal_x": 0.38,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.58,
-        "overlay": 0.08,
+        "opacity": 0.5,
+        "overlay": 0,
         "focal_x": 0.38,
         "focal_y": 0.5
       }
@@ -585,14 +585,14 @@
       "runtime": {
         "asset": "css/themes/sakura-pop/resources/background.jpg",
         "preview_asset": "css/themes/sakura-pop/resources/preview.png",
-        "opacity": 0.6,
-        "overlay": 0.08,
+        "opacity": 0.52,
+        "overlay": 0,
         "focal_x": 0.38,
         "focal_y": 0.5
       },
       "package": {
-        "opacity": 0.6,
-        "overlay": 0.08,
+        "opacity": 0.52,
+        "overlay": 0,
         "focal_x": 0.38,
         "focal_y": 0.5
       }

@@ -5,13 +5,13 @@
 
 [data-aipp-palette="light"] {
   --aipp-bg: #f5f0e3;
-  --aipp-surface: #fbf9f2;
+  --aipp-surface: #f9f7f0;
   --aipp-surface2: #ebe8df;
   --aipp-assistant-surface: #f2efe7;
   --aipp-surface3: #dddcd4;
   --aipp-text: #222c29;
-  --aipp-text-dim: #45524e;
-  --aipp-text-muted: #5f6c68;
+  --aipp-text-dim: #3c4a46;
+  --aipp-text-muted: #55635f;
   --aipp-border: #d8d3c7;
   --aipp-border2: #c5c2b8;
   --aipp-accent: #4b6d82;
@@ -21,10 +21,10 @@
   --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
   --aipp-bottom-nav-blur: 2px;
   --aipp-bottom-nav-active: var(--aipp-accent-hover);
-  --aipp-danger: #cc2f4b;
-  --aipp-success: #1f7a56;
-  --aipp-warning: #a15504;
-  --aipp-info: #2563eb;
+  --aipp-danger: #bc2843;
+  --aipp-success: #1c714f;
+  --aipp-warning: #904b03;
+  --aipp-info: #1f57d4;
   --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --aipp-font-size: 13px;

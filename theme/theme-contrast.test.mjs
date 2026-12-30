@@ -36,30 +36,73 @@ function contrastTextOn(bgHex) {
   return contrastRatio(light, bgHex) >= contrastRatio(dark, bgHex) ? light : dark;
 }
 
-test('all built-in themes meet WCAG AA contrast and surface separation budgets', () => {
+test('all built-in themes meet WCAG AA contrast and long-session eye-comfort budgets', () => {
   const library = loadThemeLibrary();
   assert.ok(library.themes.length >= 10, 'expected all built-in themes');
 
   for (const theme of library.themes) {
     const t = { ...library.base.tokens, ...(theme.manifest.preset || {}) };
     const id = theme.id;
+    const isLight = t.darkMode === false;
+
+    const textOnSurface = contrastRatio(t.text, t.surface);
+    const dimOnSurface = contrastRatio(t.textDim, t.surface);
+    const mutedOnSurface = contrastRatio(t.textMuted, t.surface);
 
     assert.ok(
-      contrastRatio(t.text, t.surface) >= 7.0,
-      `${id}: text (${t.text}) on surface (${t.surface}) must be >= 7.0`,
+      textOnSurface >= 7.0 && textOnSurface <= 16.0,
+      `${id}: text (${t.text}) on surface (${t.surface}) is ${textOnSurface.toFixed(2)}; must be within [7.0, 16.0] to avoid low contrast or halation`,
     );
     assert.ok(
-      contrastRatio(t.textDim, t.surface) >= 4.5,
-      `${id}: textDim (${t.textDim}) on surface (${t.surface}) must be >= 4.5`,
+      contrastRatio(t.text, t.surface2) >= 7.0,
+      `${id}: text (${t.text}) on surface2 (${t.surface2}) must be >= 7.0`,
     );
     assert.ok(
-      contrastRatio(t.textMuted, t.surface) >= 4.0,
-      `${id}: textMuted (${t.textMuted}) on surface (${t.surface}) must be >= 4.0`,
+      contrastRatio(t.text, t.surface3) >= 7.0,
+      `${id}: text (${t.text}) on surface3 (${t.surface3}) must be >= 7.0`,
     );
+    assert.ok(
+      dimOnSurface >= 5.0,
+      `${id}: textDim (${t.textDim}) on surface (${t.surface}) must be >= 5.0`,
+    );
+    assert.ok(
+      contrastRatio(t.textDim, t.surface2) >= 4.5 && contrastRatio(t.textDim, t.surface3) >= 4.5,
+      `${id}: textDim (${t.textDim}) on surface2/surface3 must be >= 4.5`,
+    );
+    assert.ok(
+      mutedOnSurface >= 4.5,
+      `${id}: textMuted (${t.textMuted}) on surface (${t.surface}) must be >= 4.5`,
+    );
+    assert.ok(
+      contrastRatio(t.textMuted, t.surface2) >= 4.2 && contrastRatio(t.textMuted, t.surface3) >= 4.0,
+      `${id}: textMuted (${t.textMuted}) on surface2/surface3 must be >= 4.2 / 4.0`,
+    );
+    assert.ok(
+      textOnSurface > dimOnSurface && dimOnSurface >= mutedOnSurface + 1.5,
+      `${id}: typography hierarchy text (${textOnSurface.toFixed(2)}) > textDim (${dimOnSurface.toFixed(2)}) >= textMuted+1.5 (${mutedOnSurface.toFixed(2)}) must stay distinct`,
+    );
+
+    if (isLight) {
+      const surfaceLum = relativeLuminance(parseHex(t.surface));
+      assert.ok(
+        surfaceLum <= 0.96,
+        `${id}: light theme surface (${t.surface}, L=${surfaceLum.toFixed(3)}) must be <= 0.960 to avoid pure-white screen glare`,
+      );
+      const overlay = Number(theme.manifest.background?.overlay ?? 0);
+      assert.ok(
+        overlay <= 0.04,
+        `${id}: light theme background.overlay (${overlay}) must be <= 0.04 to keep watercolor backdrops clean`,
+      );
+    }
+
     for (const key of ['accent', 'danger', 'success', 'warning', 'info']) {
       assert.ok(
         contrastRatio(t[key], t.surface) >= 4.5,
         `${id}: ${key} (${t[key]}) on surface (${t.surface}) must be >= 4.5`,
+      );
+      assert.ok(
+        contrastRatio(t[key], t.surface2) >= 4.4,
+        `${id}: ${key} (${t[key]}) on surface2 (${t.surface2}) must be >= 4.4`,
       );
     }
 
@@ -78,6 +121,10 @@ test('all built-in themes meet WCAG AA contrast and surface separation budgets',
       String(t.border).toLowerCase(),
       String(t.surface2).toLowerCase(),
       `${id}: border must remain visually distinct from surface2`,
+    );
+    assert.ok(
+      contrastRatio(t.border2, t.surface) <= 4.0,
+      `${id}: border2 (${t.border2}) on surface (${t.surface}) must be <= 4.0 to avoid harsh border glare`,
     );
   }
 });

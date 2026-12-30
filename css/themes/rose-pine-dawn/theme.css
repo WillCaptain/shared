@@ -4,27 +4,27 @@
  */
 
 [data-aipp-palette="rose-pine-dawn"] {
-  --aipp-bg: #faf4ed;
-  --aipp-surface: #fffaf3;
-  --aipp-surface2: #f2e9e1;
-  --aipp-assistant-surface: #f2e9e1;
-  --aipp-surface3: #dfdad9;
-  --aipp-text: #3b3556;
-  --aipp-text-dim: #524b6e;
-  --aipp-text-muted: #645d7f;
-  --aipp-border: #dfdad9;
-  --aipp-border2: #cecacd;
-  --aipp-accent: #796196;
-  --aipp-accent-hover: #664f82;
+  --aipp-bg: #f6efe8;
+  --aipp-surface: #faf4ec;
+  --aipp-surface2: #ede3db;
+  --aipp-assistant-surface: #f0e7df;
+  --aipp-surface3: #ded4d0;
+  --aipp-text: #2e2847;
+  --aipp-text-dim: #463f62;
+  --aipp-text-muted: #61597c;
+  --aipp-border: #d7cfc9;
+  --aipp-border2: #bfb7b8;
+  --aipp-accent: #6d558a;
+  --aipp-accent-hover: #5a4476;
   --aipp-accent-glow: rgba(121,97,150,0.16);
   --aipp-active: rgba(121,97,150,0.13);
   --aipp-bottom-nav-surface: color-mix(in srgb, var(--aipp-surface) 20%, transparent);
   --aipp-bottom-nav-blur: 2px;
   --aipp-bottom-nav-active: var(--aipp-accent-hover);
-  --aipp-danger: #a84b66;
+  --aipp-danger: #9e3f5b;
   --aipp-success: #286983;
-  --aipp-warning: #9f5f0a;
-  --aipp-info: #367680;
+  --aipp-warning: #894f06;
+  --aipp-info: #2b6670;
   --aipp-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --aipp-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   --aipp-font-size: 13px;
