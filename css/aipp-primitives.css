@@ -4367,3 +4367,10 @@ dialog.aipp-dialog::backdrop {
     transition: none;
   }
 }
+
+/* ── Compact Surface Tab Strip (shared across workspace walls & shells) ── */
+.aipp-task-wall-tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:2px;height:32px;padding:0 4px;background:var(--aipp-surface);overflow-x:auto;scrollbar-width:none}
+.aipp-task-wall-tabs::-webkit-scrollbar{display:none}
+.aipp-task-wall-tab{appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;max-width:180px;height:24px;margin:0;padding:0 10px;border:1px solid transparent;border-radius:6px 6px 0 0;background:transparent;color:var(--aipp-text-dim);font:inherit;font-size:12px;line-height:1;cursor:pointer}
+.aipp-task-wall-tab:hover{background:var(--aipp-surface2);color:var(--aipp-text)}
+.aipp-task-wall-tab.is-active{z-index:1;background:var(--aipp-surface3);color:var(--aipp-text);border-color:var(--aipp-border);border-bottom-color:var(--aipp-surface3);border-top:2px solid var(--aipp-accent);font-weight:500}
