@@ -508,7 +508,7 @@ export async function openOnceShareModal(card, hostApi, opts = {}) {
         <textarea class="aipp-input aipp-share-note" rows="2" data-share-note placeholder="${esc(T('notePh'))}" ${state.sending ? 'disabled' : ''}>${esc(state.comment)}</textarea>
         <div class="aipp-share-directory">
           <input type="search" class="aipp-input aipp-share-search" data-share-search value="${esc(state.search)}" placeholder="${esc(T('searchPh'))}" ${state.sending ? 'disabled' : ''} />
-          ${state.error ? `<div class="aipp-mail-banner is-err">${esc(state.error)}</div>` : ''}
+          ${state.error ? `<div class="aipp-share-banner is-err">${esc(state.error)}</div>` : ''}
           ${state.loading
             ? `<div class="aipp-share-loading"><span class="aipp-spinner" aria-hidden="true"></span><span>${esc(T('loading'))}</span></div>`
             : state.directoryError
