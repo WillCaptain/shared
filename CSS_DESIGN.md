@@ -6,17 +6,18 @@ This document defines the styling architecture and static delivery model for the
 
 ## 1. Core Principles
 
-### 1.1 Single Shared Layer (`shared/css/`)
+### 1.1 Single Shared Layer (`shared/css/`) + Minimal App-Only Extra CSS
 - All reusable widget styles, layout primitives, and theme tokens live in `shared/css/`.
-- AIPPs **must not** ship private CSS files or reference `world-one` directly.
+- AIPPs **must not** duplicate shared primitives, inject inline `<style>` tags, or hardcode colors.
+- When an AIPP genuinely needs domain-specific extra styles (e.g., graph canvases, calendars, whiteboard frames), it may declare a minimal static stylesheet in `render.styles` containing **only** app-specific extra rules strictly driven by `var(--aipp-*)` tokens.
 - Every color, surface, border, radius, shadow, and font must come from `var(--aipp-*)` theme tokens in `aipp-tokens.css` and `themes/`.
 
 ### 1.2 Generic-First — Reuse Over Enumeration
 - **Do not enumerate per-widget CSS for every new widget.** Adding a new class family (`.aipp-<widget>-*`) for each feature causes unbounded CSS bloat and visual drift.
 - **Compose from generic primitives first** (`aipp-primitives.css`):
-  - **Surfaces & Layout**: split panes, scrollable lists, flex-column detail panes, headers, toolbars, empty states.
-  - **Controls**: `.aipp-btn` (primary / secondary / ghost), `.aipp-input`, segmented toggles, filter chips, pills, badges, status dots.
-  - **Feedback**: info / success / warning / error banners, loading states, tooltips.
+  - **Surfaces & Layout**: split panes (`.aipp-split-view`, `.aipp-splitter`), drawers (`.aipp-drawer`), scrollable lists, headers, toolbars (`.aipp-toolbar`), empty states (`.aipp-empty`), data tables (`.aipp-table-wrap` / `.aipp-table`), native modal dialogs (`dialog.aipp-dialog`), pagination (`.aipp-pager`).
+  - **Controls**: `.aipp-btn` (primary / secondary / ghost / danger / icon), `.aipp-input`, `.aipp-search-input`, `.aipp-switch`, `.aipp-segmented`, filter pills (`.aipp-pill`), badges (`.aipp-badge`), floating menus (`.aipp-menu`), page-nav hosts (`.aipp-page-nav-host`).
+  - **Feedback**: info / success / warning / error banners (`.aipp-banner`), progress bars (`.aipp-progress`), toasts (`.aipp-toast`), KPI cards (`.aipp-stat-card`), loading spinners.
 - **When special CSS is allowed**:
   - Only when a layout, visualization, or interaction genuinely cannot be expressed with existing generic primitives (for example, canvas/graph surfaces or specialized media viewers).
   - Even then, keep specialized selectors minimal and strictly token-driven (`var(--aipp-*)`).

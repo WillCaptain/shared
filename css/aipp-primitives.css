@@ -3117,7 +3117,7 @@ body.session-readonly .aipp-card__actions {
 .aipp-scard {
   border: 1px solid var(--aipp-border);
   border-left: 3px solid var(--aipp-accent);
-  border-radius: var(--aipp-radius-md, 10px);
+  border-radius: var(--aipp-radius-lg);
   background: var(--aipp-surface);
   padding: 10px 12px;
   display: flex;
@@ -4035,4 +4035,335 @@ button.aipp-share-ch-pill { cursor: pointer; }
   font-weight: 700;
   font-size: 12.5px;
   color: var(--aipp-success);
+}
+
+/* ── Page-Nav Reveal Host ── */
+.aipp-page-nav-host {
+  position: relative;
+}
+.aipp-page-nav-host .aipp-page-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.aipp-page-nav-host:hover .aipp-page-nav,
+.aipp-page-nav-host:focus-within .aipp-page-nav {
+  opacity: 1;
+}
+.aipp-page-nav-host:hover .aipp-page-nav:disabled,
+.aipp-page-nav-host:focus-within .aipp-page-nav:disabled {
+  opacity: 0.28;
+}
+.aipp-page-nav-host .aipp-page-nav--prev { left: 8px; }
+.aipp-page-nav-host .aipp-page-nav--next { right: 8px; }
+
+/* ── Native Modal Dialog (<dialog class="aipp-dialog">) ── */
+dialog.aipp-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--aipp-border);
+  border-radius: var(--aipp-radius-lg);
+  background: var(--aipp-surface);
+  color: var(--aipp-text);
+  font-family: var(--aipp-font);
+  width: min(560px, 92vw);
+  max-height: min(82vh, 720px);
+  box-shadow: var(--aipp-shadow-lg);
+  overflow: hidden;
+  contain: layout style;
+}
+dialog.aipp-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.aipp-dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog.aipp-dialog::backdrop {
+  background: var(--aipp-scrim);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.aipp-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--aipp-border);
+  flex-shrink: 0;
+}
+.aipp-dialog__title {
+  margin: 0;
+  font-size: var(--aipp-font-size-lg);
+  font-weight: 600;
+  color: var(--aipp-text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aipp-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px;
+}
+.aipp-dialog__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--aipp-border);
+  flex-shrink: 0;
+}
+
+/* ── Responsive Data Table ── */
+.aipp-table-wrap {
+  width: 100%;
+  max-inline-size: 100%;
+  overflow: auto;
+  container-type: inline-size;
+  border: 1px solid var(--aipp-border);
+  border-radius: var(--aipp-radius);
+  background: var(--aipp-surface);
+  box-sizing: border-box;
+}
+.aipp-table-wrap:focus-visible {
+  outline: none;
+  box-shadow: var(--aipp-focus-ring);
+}
+.aipp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  color: var(--aipp-text);
+}
+.aipp-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+.aipp-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--aipp-text-dim);
+  background: var(--aipp-surface2);
+  border-bottom: 1px solid var(--aipp-border);
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+.aipp-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--aipp-border) 65%, transparent);
+  vertical-align: top;
+}
+.aipp-table tbody tr:last-child td,
+.aipp-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+.aipp-table tbody tr:hover td,
+.aipp-table tbody tr:hover th {
+  background: color-mix(in srgb, var(--aipp-accent) 6%, transparent);
+}
+.aipp-table--sticky-col tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--aipp-surface);
+  font-weight: 600;
+  color: var(--aipp-text);
+}
+.aipp-table--compact th,
+.aipp-table--compact td {
+  padding: 5px 8px;
+}
+
+/* ── Accessible Switch Control ── */
+.aipp-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--aipp-text);
+  user-select: none;
+}
+.aipp-switch input[type="checkbox"][switch] {
+  accent-color: var(--aipp-accent);
+  margin: 0;
+  cursor: pointer;
+}
+.aipp-switch input[type="checkbox"][switch]:focus-visible {
+  outline: 2px solid var(--aipp-accent);
+  outline-offset: 3px;
+}
+.aipp-switch__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.aipp-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 34px;
+  height: 19px;
+  border-radius: var(--aipp-radius-pill);
+  border: 1px solid var(--aipp-border2);
+  background: var(--aipp-surface3);
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.aipp-switch__thumb {
+  width: 13px;
+  height: 13px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--aipp-text-dim);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+.aipp-switch__input:checked + .aipp-switch__track {
+  background: var(--aipp-accent);
+  border-color: var(--aipp-accent);
+}
+.aipp-switch__input:checked + .aipp-switch__track .aipp-switch__thumb {
+  transform: translateX(15px);
+  background: var(--aipp-on-accent);
+}
+.aipp-switch__input:focus-visible + .aipp-switch__track {
+  box-shadow: var(--aipp-focus-ring);
+}
+.aipp-switch__input:disabled + .aipp-switch__track {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── Progress Bar ── */
+.aipp-progress {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--aipp-radius-pill);
+  background: var(--aipp-surface3);
+  overflow: hidden;
+}
+.aipp-progress--sm { height: 4px; }
+.aipp-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--aipp-accent);
+  transition: width 0.2s ease;
+}
+.aipp-progress__bar--success { background: var(--aipp-success); }
+.aipp-progress__bar--warning { background: var(--aipp-warning); }
+.aipp-progress__bar--danger  { background: var(--aipp-danger); }
+
+/* ── Pagination Strip ── */
+.aipp-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--aipp-text-dim);
+}
+.aipp-pager__info {
+  font-variant-numeric: tabular-nums;
+  color: var(--aipp-text-muted);
+}
+
+/* ── Pill Search Input ── */
+.aipp-search-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  min-height: 32px;
+  border: 1px solid var(--aipp-border);
+  border-radius: var(--aipp-radius-pill);
+  background: var(--aipp-surface2);
+  color: var(--aipp-text);
+  box-sizing: border-box;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.aipp-search-input:focus-within {
+  border-color: var(--aipp-accent);
+  box-shadow: var(--aipp-focus-ring);
+}
+.aipp-search-input__field {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  padding: 5px 0;
+}
+.aipp-search-input__field::placeholder {
+  color: var(--aipp-text-muted);
+}
+
+/* ── Toast / Status Notification ── */
+.aipp-toast-region {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.aipp-toast {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--aipp-border);
+  border-radius: var(--aipp-radius);
+  background: var(--aipp-surface);
+  color: var(--aipp-text);
+  font-family: var(--aipp-font);
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: var(--aipp-shadow-md);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+[popover="manual"].aipp-toast {
+  margin: 0;
+  inset: auto 20px 20px auto;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.16s ease, display 0.16s ease, overlay 0.16s ease;
+  transition-behavior: allow-discrete;
+}
+[popover="manual"].aipp-toast:is(:popover-open, .\:popover-open) {
+  display: inline-flex;
+  opacity: 1;
+}
+.aipp-toast--success { border-color: color-mix(in srgb, var(--aipp-success) 42%, var(--aipp-border)); }
+.aipp-toast--warning { border-color: color-mix(in srgb, var(--aipp-warning) 42%, var(--aipp-border)); }
+.aipp-toast--danger  { border-color: color-mix(in srgb, var(--aipp-danger) 42%, var(--aipp-border)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .aipp-page-nav-host .aipp-page-nav,
+  .aipp-switch__track,
+  .aipp-switch__thumb,
+  .aipp-progress__bar,
+  [popover="manual"].aipp-toast {
+    transition: none;
+  }
 }

@@ -12,8 +12,8 @@ See [../CSS_DESIGN.md](../CSS_DESIGN.md) for the full architecture, generic-firs
 
 ## Rules
 
-1. **Reuse generic primitives first** — do not add per-widget CSS families for every new widget.
-2. **No private CSS in AIPPs** — all widgets follow shared theme tokens (`var(--aipp-*)`).
+1. **Reuse generic primitives first** — do not duplicate shared controls or add per-widget CSS families for common UI patterns.
+2. **Only app-specific extra CSS in AIPPs** — common CSS belongs in `shared/css/aipp-primitives.css`; any app-specific extra stylesheet declared in `render.styles` must strictly use `var(--aipp-*)` tokens (no literal colors, no inline `<style>`).
 3. **Static deploy (zero restart)** — sync directly to `/ones/shared-css/` on the server:
    ```bash
    rsync -az --delete shared/css/ root@47.86.56.16:/ones/shared-css/
