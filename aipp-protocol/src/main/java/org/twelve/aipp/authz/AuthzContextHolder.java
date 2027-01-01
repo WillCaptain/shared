@@ -15,7 +15,17 @@ public final class AuthzContextHolder {
             String userId,
             String tenantId,
             DataScopeContext dataScope,
-            AppAuthzEnvelope appEnvelope) {
+            AppAuthzEnvelope appEnvelope,
+            String callerChannel) {
+
+        /** Backward-compatible 4-arg constructor without caller channel. */
+        public RequestAuthzContext(
+                String userId,
+                String tenantId,
+                DataScopeContext dataScope,
+                AppAuthzEnvelope appEnvelope) {
+            this(userId, tenantId, dataScope, appEnvelope, null);
+        }
 
         public String ownerNodeId() {
             if (dataScope != null && dataScope.primaryNodeId() != null && !dataScope.primaryNodeId().isBlank()) {
@@ -67,6 +77,11 @@ public final class AuthzContextHolder {
         return ctx == null ? null : ctx.appEnvelope();
     }
 
+    public static String currentCallerChannel() {
+        RequestAuthzContext ctx = CURRENT.get();
+        return ctx == null ? null : ctx.callerChannel();
+    }
+
     public static String currentOwnerNodeId() {
         RequestAuthzContext ctx = CURRENT.get();
         return ctx == null ? null : ctx.ownerNodeId();
@@ -89,22 +104,33 @@ public final class AuthzContextHolder {
     }
 
     public static Scope bind(String userId, String tenantId, DataScopeContext dataScope, AppAuthzEnvelope appEnvelope) {
+        return bind(userId, tenantId, dataScope, appEnvelope, null);
+    }
+
+    public static Scope bind(
+            String userId,
+            String tenantId,
+            DataScopeContext dataScope,
+            AppAuthzEnvelope appEnvelope,
+            String callerChannel) {
         RequestAuthzContext prev = CURRENT.get();
         String normUser = trim(userId);
         String normTenant = trim(tenantId);
+        String normChannel = trim(callerChannel);
         if (normUser.isEmpty() && dataScope != null) normUser = trim(dataScope.userId());
         if (normUser.isEmpty() && appEnvelope != null) normUser = trim(appEnvelope.userId());
         if (normTenant.isEmpty() && dataScope != null) normTenant = trim(dataScope.tenantId());
         if (normTenant.isEmpty() && appEnvelope != null) normTenant = trim(appEnvelope.tenantId());
 
-        if (normUser.isEmpty() && normTenant.isEmpty() && dataScope == null && appEnvelope == null) {
+        if (normUser.isEmpty() && normTenant.isEmpty() && dataScope == null && appEnvelope == null && normChannel.isEmpty()) {
             CURRENT.remove();
         } else {
             CURRENT.set(new RequestAuthzContext(
                     normUser.isEmpty() ? null : normUser,
                     normTenant.isEmpty() ? null : normTenant,
                     dataScope,
-                    appEnvelope));
+                    appEnvelope,
+                    normChannel.isEmpty() ? null : normChannel));
         }
         return () -> {
             if (prev == null) CURRENT.remove();
@@ -117,11 +143,12 @@ public final class AuthzContextHolder {
         RequestAuthzContext cur = CURRENT.get();
         if (cur == null) {
             if (dataScope != null) {
-                CURRENT.set(new RequestAuthzContext(dataScope.userId(), dataScope.tenantId(), dataScope, null));
+                CURRENT.set(new RequestAuthzContext(dataScope.userId(), dataScope.tenantId(), dataScope, null, null));
             }
             return;
         }
-        CURRENT.set(new RequestAuthzContext(cur.userId(), cur.tenantId(), dataScope, cur.appEnvelope()));
+        CURRENT.set(new RequestAuthzContext(
+                cur.userId(), cur.tenantId(), dataScope, cur.appEnvelope(), cur.callerChannel()));
     }
 
     private static String trim(String v) {

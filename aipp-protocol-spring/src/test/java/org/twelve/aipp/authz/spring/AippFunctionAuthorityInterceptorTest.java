@@ -7,6 +7,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.twelve.aipp.AippFunctionAuthoritySpec;
 import org.twelve.aipp.authz.AppAuthzEnvelope;
@@ -23,6 +25,7 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -46,6 +49,17 @@ class AippFunctionAuthorityInterceptorTest {
         @RequireFunctionAuthority(id = "demo_wipe", group = "demo.admin", risk = "destructive", requiresAuthority = true)
         public Map<String, Object> wipe() {
             return Map.of("ok", true);
+        }
+
+        @PostMapping("/api/tools/{name}")
+        public Map<String, Object> unannotatedTool(@PathVariable("name") String name) {
+            var scope = AuthzContextHolder.currentDataScope();
+            return Map.of(
+                    "ok", true,
+                    "tool", name,
+                    "channel", AuthzContextHolder.currentCallerChannel() == null ? "" : AuthzContextHolder.currentCallerChannel(),
+                    "scope", scope == null ? "" : scope.scope().wire(),
+                    "function_id", scope == null ? "" : scope.functionId());
         }
     }
 
@@ -136,5 +150,71 @@ class AippFunctionAuthorityInterceptorTest {
                         .header(AippProxyHeaders.APP_AUTHZ, otherAppEnv.encodeHeader()))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.reason").value(AppAuthzEnvelope.DENY_APP_MISMATCH));
+    }
+
+    @Test
+    void unannotatedToolEndpointAutomaticallyEnforcesEnvelopeAndAgentMode() throws Exception {
+        MockMvc mvc = MockMvcBuilders.standaloneSetup(new DemoController())
+                .addFilters(new AippAuthzContextFilter())
+                .addInterceptors(new AippFunctionAuthorityInterceptor("demo-one", true))
+                .build();
+
+        AppAuthzEnvelope env = new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA,
+                "org_acme",
+                "enterprise",
+                "u-1",
+                "demo-one",
+                true,
+                "",
+                "open",
+                List.of("demo-one::human_tool"),
+                List.of("demo-one::blocked_tool"),
+                Map.of("demo-one::human_tool", new AppAuthzEnvelope.FunctionScopeRule(
+                        DataScope.DIRECT_REPORTS, true, NodeResolutionMode.IDS,
+                        List.of(), List.of(), "", List.of("u-rep-1"), Map.of(),
+                        AippFunctionAuthoritySpec.AGENT_MODE_HUMAN_ONLY)),
+                Map.of(),
+                "n_rd",
+                List.of("n_rd"),
+                List.of("n_root", "n_rd"),
+                List.of("r_eng"),
+                1L,
+                2L,
+                "",
+                List.of("ug-1"));
+
+        // Standalone non-envelope call stays unaffected for legacy unit tests
+        mvc.perform(post("/api/tools/human_tool"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tool").value("human_tool"));
+
+        // Explicitly denied unannotated tool is blocked when envelope is present
+        mvc.perform(post("/api/tools/blocked_tool")
+                        .header(AippProxyHeaders.USER_ID, "u-1")
+                        .header(AippProxyHeaders.ORG_ID, "org_acme")
+                        .header(AippProxyHeaders.APP_AUTHZ, env.encodeHeader()))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.reason").value(AippFunctionAuthoritySpec.DENY_EXPLICIT_DENY));
+
+        // human_only blocks interactive_agent calls
+        mvc.perform(post("/api/tools/human_tool")
+                        .header(AippProxyHeaders.USER_ID, "u-1")
+                        .header(AippProxyHeaders.ORG_ID, "org_acme")
+                        .header(AippProxyHeaders.CALLER_CHANNEL, AippFunctionAuthoritySpec.CHANNEL_INTERACTIVE_AGENT)
+                        .header(AippProxyHeaders.APP_AUTHZ, env.encodeHeader()))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.reason").value(AippFunctionAuthoritySpec.DENY_HUMAN_ONLY));
+
+        // human_ui succeeds and binds DIRECT_REPORTS DataScopeContext automatically
+        mvc.perform(post("/api/tools/human_tool")
+                        .header(AippProxyHeaders.USER_ID, "u-1")
+                        .header(AippProxyHeaders.ORG_ID, "org_acme")
+                        .header(AippProxyHeaders.CALLER_CHANNEL, AippFunctionAuthoritySpec.CHANNEL_HUMAN_UI)
+                        .header(AippProxyHeaders.APP_AUTHZ, env.encodeHeader()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.channel").value(AippFunctionAuthoritySpec.CHANNEL_HUMAN_UI))
+                .andExpect(jsonPath("$.scope").value("direct_reports"))
+                .andExpect(jsonPath("$.function_id").value("demo-one::human_tool"));
     }
 }

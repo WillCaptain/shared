@@ -41,7 +41,8 @@ public record AppAuthzEnvelope(
         @JsonProperty("role_ids") List<String> roleIds,
         @JsonProperty("org_version") long orgVersion,
         @JsonProperty("policy_version") long policyVersion,
-        @JsonProperty("primary_node_path") String primaryNodePath) {
+        @JsonProperty("primary_node_path") String primaryNodePath,
+        @JsonProperty("user_group_ids") List<String> userGroupIds) {
 
     public static final String SCHEMA = "shared.app-authz-envelope/v1";
     public static final String DENY_APP_MISMATCH = "app_envelope_mismatch";
@@ -80,7 +81,10 @@ public record AppAuthzEnvelope(
             @JsonProperty("node_resolution_mode") NodeResolutionMode resolutionMode,
             @JsonProperty("readable_node_ids") List<String> readableNodeIds,
             @JsonProperty("readable_node_paths") List<String> readableNodePaths,
-            @JsonProperty("node_set_ref") String nodeSetRef) {
+            @JsonProperty("node_set_ref") String nodeSetRef,
+            @JsonProperty("readable_user_ids") List<String> readableUserIds,
+            @JsonProperty("constraints") Map<String, Object> constraints,
+            @JsonProperty("agent_mode") String agentMode) {
 
         public FunctionScopeRule(
                 DataScope scope,
@@ -88,7 +92,19 @@ public record AppAuthzEnvelope(
                 NodeResolutionMode resolutionMode,
                 List<String> readableNodeIds,
                 List<String> readableNodePaths) {
-            this(scope, includeOwn, resolutionMode, readableNodeIds, readableNodePaths, null);
+            this(scope, includeOwn, resolutionMode, readableNodeIds, readableNodePaths,
+                    null, List.of(), Map.of(), null);
+        }
+
+        public FunctionScopeRule(
+                DataScope scope,
+                boolean includeOwn,
+                NodeResolutionMode resolutionMode,
+                List<String> readableNodeIds,
+                List<String> readableNodePaths,
+                String nodeSetRef) {
+            this(scope, includeOwn, resolutionMode, readableNodeIds, readableNodePaths,
+                    nodeSetRef, List.of(), Map.of(), null);
         }
 
         public FunctionScopeRule {
@@ -97,16 +113,23 @@ public record AppAuthzEnvelope(
             readableNodeIds = cleanList(readableNodeIds);
             readableNodePaths = cleanPaths(readableNodePaths);
             nodeSetRef = (nodeSetRef == null || nodeSetRef.isBlank()) ? null : nodeSetRef.trim();
+            readableUserIds = cleanList(readableUserIds);
+            constraints = (constraints == null || constraints.isEmpty())
+                    ? Map.of() : Map.copyOf(new LinkedHashMap<>(constraints));
+            agentMode = (agentMode == null || agentMode.isBlank()
+                    || AippFunctionAuthoritySpec.AGENT_MODE_INHERIT.equalsIgnoreCase(agentMode.trim()))
+                    ? null : agentMode.trim().toLowerCase();
             if (scope == DataScope.NONE) {
                 includeOwn = false;
                 readableNodeIds = List.of();
                 readableNodePaths = List.of();
+                readableUserIds = List.of();
                 nodeSetRef = null;
             }
         }
     }
 
-    /** Convenience constructor (17 args) without explicit nodeSets or primaryNodePath. */
+    /** Convenience constructor (17 args) without explicit nodeSets, primaryNodePath, or userGroupIds. */
     public AppAuthzEnvelope(
             String schema,
             String tenantId,
@@ -127,7 +150,7 @@ public record AppAuthzEnvelope(
             long policyVersion) {
         this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
                 allowedFunctionIds, deniedFunctionIds, functionRules, null,
-                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion, null);
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion, null, List.of());
     }
 
     /** Convenience constructor (18 args) with explicit nodeSets and optional primaryNodePath omitted. */
@@ -152,7 +175,34 @@ public record AppAuthzEnvelope(
             long policyVersion) {
         this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
                 allowedFunctionIds, deniedFunctionIds, functionRules, nodeSets,
-                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion, null);
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion, null, List.of());
+    }
+
+    /** Convenience constructor (19 args) without userGroupIds. */
+    public AppAuthzEnvelope(
+            String schema,
+            String tenantId,
+            String orgType,
+            String userId,
+            String appId,
+            boolean appAllowed,
+            String appDenyReason,
+            String defaultToolPolicy,
+            List<String> allowedFunctionIds,
+            List<String> deniedFunctionIds,
+            Map<String, FunctionScopeRule> functionRules,
+            Map<String, NodeSet> nodeSets,
+            String primaryNodeId,
+            List<String> memberNodeIds,
+            List<String> ancestorNodeIds,
+            List<String> roleIds,
+            long orgVersion,
+            long policyVersion,
+            String primaryNodePath) {
+        this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
+                allowedFunctionIds, deniedFunctionIds, functionRules, nodeSets,
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion,
+                primaryNodePath, List.of());
     }
 
     public AppAuthzEnvelope {
@@ -193,6 +243,7 @@ public record AppAuthzEnvelope(
         memberNodeIds = cleanList(memberNodeIds);
         ancestorNodeIds = cleanList(ancestorNodeIds);
         roleIds = cleanList(roleIds);
+        userGroupIds = cleanList(userGroupIds);
 
         // Automatically compact repeated inline NodeSets into node_sets references while preserving
         // exact per-function independence, and validate every node_set_ref / PATH_PREFIX invariant.
@@ -241,7 +292,8 @@ public record AppAuthzEnvelope(
             }
             compactedRules.put(e.getKey(), new FunctionScopeRule(
                     rule.scope(), rule.includeOwn(), rule.resolutionMode(),
-                    List.of(), List.of(), ref));
+                    List.of(), List.of(), ref,
+                    rule.readableUserIds(), rule.constraints(), rule.agentMode()));
         }
         functionRules = Map.copyOf(compactedRules);
         nodeSets = resolvedSets.isEmpty() ? Map.of() : Map.copyOf(resolvedSets);
@@ -256,6 +308,31 @@ public record AppAuthzEnvelope(
             return Decision.deny(DENY_APP_MISMATCH);
         }
         return evaluate(functionId, requiresAuthority);
+    }
+
+    /**
+     * Evaluates function authorization plus caller-channel {@code agent_mode} guardrails
+     * ({@code human_ui}, {@code interactive_agent}, {@code autonomous_agent}).
+     */
+    public Decision evaluateForChannel(
+            String expectedAppId, String functionId, boolean requiresAuthority, String callerChannel) {
+        Decision base = evaluateForApp(expectedAppId, functionId, requiresAuthority);
+        if (!base.allowed()) return base;
+        String channel = callerChannel == null ? "" : callerChannel.trim().toLowerCase();
+        if (channel.isEmpty() || AippFunctionAuthoritySpec.CHANNEL_HUMAN_UI.equals(channel)) {
+            return base;
+        }
+        FunctionScopeRule rule = functionRules.get(normalizeFunctionId(functionId));
+        String mode = (rule == null || rule.agentMode() == null)
+                ? AippFunctionAuthoritySpec.AGENT_MODE_INHERIT : rule.agentMode();
+        if (AippFunctionAuthoritySpec.AGENT_MODE_HUMAN_ONLY.equals(mode)) {
+            return Decision.deny(AippFunctionAuthoritySpec.DENY_HUMAN_ONLY);
+        }
+        if (AippFunctionAuthoritySpec.AGENT_MODE_DENY_AUTONOMOUS.equals(mode)
+                && AippFunctionAuthoritySpec.CHANNEL_AUTONOMOUS_AGENT.equals(channel)) {
+            return Decision.deny(AippFunctionAuthoritySpec.DENY_AUTONOMOUS_DENIED);
+        }
+        return base;
     }
 
     /**
@@ -328,15 +405,19 @@ public record AppAuthzEnvelope(
                     roleIds,
                     orgVersion,
                     policyVersion,
-                    Map.of(),
-                    primaryNodePath);
+                    rule.constraints(),
+                    primaryNodePath,
+                    userGroupIds,
+                    rule.readableUserIds(),
+                    rule.agentMode() == null ? AippFunctionAuthoritySpec.AGENT_MODE_INHERIT : rule.agentMode());
         }
         DataScope scope = fallbackScope == null ? DataScope.OWN : fallbackScope;
         if ("personal".equals(orgType) && scope != DataScope.NONE) {
             scope = DataScope.ORG;
         }
-        // Without an explicit per-function rule, never grant node-scoped access to arbitrary nodes.
-        if (scope == DataScope.NODE || scope == DataScope.SELF_NODE || scope == DataScope.CUSTOM_NODES) {
+        // Without an explicit per-function rule, never grant node-scoped or subordinate access arbitrarily.
+        if (scope == DataScope.NODE || scope == DataScope.SELF_NODE
+                || scope == DataScope.CUSTOM_NODES || scope == DataScope.DIRECT_REPORTS) {
             scope = DataScope.OWN;
         }
         return new DataScopeContext(
@@ -357,7 +438,10 @@ public record AppAuthzEnvelope(
                 orgVersion,
                 policyVersion,
                 Map.of(),
-                primaryNodePath);
+                primaryNodePath,
+                userGroupIds,
+                List.of(),
+                AippFunctionAuthoritySpec.AGENT_MODE_INHERIT);
     }
 
     public String encodeHeader() {

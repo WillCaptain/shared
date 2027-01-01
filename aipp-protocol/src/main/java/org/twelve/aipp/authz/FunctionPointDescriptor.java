@@ -19,7 +19,25 @@ public record FunctionPointDescriptor(
         boolean requiresAuthority,
         boolean gatesApp,
         boolean supportsDataScope,
-        DataScope defaultDataScope) {
+        DataScope defaultDataScope,
+        String treeRoutePath,
+        String dataDimensionsJson) {
+
+    public FunctionPointDescriptor(
+            String functionId,
+            String appId,
+            String name,
+            String kind,
+            String title,
+            String groupKey,
+            String riskLevel,
+            boolean requiresAuthority,
+            boolean gatesApp,
+            boolean supportsDataScope,
+            DataScope defaultDataScope) {
+        this(functionId, appId, name, kind, title, groupKey, riskLevel,
+                requiresAuthority, gatesApp, supportsDataScope, defaultDataScope, "", "");
+    }
 
     public static FunctionPointDescriptor fromAnnotation(String fallbackAppId, RequireFunctionAuthority ann) {
         if (ann == null) throw new IllegalArgumentException("annotation is required");
@@ -48,7 +66,8 @@ public record FunctionPointDescriptor(
         DataScope scope = ann.defaultDataScope() == null ? DataScope.OWN : ann.defaultDataScope();
         return new FunctionPointDescriptor(
                 canonicalId, resolvedApp, name, kind, title, group, risk,
-                ann.requiresAuthority(), ann.gatesApp(), ann.supportsDataScope(), scope);
+                ann.requiresAuthority(), ann.gatesApp(), ann.supportsDataScope(), scope,
+                trim(ann.treeRoute()), trim(ann.dataDimensionsJson()));
     }
 
     /** Produces the wire map consumed by Host {@code FunctionAuthorityClient.registerRequired(...)}. */
@@ -67,6 +86,12 @@ public record FunctionPointDescriptor(
         out.put(AippFunctionAuthoritySpec.FIELD_GATES_APP, gatesApp);
         out.put(AippFunctionAuthoritySpec.FIELD_SUPPORTS_DATA_SCOPE, supportsDataScope);
         out.put(AippFunctionAuthoritySpec.FIELD_DEFAULT_DATA_SCOPE, defaultDataScope.wire());
+        if (treeRoutePath != null && !treeRoutePath.isBlank()) {
+            out.put(AippFunctionAuthoritySpec.FIELD_TREE_ROUTE_PATH, treeRoutePath);
+        }
+        if (dataDimensionsJson != null && !dataDimensionsJson.isBlank()) {
+            out.put(AippFunctionAuthoritySpec.FIELD_DATA_DIMENSIONS, dataDimensionsJson);
+        }
         return out;
     }
 

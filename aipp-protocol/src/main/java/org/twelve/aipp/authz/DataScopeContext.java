@@ -35,7 +35,10 @@ public record DataScopeContext(
         @JsonProperty("org_version") long orgVersion,
         @JsonProperty("policy_version") long policyVersion,
         @JsonProperty("constraints") Map<String, Object> constraints,
-        @JsonProperty("primary_node_path") String primaryNodePath) {
+        @JsonProperty("primary_node_path") String primaryNodePath,
+        @JsonProperty("user_group_ids") List<String> userGroupIds,
+        @JsonProperty("readable_user_ids") List<String> readableUserIds,
+        @JsonProperty("agent_mode") String agentMode) {
 
     public static final String SCHEMA = "shared.data-scope-context/v1";
     public static final int MAX_JSON_BYTES = 16 * 1024;
@@ -64,7 +67,32 @@ public record DataScopeContext(
             Map<String, Object> constraints) {
         this(schema, tenantId, orgType, userId, functionId, scope, includeOwn, resolutionMode,
                 readableNodeIds, readableNodePaths, primaryNodeId, memberNodeIds, ancestorNodeIds,
-                roleIds, orgVersion, policyVersion, constraints, null);
+                roleIds, orgVersion, policyVersion, constraints, null, List.of(), List.of(), "inherit");
+    }
+
+    public DataScopeContext(
+            String schema,
+            String tenantId,
+            String orgType,
+            String userId,
+            String functionId,
+            DataScope scope,
+            boolean includeOwn,
+            NodeResolutionMode resolutionMode,
+            List<String> readableNodeIds,
+            List<String> readableNodePaths,
+            String primaryNodeId,
+            List<String> memberNodeIds,
+            List<String> ancestorNodeIds,
+            List<String> roleIds,
+            long orgVersion,
+            long policyVersion,
+            Map<String, Object> constraints,
+            String primaryNodePath) {
+        this(schema, tenantId, orgType, userId, functionId, scope, includeOwn, resolutionMode,
+                readableNodeIds, readableNodePaths, primaryNodeId, memberNodeIds, ancestorNodeIds,
+                roleIds, orgVersion, policyVersion, constraints, primaryNodePath,
+                List.of(), List.of(), "inherit");
     }
 
     public DataScopeContext {
@@ -92,6 +120,9 @@ public record DataScopeContext(
         memberNodeIds = cleanList(memberNodeIds);
         ancestorNodeIds = cleanList(ancestorNodeIds);
         roleIds = cleanList(roleIds);
+        userGroupIds = cleanList(userGroupIds);
+        readableUserIds = cleanList(readableUserIds);
+        agentMode = (agentMode == null || agentMode.isBlank()) ? "inherit" : agentMode.trim().toLowerCase();
         if (orgVersion < 0) {
             throw new IllegalArgumentException("org_version must be >= 0");
         }
@@ -103,12 +134,38 @@ public record DataScopeContext(
             includeOwn = false;
             readableNodeIds = List.of();
             readableNodePaths = List.of();
+            readableUserIds = List.of();
         }
         if (resolutionMode == NodeResolutionMode.PATH_PREFIX
                 && (scope == DataScope.SELF_NODE || scope == DataScope.NODE || scope == DataScope.CUSTOM_NODES)
                 && readableNodePaths.isEmpty()) {
             throw new IllegalArgumentException("readable_node_paths is required in path_prefix mode");
         }
+    }
+
+    /** Returns declared masked field names from {@code constraints.mask_fields}, if any. */
+    public List<String> maskedFields() {
+        Object raw = constraints.get("mask_fields");
+        if (!(raw instanceof List<?> list) || list.isEmpty()) return List.of();
+        return list.stream()
+                .filter(v -> v != null && !String.valueOf(v).isBlank())
+                .map(v -> String.valueOf(v).trim())
+                .distinct()
+                .toList();
+    }
+
+    /** Returns declarative attribute filters from {@code constraints.filters}, if any. */
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> domainFilters() {
+        Object raw = constraints.get("filters");
+        if (raw instanceof Map<?, ?> m && !m.isEmpty()) {
+            Map<String, Object> copy = new LinkedHashMap<>();
+            m.forEach((k, v) -> {
+                if (k != null && !String.valueOf(k).isBlank()) copy.put(String.valueOf(k).trim(), v);
+            });
+            return Map.copyOf(copy);
+        }
+        return Map.of();
     }
 
     /** Convenience factory for a minimal own-only scope (e.g., v1 fallback or personal owner). */

@@ -33,6 +33,7 @@ public class AippAuthzContextFilter extends OncePerRequestFilter {
         String orgId = trim(request.getHeader(AippProxyHeaders.ORG_ID));
         String rawScope = trim(request.getHeader(AippProxyHeaders.AUTHZ_CONTEXT));
         String rawEnvelope = trim(request.getHeader(AippProxyHeaders.APP_AUTHZ));
+        String callerChannel = trim(request.getHeader(AippProxyHeaders.CALLER_CHANNEL));
 
         DataScopeContext dataScope = null;
         if (!rawScope.isEmpty()) {
@@ -74,7 +75,7 @@ public class AippAuthzContextFilter extends OncePerRequestFilter {
             if (orgId.isEmpty()) orgId = envelope.tenantId();
         }
 
-        try (var ignored = AuthzContextHolder.bind(userId, orgId, dataScope, envelope)) {
+        try (var ignored = AuthzContextHolder.bind(userId, orgId, dataScope, envelope, callerChannel)) {
             filterChain.doFilter(request, response);
         }
     }

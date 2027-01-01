@@ -11,6 +11,7 @@ import java.util.Locale;
 public enum DataScope {
     NONE("none"),
     OWN("own"),
+    DIRECT_REPORTS("direct_reports"),
     SELF_NODE("self_node"),
     NODE("node"),
     ORG("org"),

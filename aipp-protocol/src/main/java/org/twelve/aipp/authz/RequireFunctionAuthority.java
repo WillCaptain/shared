@@ -55,4 +55,10 @@ public @interface RequireFunctionAuthority {
 
     /** Default data scope when no narrower/wider scope is specified by an explicit grant. */
     DataScope defaultDataScope() default DataScope.OWN;
+
+    /** Optional canonical capability-tree route path (e.g. {@code /note-one/collab}). */
+    String treeRoute() default "";
+
+    /** Optional JSON array describing filterable/maskable data dimensions for this function. */
+    String dataDimensionsJson() default "";
 }

@@ -112,4 +112,41 @@ class DataScopeMatcherTest {
 
         assertThat(compacted).containsExactly("/r/rd/", "/r/sales/");
     }
+
+    @Test
+    void enforcesDirectReportsUserGroupAclDomainConstraintsAndFieldMasking() {
+        DataScopeContext mgr = new DataScopeContext(
+                DataScopeContext.SCHEMA, "org_acme", "enterprise", "mgr", "world::hr_query",
+                DataScope.DIRECT_REPORTS, true, NodeResolutionMode.IDS,
+                List.of(), List.of(), "n_rd", List.of("n_rd"), List.of("n_root", "n_rd"),
+                List.of("r_mgr"), 1L, 1L,
+                Map.of(
+                        "filters", Map.of(
+                                "region", Map.of("in", List.of("CN", "SG")),
+                                "sensitivity", Map.of("lte", "internal")),
+                        "mask_fields", List.of("salary", "id_card")),
+                "/n_root/n_rd/",
+                List.of("ug_hiring"),
+                List.of("emp_1"),
+                "confirm_required");
+
+        // Direct report matching domain constraints -> allowed
+        assertThat(DataScopeMatcher.matchesScope(mgr, "org_acme", "emp_1", "n_rd", "/n_root/n_rd/",
+                Map.of("region", "CN", "sensitivity", "internal"))).isTrue();
+        // Direct report violating sensitivity ceiling -> denied
+        assertThat(DataScopeMatcher.matchesScope(mgr, "org_acme", "emp_1", "n_rd", "/n_root/n_rd/",
+                Map.of("region", "CN", "sensitivity", "confidential"))).isFalse();
+        // Non-report in same department -> denied under DIRECT_REPORTS
+        assertThat(DataScopeMatcher.matchesScope(mgr, "org_acme", "emp_other", "n_rd", "/n_root/n_rd/",
+                Map.of("region", "CN", "sensitivity", "public"))).isFalse();
+        // Virtual user_group ACL matches
+        assertThat(DataScopeMatcher.matchesAclEntry(mgr, "org_acme", "user_group", "ug_hiring", false)).isTrue();
+        assertThat(DataScopeMatcher.matchesAclEntry(mgr, "org_acme", "user_group", "ug_other", false)).isFalse();
+        // Field masking redacts only declared fields
+        Map<String, Object> masked = DataScopeMatcher.applyFieldMasking(mgr,
+                Map.of("name", "Bob", "salary", 50000, "id_card", "110101"));
+        assertThat(masked).containsEntry("name", "Bob")
+                .containsEntry("salary", "***")
+                .containsEntry("id_card", "***");
+    }
 }
