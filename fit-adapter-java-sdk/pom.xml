@@ -21,6 +21,16 @@
     <fit.framework.version>3.7.0-SNAPSHOT</fit.framework.version>
   </properties>
 
+  <repositories>
+    <repository>
+      <id>github-fit-framework</id>
+      <name>WillCaptain FIT Framework Fork (GitHub Packages)</name>
+      <url>https://maven.pkg.github.com/WillCaptain/fit-framework</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </repository>
+  </repositories>
+
   <dependencies>
     <!-- Forked FIT Framework core API (@Genericable / @Fitable) -->
     <dependency>

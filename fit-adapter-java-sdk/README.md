@@ -12,6 +12,18 @@ Reusable Java hot-pluggable adapter SDK built on our forked `WillCaptain/fit-fra
 </dependency>
 ```
 
+### Resolving Forked FIT `3.7.0-SNAPSHOT` on a New Machine / CI
+
+The forked FIT core JARs are published automatically to GitHub Packages (`https://maven.pkg.github.com/WillCaptain/fit-framework`) by `WillCaptain/fit-framework`'s `publish-fit-core-packages.yml` workflow. Add server credentials for `github-fit-framework` in `~/.m2/settings.xml` (using a token with `read:packages`, or `GITHUB_TOKEN` in Actions):
+
+```xml
+<server>
+  <id>github-fit-framework</id>
+  <username>YOUR_GITHUB_USERNAME</username>
+  <password>${env.GITHUB_TOKEN}</password>
+</server>
+```
+
 ## Capabilities
 
 - **`FitAdapterPluginManager<P>`**: Manages hot-upload, hot-reload, unload, disk persistence, automatic `FIT-INF/plugin.xml` + `application.yml` injection for plain client JARs, FIT `@Fitable` routing + `ServiceLoader` fallback, clean `PluginClassLoader` / JDBC driver disposal, and `PluginExecutionGuard` per-call timeouts.
