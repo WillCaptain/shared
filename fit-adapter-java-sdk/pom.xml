@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.example</groupId>
+  <artifactId>fit-adapter-java-sdk</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <name>FIT Adapter Java SDK</name>
+  <description>
+    Shared hot-pluggable Java adapter runtime SDK built on WillCaptain/fit-framework (3.7.0-SNAPSHOT).
+    Provides generic FitAdapterPluginManager, in-process javac compiler with BOOT-INF/lib extraction,
+    child-first SDK isolation, and Tier-1 bytecode/class-load sandboxing for entitir-server, user-one,
+    and future AIPPs.
+  </description>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <fit.framework.version>3.7.0-SNAPSHOT</fit.framework.version>
+  </properties>
+
+  <dependencies>
+    <!-- Forked FIT Framework core API (@Genericable / @Fitable) -->
+    <dependency>
+      <groupId>org.fitframework</groupId>
+      <artifactId>fit-api</artifactId>
+      <version>${fit.framework.version}</version>
+    </dependency>
+
+    <!-- Forked FIT Spring Boot Starter (PluginClassLoader cleanup, child-first isolation, Tier-1 sandbox) -->
+    <dependency>
+      <groupId>org.fitframework</groupId>
+      <artifactId>fit-spring-boot-starter</artifactId>
+      <version>${fit.framework.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+
+    <!-- Test -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter</artifactId>
+      <version>3.4.2</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.11.3</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>3.26.3</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

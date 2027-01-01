@@ -13,6 +13,7 @@ is not considered a sufficient module name.
 | `billing-java-sdk/` | Java HTTP client implementation of the Billing ports; preferred name for new callers |
 | `billing-one-http-adapter/` | Compatibility alias of `billing-java-sdk` for existing callers; do not add new dependencies |
 | `db-ops/` | Java/Spring JDBC atomic-operation and structured SQL logging library |
+| `fit-adapter-java-sdk/` | Java hot-pluggable FIT adapter manager, in-process `javac` compiler, child-first isolation & Tier-1 sandbox SDK (built on `WillCaptain/fit-framework`) |
 | `hybrid-retrieval/` | Java hybrid lexical/vector retrieval library built on `db-ops` |
 | `llm-gateway-contract/` | Pure Java wire types shared by the LLM Gateway and its callers |
 | `llm-gateway-java-sdk/` | Java HTTP/SSE SDK used by AIPPs to invoke the LLM Gateway |
