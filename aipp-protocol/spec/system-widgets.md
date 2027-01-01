@@ -577,7 +577,12 @@ const handle = await hostApi.mountSystemWidget(containerEl, 'sys.capability-tree
   trees,
   graph,
 });
+// 可选：调用已挂载系统 widget 暴露的方法（例如模拟决策状态）
+handle.call?.('setSimDecisions', decisions);
 // 卸载时调用 handle.unmount()
+
+// 可选：空闲预热系统 widget（同样不暴露内部 URL）
+await hostApi.prefetchSystemWidget?.('sys.capability-tree');
 
 // ❌ 禁止：跨模块硬编码 world-one 内部静态资源路径与版本参数
 await import('/widgets/system/capability-tree.js?v=...');
