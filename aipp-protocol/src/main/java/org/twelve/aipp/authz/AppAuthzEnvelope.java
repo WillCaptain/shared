@@ -415,6 +415,9 @@ public record AppAuthzEnvelope(
     public DataScopeContext resolveDataScope(String functionId, DataScope fallbackScope) {
         String canonical = normalizeFunctionId(functionId);
         FunctionScopeRule rule = functionRules.get(canonical);
+        if (rule == null && evaluate(canonical, false).allowed()) {
+            rule = functionRules.get(appId + "::*");
+        }
         if (rule != null) {
             List<String> nodeIds = rule.readableNodeIds();
             List<String> nodePaths = rule.readableNodePaths();

@@ -194,4 +194,36 @@ class AppAuthzEnvelopeTest {
         assertThat(AppAuthzEnvelope.decodeHeader(memberEnv.encodeHeader()).isOrgAdmin()).isFalse();
         assertThat(memberEnv.resolveDataScope("ontology-rag::ontology_rag_retrieve", DataScope.OWN).isOrgAdmin()).isFalse();
     }
+
+    @Test
+    void wildcardFunctionScopeRuleAppliesOnlyToAllowedFunctionsWithoutOverride() {
+        AppAuthzEnvelope.FunctionScopeRule wildcardRule = new AppAuthzEnvelope.FunctionScopeRule(
+                DataScope.ORG, true, NodeResolutionMode.IDS, List.of(), List.of(), null, List.of(),
+                Map.of("filters", Map.of("sensitivity", Map.of("lte", "internal"))), null);
+        AppAuthzEnvelope.FunctionScopeRule writeRule = new AppAuthzEnvelope.FunctionScopeRule(
+                DataScope.OWN, true, NodeResolutionMode.IDS, List.of(), List.of(), null, List.of(),
+                Map.of("filters", Map.of("kb_key", List.of("exec-kb"))), null);
+
+        AppAuthzEnvelope env = new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org-1", "enterprise", "u-1", "ontology-rag",
+                true, "", "allowlist",
+                List.of("ontology-rag::ontology_rag_retrieve", "ontology-rag::ontology_rag_kb_update"),
+                List.of(),
+                Map.of("ontology-rag::*", wildcardRule, "ontology-rag::ontology_rag_kb_update", writeRule),
+                null, "n-1", List.of("n-1"), List.of("n-1"), List.of("member"),
+                1L, 1L, "/root/n-1/", List.of(), false, "none");
+
+        DataScopeContext readScope = env.resolveDataScope("ontology-rag::ontology_rag_retrieve", DataScope.OWN);
+        assertThat(readScope.scope()).isEqualTo(DataScope.ORG);
+        assertThat(readScope.constraints()).containsKey("filters");
+
+        DataScopeContext writeScope = env.resolveDataScope("ontology-rag::ontology_rag_kb_update", DataScope.OWN);
+        assertThat(writeScope.scope()).isEqualTo(DataScope.OWN);
+        assertThat(writeScope.constraints().toString()).contains("exec-kb");
+
+        // Denied/unlisted function must NEVER inherit the wildcard app::* rule
+        DataScopeContext deniedScope = env.resolveDataScope("ontology-rag::ontology_rag_kb_delete", DataScope.OWN);
+        assertThat(deniedScope.scope()).isEqualTo(DataScope.OWN);
+        assertThat(deniedScope.domainFilterClauses()).isEmpty();
+    }
 }
