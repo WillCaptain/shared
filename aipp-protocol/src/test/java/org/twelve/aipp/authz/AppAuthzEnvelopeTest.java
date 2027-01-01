@@ -226,4 +226,40 @@ class AppAuthzEnvelopeTest {
         assertThat(deniedScope.scope()).isEqualTo(DataScope.OWN);
         assertThat(deniedScope.domainFilterClauses()).isEmpty();
     }
+
+    @Test
+    void compressesLargeConstraintHeavyEnvelopesWithGzipAndRoundTrips() {
+        List<String> allowed = new java.util.ArrayList<>();
+        Map<String, AppAuthzEnvelope.FunctionScopeRule> rules = new java.util.LinkedHashMap<>();
+        List<String> manyKeys = java.util.stream.IntStream.range(0, 20)
+                .mapToObj(i -> "enterprise-knowledge-base-resource-key-" + i)
+                .toList();
+        for (int i = 0; i < 30; i++) {
+            String fid = "ontology-rag::tool_" + i;
+            allowed.add(fid);
+            rules.put(fid, new AppAuthzEnvelope.FunctionScopeRule(
+                    DataScope.ORG, true, NodeResolutionMode.IDS, List.of(), List.of(), null, List.of(),
+                    Map.of(
+                            "filters", Map.of("kb_key", manyKeys),
+                            "exclude_filters", Map.of("kb_key", List.of("blocked-kb-" + i))),
+                    null));
+        }
+
+        AppAuthzEnvelope env = new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org-big", "enterprise", "u-1", "ontology-rag",
+                true, "", "allowlist", allowed, List.of(), rules, null,
+                "n-root", List.of("n-root"), List.of("n-root"), List.of("member"),
+                1L, 2L, "/n-root/", List.of(), false, "none");
+
+        String encoded = env.encodeHeader();
+        assertThat(encoded).startsWith(AppAuthzEnvelope.GZIP_PREFIX);
+        assertThat(encoded.length()).isLessThan(4_000);
+
+        AppAuthzEnvelope decoded = AppAuthzEnvelope.decodeHeader(encoded);
+        assertThat(decoded.allowedFunctionIds()).hasSize(30);
+        DataScopeContext ds = decoded.resolveDataScope("ontology-rag::tool_5", DataScope.OWN);
+        assertThat(ds.scope()).isEqualTo(DataScope.ORG);
+        assertThat(DataScopeMatcher.matchesDomainConstraints(ds, Map.of("kb_key", "enterprise-knowledge-base-resource-key-3"))).isTrue();
+        assertThat(DataScopeMatcher.matchesDomainConstraints(ds, Map.of("kb_key", "blocked-kb-5"))).isFalse();
+    }
 }

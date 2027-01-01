@@ -6,11 +6,15 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.twelve.aipp.AippFunctionAuthoritySpec;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 /**
  * Compact per-App authorization envelope injected by the Host onto outbound AIPP requests
@@ -48,8 +52,10 @@ public record AppAuthzEnvelope(
 
     public static final String SCHEMA = "shared.app-authz-envelope/v1";
     public static final String DENY_APP_MISMATCH = "app_envelope_mismatch";
-    public static final int MAX_JSON_BYTES = 32 * 1024;
+    public static final int MAX_JSON_BYTES = 64 * 1024;
     public static final int MAX_HEADER_CHARS = 48 * 1024;
+    static final String GZIP_PREFIX = "gz.";
+    static final int GZIP_THRESHOLD_BYTES = 20_000;
 
     private static final ObjectMapper JSON = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
@@ -511,6 +517,12 @@ public record AppAuthzEnvelope(
                 throw new IllegalArgumentException(
                         "AppAuthzEnvelope exceeds maximum serialized size of " + MAX_JSON_BYTES + " bytes");
             }
+            if (jsonBytes.length > GZIP_THRESHOLD_BYTES) {
+                byte[] compressed = gzip(jsonBytes);
+                if (compressed.length + GZIP_PREFIX.length() < jsonBytes.length) {
+                    return GZIP_PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(compressed);
+                }
+            }
             return Base64.getUrlEncoder().withoutPadding().encodeToString(jsonBytes);
         } catch (IllegalArgumentException e) {
             throw e;
@@ -528,9 +540,15 @@ public record AppAuthzEnvelope(
             throw new IllegalArgumentException("X-Ones-App-Authz header exceeds size limit");
         }
         try {
-            byte[] jsonBytes = Base64.getUrlDecoder().decode(trimmed);
-            if (jsonBytes.length > MAX_JSON_BYTES) {
-                throw new IllegalArgumentException("decoded X-Ones-App-Authz exceeds size limit");
+            byte[] jsonBytes;
+            if (trimmed.startsWith(GZIP_PREFIX)) {
+                byte[] compressed = Base64.getUrlDecoder().decode(trimmed.substring(GZIP_PREFIX.length()));
+                jsonBytes = gunzipBounded(compressed, MAX_JSON_BYTES);
+            } else {
+                jsonBytes = Base64.getUrlDecoder().decode(trimmed);
+                if (jsonBytes.length > MAX_JSON_BYTES) {
+                    throw new IllegalArgumentException("decoded X-Ones-App-Authz exceeds size limit");
+                }
             }
             return JSON.readValue(new String(jsonBytes, StandardCharsets.UTF_8), AppAuthzEnvelope.class);
         } catch (IllegalArgumentException e) {
@@ -538,6 +556,31 @@ public record AppAuthzEnvelope(
         } catch (Exception e) {
             throw new IllegalArgumentException("malformed X-Ones-App-Authz header", e);
         }
+    }
+
+    private static byte[] gzip(byte[] raw) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream(Math.max(256, raw.length / 4));
+        try (GZIPOutputStream gz = new GZIPOutputStream(out)) {
+            gz.write(raw);
+        }
+        return out.toByteArray();
+    }
+
+    private static byte[] gunzipBounded(byte[] compressed, int maxBytes) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream(Math.min(maxBytes, Math.max(512, compressed.length * 4)));
+        try (GZIPInputStream gz = new GZIPInputStream(new ByteArrayInputStream(compressed))) {
+            byte[] buf = new byte[4096];
+            int total = 0;
+            int n;
+            while ((n = gz.read(buf)) >= 0) {
+                total += n;
+                if (total > maxBytes) {
+                    throw new IllegalArgumentException("decoded X-Ones-App-Authz exceeds size limit");
+                }
+                out.write(buf, 0, n);
+            }
+        }
+        return out.toByteArray();
     }
 
     private String normalizeFunctionId(String raw) {
