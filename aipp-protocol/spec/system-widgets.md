@@ -567,6 +567,24 @@ AIPP apps must not register or emit this type. Open via Host chrome, prompt inte
 | 自有 widget | ✅ 必须（`is_main` 之一） | ✅ 自动同步 |
 | `sys.*` | ❌ 禁止 | ✅ 仅在 `worldone-system` 下作 Host 目录 |
 
+### 5.1 在 AIPP Widget 内嵌 Host 系统 Widget（`hostApi.mountSystemWidget`）
+
+当 AIPP 自有 Canvas（例如权限/组织管理工作台）需要内嵌一个 Host 侧系统 Widget（如 `sys.capability-tree`）时，**必须通过 Host 注入的 `hostApi.mountSystemWidget` 协议方法挂载**，禁止硬编码 Host 内部脚本路径（如 `/widgets/system/capability-tree.js?v=...`）：
+
+```js
+// ✅ 正确：仅依赖 shared 协议的 widget_type 常量
+const handle = await hostApi.mountSystemWidget(containerEl, 'sys.capability-tree', {
+  trees,
+  graph,
+});
+// 卸载时调用 handle.unmount()
+
+// ❌ 禁止：跨模块硬编码 world-one 内部静态资源路径与版本参数
+await import('/widgets/system/capability-tree.js?v=...');
+```
+
+Host 负责解析自身的 manifest、样式表、版本参数与权限上下文；AIPP 与 Host 保持完全解耦。
+
 ---
 
 ## 6. 自查清单

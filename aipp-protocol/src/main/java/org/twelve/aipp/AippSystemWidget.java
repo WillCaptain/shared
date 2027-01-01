@@ -254,6 +254,21 @@ public final class AippSystemWidget {
      */
     public static final String DECISION_WIDGET = "sys.decision-widget";
 
+    /**
+     * Host-owned Capability Tree map & governance browser.
+     *
+     * <p>AIPPs that embed the Capability Tree (such as an organization/permission management
+     * workspace) MUST mount it through the Host-provided {@code hostApi.mountSystemWidget(targetEl,
+     * "sys.capability-tree", data)} interface rather than importing Host-internal module URLs.
+     */
+    public static final String CAPABILITY_TREE = "sys.capability-tree";
+
+    /** Host-owned Personal Settings surface. */
+    public static final String ONES_SETTINGS_PERSONAL = "sys.ones-settings.personal";
+
+    /** Host-owned Global Administrator Settings surface. */
+    public static final String ONES_SETTINGS_GLOBAL = "sys.ones-settings.global";
+
     // ── 工具方法 ─────────────────────────────────────────────────────────────
 
     /** 检查给定的 widget_type 是否为系统内置 widget（sys.* 前缀）。 */
