@@ -149,4 +149,64 @@ class DataScopeMatcherTest {
                 .containsEntry("salary", "***")
                 .containsEntry("id_card", "***");
     }
+
+    @Test
+    void supportsDisjunctiveFiltersExcludeFiltersPrefixAndUnifiedMatchesResource() {
+        // OR allow clauses: (sensitivity <= internal) OR (kb_key in [hr-payroll]) AND NOT (kb_key in [board-secret])
+        DataScopeContext ctx = new DataScopeContext(
+                DataScopeContext.SCHEMA, "org_acme", "enterprise", "u-1", "ontology-rag::ontology_rag_retrieve",
+                DataScope.ORG, true, NodeResolutionMode.IDS,
+                List.of(), List.of(), "n_rd", List.of("n_rd"), List.of("n_root", "n_rd"),
+                List.of("r_member"), 1L, 1L,
+                Map.of(
+                        "filters_any", List.of(
+                                Map.of("sensitivity", Map.of("lte", "internal")),
+                                Map.of("kb_key", Map.of("in", List.of("hr-payroll")))),
+                        "exclude_filters", Map.of("kb_key", Map.of("in", List.of("board-secret")))),
+                "/n_root/n_rd/", List.of(), List.of(), "inherit");
+
+        assertThat(DataScopeMatcher.matchesDomainConstraints(ctx,
+                Map.of("kb_key", "handbook", "sensitivity", "internal"))).isTrue();
+        assertThat(DataScopeMatcher.matchesDomainConstraints(ctx,
+                Map.of("kb_key", "hr-payroll", "sensitivity", "restricted"))).isTrue();
+        assertThat(DataScopeMatcher.matchesExplicitResourceGrant(ctx, "kb_key",
+                Map.of("kb_key", "hr-payroll", "sensitivity", "restricted"))).isTrue();
+        assertThat(DataScopeMatcher.matchesExplicitResourceGrant(ctx, "kb_key",
+                Map.of("kb_key", "handbook", "sensitivity", "internal"))).isFalse();
+        assertThat(DataScopeMatcher.matchesDomainConstraints(ctx,
+                Map.of("kb_key", "exec-only", "sensitivity", "restricted"))).isFalse();
+        // Exclude filter overrides allow clause
+        assertThat(DataScopeMatcher.matchesDomainConstraints(ctx,
+                Map.of("kb_key", "board-secret", "sensitivity", "internal"))).isFalse();
+
+        // Prefix & not_prefix operators
+        DataScopeContext pathCtx = new DataScopeContext(
+                DataScopeContext.SCHEMA, "org_acme", "enterprise", "u-1", "shared-knowledge-one::search",
+                DataScope.ORG, true, NodeResolutionMode.IDS,
+                List.of(), List.of(), null, List.of(), List.of(), List.of(), 1L, 1L,
+                Map.of("filters", Map.of(
+                        "folder_path", Map.of("prefix", List.of("/finance/reports", "legal")),
+                        "doc_path", Map.of("not_prefix", "/finance/reports/drafts"))),
+                null, List.of(), List.of(), "inherit");
+        assertThat(DataScopeMatcher.matchesDomainConstraints(pathCtx,
+                Map.of("folder_path", "finance/reports/q1.pdf", "doc_path", "finance/reports/q1.pdf"))).isTrue();
+        assertThat(DataScopeMatcher.matchesDomainConstraints(pathCtx,
+                Map.of("folder_path", "/finance/reports/drafts/x.pdf", "doc_path", "/finance/reports/drafts/x.pdf"))).isFalse();
+        assertThat(DataScopeMatcher.matchesDomainConstraints(pathCtx,
+                Map.of("folder_path", "/finance/reports_evil/x.pdf", "doc_path", "/finance/reports_evil/x.pdf"))).isFalse();
+
+        // Canonical isOrgAdmin() via constraints + matchesResource respects exclude_filters even for orgAdmin
+        DataScopeContext adminCtx = new DataScopeContext(
+                DataScopeContext.SCHEMA, "org_acme", "enterprise", "admin-1", "ontology-rag::ontology_rag_retrieve",
+                DataScope.ORG, true, NodeResolutionMode.IDS,
+                List.of(), List.of(), null, List.of(), List.of(), List.of("custom-super"), 1L, 1L,
+                Map.of("admin_level", "org_admin",
+                        "exclude_filters", Map.of("kb_key", List.of("locked-vault"))),
+                null, List.of(), List.of(), "inherit");
+        assertThat(adminCtx.isOrgAdmin()).isTrue();
+        assertThat(DataScopeMatcher.matchesResource(adminCtx, "org_acme", "other", "n_other", "/r/n_other/",
+                Map.of("kb_key", "normal-kb"), List.of())).isTrue();
+        assertThat(DataScopeMatcher.matchesResource(adminCtx, "org_acme", "other", "n_other", "/r/n_other/",
+                Map.of("kb_key", "locked-vault"), List.of())).isFalse();
+    }
 }

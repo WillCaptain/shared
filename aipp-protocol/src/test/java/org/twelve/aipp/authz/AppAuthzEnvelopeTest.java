@@ -172,4 +172,26 @@ class AppAuthzEnvelopeTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unknown node_set_ref");
     }
+
+    @Test
+    void propagatesCanonicalAdminLevelThroughEnvelopeAndResolvedDataScope() {
+        AppAuthzEnvelope adminEnv = new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org_acme", "enterprise", "u-admin", "ontology-rag",
+                true, "", "open", List.of("ontology-rag::*"), List.of(), Map.of(), null,
+                "n_root", List.of("n_root"), List.of("n_root"), List.of("custom-sec-role"),
+                1L, 1L, "/n_root/", List.of(), false, "org_admin");
+        AppAuthzEnvelope decoded = AppAuthzEnvelope.decodeHeader(adminEnv.encodeHeader());
+        assertThat(decoded.isOrgAdmin()).isTrue();
+        DataScopeContext ds = decoded.resolveDataScope("ontology-rag::ontology_rag_retrieve", DataScope.ORG);
+        assertThat(ds.isOrgAdmin()).isTrue();
+        assertThat(ds.adminLevel()).isEqualTo("org_admin");
+
+        AppAuthzEnvelope memberEnv = new AppAuthzEnvelope(
+                AppAuthzEnvelope.SCHEMA, "org_acme", "enterprise", "u-member", "ontology-rag",
+                true, "", "allowlist", List.of("ontology-rag::ontology_rag_retrieve"), List.of(), Map.of(), null,
+                "n_rd", List.of("n_rd"), List.of("n_root", "n_rd"), List.of("member"),
+                1L, 1L, "/n_root/n_rd/", List.of(), false, "none");
+        assertThat(AppAuthzEnvelope.decodeHeader(memberEnv.encodeHeader()).isOrgAdmin()).isFalse();
+        assertThat(memberEnv.resolveDataScope("ontology-rag::ontology_rag_retrieve", DataScope.OWN).isOrgAdmin()).isFalse();
+    }
 }

@@ -42,7 +42,9 @@ public record AppAuthzEnvelope(
         @JsonProperty("org_version") long orgVersion,
         @JsonProperty("policy_version") long policyVersion,
         @JsonProperty("primary_node_path") String primaryNodePath,
-        @JsonProperty("user_group_ids") List<String> userGroupIds) {
+        @JsonProperty("user_group_ids") List<String> userGroupIds,
+        @JsonProperty("is_org_owner") Boolean orgOwner,
+        @JsonProperty("admin_level") String adminLevel) {
 
     public static final String SCHEMA = "shared.app-authz-envelope/v1";
     public static final String DENY_APP_MISMATCH = "app_envelope_mismatch";
@@ -150,7 +152,8 @@ public record AppAuthzEnvelope(
             long policyVersion) {
         this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
                 allowedFunctionIds, deniedFunctionIds, functionRules, null,
-                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion, null, List.of());
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion,
+                null, List.of(), null, null);
     }
 
     /** Convenience constructor (18 args) with explicit nodeSets and optional primaryNodePath omitted. */
@@ -175,7 +178,8 @@ public record AppAuthzEnvelope(
             long policyVersion) {
         this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
                 allowedFunctionIds, deniedFunctionIds, functionRules, nodeSets,
-                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion, null, List.of());
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion,
+                null, List.of(), null, null);
     }
 
     /** Convenience constructor (19 args) without userGroupIds. */
@@ -202,7 +206,35 @@ public record AppAuthzEnvelope(
         this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
                 allowedFunctionIds, deniedFunctionIds, functionRules, nodeSets,
                 primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion,
-                primaryNodePath, List.of());
+                primaryNodePath, List.of(), null, null);
+    }
+
+    /** Convenience constructor (20 args) without explicit orgOwner / adminLevel. */
+    public AppAuthzEnvelope(
+            String schema,
+            String tenantId,
+            String orgType,
+            String userId,
+            String appId,
+            boolean appAllowed,
+            String appDenyReason,
+            String defaultToolPolicy,
+            List<String> allowedFunctionIds,
+            List<String> deniedFunctionIds,
+            Map<String, FunctionScopeRule> functionRules,
+            Map<String, NodeSet> nodeSets,
+            String primaryNodeId,
+            List<String> memberNodeIds,
+            List<String> ancestorNodeIds,
+            List<String> roleIds,
+            long orgVersion,
+            long policyVersion,
+            String primaryNodePath,
+            List<String> userGroupIds) {
+        this(schema, tenantId, orgType, userId, appId, appAllowed, appDenyReason, defaultToolPolicy,
+                allowedFunctionIds, deniedFunctionIds, functionRules, nodeSets,
+                primaryNodeId, memberNodeIds, ancestorNodeIds, roleIds, orgVersion, policyVersion,
+                primaryNodePath, userGroupIds, null, null);
     }
 
     public AppAuthzEnvelope {
@@ -244,6 +276,7 @@ public record AppAuthzEnvelope(
         ancestorNodeIds = cleanList(ancestorNodeIds);
         roleIds = cleanList(roleIds);
         userGroupIds = cleanList(userGroupIds);
+        adminLevel = (adminLevel == null || adminLevel.isBlank()) ? null : adminLevel.trim().toLowerCase();
 
         // Automatically compact repeated inline NodeSets into node_sets references while preserving
         // exact per-function independence, and validate every node_set_ref / PATH_PREFIX invariant.
@@ -368,6 +401,13 @@ public record AppAuthzEnvelope(
         return Decision.allow("default_open");
     }
 
+    /** True when the authority explicitly marks this principal as an organization owner or org-level admin. */
+    public boolean isOrgAdmin() {
+        if (Boolean.TRUE.equals(orgOwner)) return true;
+        if (adminLevel == null) return false;
+        return "org".equalsIgnoreCase(adminLevel) || "org_admin".equalsIgnoreCase(adminLevel);
+    }
+
     /**
      * Builds a {@link DataScopeContext} strictly for {@code functionId} using only that function's
      * own {@link FunctionScopeRule} — never merging readable nodes or modes from other functions.
@@ -405,7 +445,7 @@ public record AppAuthzEnvelope(
                     roleIds,
                     orgVersion,
                     policyVersion,
-                    rule.constraints(),
+                    mergePrincipalAdminMeta(rule.constraints()),
                     primaryNodePath,
                     userGroupIds,
                     rule.readableUserIds(),
@@ -437,11 +477,28 @@ public record AppAuthzEnvelope(
                 roleIds,
                 orgVersion,
                 policyVersion,
-                Map.of(),
+                mergePrincipalAdminMeta(Map.of()),
                 primaryNodePath,
                 userGroupIds,
                 List.of(),
                 AippFunctionAuthoritySpec.AGENT_MODE_INHERIT);
+    }
+
+    private Map<String, Object> mergePrincipalAdminMeta(Map<String, Object> base) {
+        if (orgOwner == null && adminLevel == null) {
+            return base == null ? Map.of() : base;
+        }
+        Map<String, Object> merged = new LinkedHashMap<>();
+        if (base != null && !base.isEmpty()) {
+            merged.putAll(base);
+        }
+        if (orgOwner != null && !merged.containsKey("is_org_owner")) {
+            merged.put("is_org_owner", orgOwner);
+        }
+        if (adminLevel != null && !merged.containsKey("admin_level")) {
+            merged.put("admin_level", adminLevel);
+        }
+        return Map.copyOf(merged);
     }
 
     public String encodeHeader() {

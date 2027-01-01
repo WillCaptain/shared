@@ -90,18 +90,111 @@ public final class DataScopeMatcher {
     }
 
     /**
-     * Evaluates declarative {@code constraints.filters} against record attributes.
+     * Evaluates declarative domain constraints against record attributes:
+     * <ol>
+     *   <li>Scoped deny clauses ({@code constraints.exclude_filters} / {@code exclude_filters_any})
+     *       always take precedence — if ANY exclude clause matches all of its keys, access is denied.</li>
+     *   <li>Allow clauses ({@code constraints.filters_any} OR {@code constraints.filters}) — when present,
+     *       at least ONE clause must match all of its keys.</li>
+     * </ol>
      * Supports operators {@code eq}, {@code neq}, {@code in}, {@code not_in}, {@code lte}, {@code gte},
-     * plus scalar equality / list membership shorthand. Fails closed when a constrained attribute is
-     * missing from the record.
+     * {@code prefix}, {@code not_prefix}, plus scalar equality / list membership shorthand.
+     * Fails closed when a constrained attribute is missing from the record.
      */
     public static boolean matchesDomainConstraints(DataScopeContext ctx, Map<String, ?> recordAttributes) {
         if (ctx == null) return false;
-        Map<String, Object> filters = ctx.domainFilters();
-        if (filters.isEmpty()) return true;
+        List<Map<String, Object>> excludeClauses = ctx.excludeFilterClauses();
+        if (!excludeClauses.isEmpty() && recordAttributes != null) {
+            for (Map<String, Object> clause : excludeClauses) {
+                if (matchesClause(clause, recordAttributes)) {
+                    return false;
+                }
+            }
+        }
+        List<Map<String, Object>> allowClauses = ctx.domainFilterClauses();
+        if (allowClauses.isEmpty()) return true;
         if (recordAttributes == null) return false;
+        for (Map<String, Object> clause : allowClauses) {
+            if (matchesClause(clause, recordAttributes)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-        for (Map.Entry<String, Object> entry : filters.entrySet()) {
+    /**
+     * Returns {@code true} when an allow filter clause in {@code ctx} explicitly constrains
+     * {@code resourceIdKey} (e.g., {@code kb_key} or {@code world_id}) AND matches {@code recordAttributes}
+     * without being excluded by any {@code exclude_filters} clause.
+     *
+     * <p>Allows centralized {@code user-one} resource grants to authorize access to otherwise
+     * restricted resources without duplicating entries in a per-AIPP ACL table.
+     */
+    public static boolean matchesExplicitResourceGrant(
+            DataScopeContext ctx, String resourceIdKey, Map<String, ?> recordAttributes) {
+        if (ctx == null || resourceIdKey == null || resourceIdKey.isBlank() || recordAttributes == null) {
+            return false;
+        }
+        if (ctx.scope() == DataScope.NONE) return false;
+        for (Map<String, Object> ex : ctx.excludeFilterClauses()) {
+            if (matchesClause(ex, recordAttributes)) return false;
+        }
+        for (Map<String, Object> clause : ctx.domainFilterClauses()) {
+            if (clause.containsKey(resourceIdKey) && matchesClause(clause, recordAttributes)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Lightweight descriptor for an optional object-level participant/ACL entry evaluated in Layer 4.
+     */
+    public record AclSubject(String tenantId, String subjectType, String subjectId, boolean includeChildren) {}
+
+    /**
+     * Canonical 4-layer resource authorization helper shared across AIPPs:
+     * Tenant Wall -> {@code DataScope.NONE} -> Domain Constraints ({@code exclude_filters} &amp; {@code filters}/{@code filters_any})
+     * -> {@code isOrgAdmin()} / Structural {@code DataScope} / Optional Layer 4 participant ACL.
+     */
+    public static boolean matchesResource(
+            DataScopeContext ctx,
+            String recordTenantId,
+            String recordOwnerId,
+            String recordNodeId,
+            String recordNodePath,
+            Map<String, ?> recordAttributes,
+            List<AclSubject> optionalParticipantAcls) {
+        if (ctx == null || recordTenantId == null || !ctx.tenantId().equals(recordTenantId)) {
+            return false;
+        }
+        if (ctx.scope() == DataScope.NONE) {
+            return false;
+        }
+        if (!matchesDomainConstraints(ctx, recordAttributes)) {
+            return false;
+        }
+        if (ctx.isOrgAdmin()) {
+            return true;
+        }
+        if (matchesScope(ctx, recordTenantId, recordOwnerId, recordNodeId, recordNodePath, recordAttributes)) {
+            return true;
+        }
+        if (optionalParticipantAcls != null) {
+            for (AclSubject entry : optionalParticipantAcls) {
+                if (entry != null && matchesAclEntry(
+                        ctx, entry.tenantId(), entry.subjectType(), entry.subjectId(), entry.includeChildren())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean matchesClause(Map<String, Object> clause, Map<String, ?> recordAttributes) {
+        if (clause == null || clause.isEmpty()) return true;
+        if (recordAttributes == null) return false;
+        for (Map.Entry<String, Object> entry : clause.entrySet()) {
             String key = entry.getKey();
             Object rule = entry.getValue();
             Object actual = recordAttributes.get(key);
@@ -173,6 +266,8 @@ public final class DataScopeMatcher {
                     case "not_in" -> actual != null && !inCollection(actual, expected);
                     case "lte" -> compareOrdered(key, actual, expected) <= 0;
                     case "gte" -> compareOrdered(key, actual, expected) >= 0;
+                    case "prefix" -> matchesPrefix(actual, expected);
+                    case "not_prefix" -> actual != null && !matchesPrefix(actual, expected);
                     default -> false;
                 };
                 if (!ok) return false;
@@ -180,12 +275,49 @@ public final class DataScopeMatcher {
             return true;
         }
         if (rule instanceof Collection<?>) {
+            if (key.toLowerCase(Locale.ROOT).endsWith("_prefix")) {
+                return matchesPrefix(actual, rule);
+            }
             return inCollection(actual, rule);
+        }
+        if (key.toLowerCase(Locale.ROOT).endsWith("_prefix")) {
+            return matchesPrefix(actual, rule);
         }
         if (key.toLowerCase(Locale.ROOT).startsWith("max_")) {
             return compareOrdered(key, actual, rule) <= 0;
         }
         return scalarEquals(actual, rule);
+    }
+
+    private static boolean matchesPrefix(Object actual, Object expected) {
+        if (actual == null || expected == null) return false;
+        String normActual = normalizePathPrefix(String.valueOf(actual));
+        if (normActual.isEmpty()) return false;
+        if (expected instanceof Collection<?> col) {
+            for (Object item : col) {
+                if (item != null) {
+                    String p = normalizePathPrefix(String.valueOf(item));
+                    if (!p.isEmpty() && (normActual.equalsIgnoreCase(p)
+                            || normActual.toLowerCase(Locale.ROOT).startsWith(p.toLowerCase(Locale.ROOT) + "/"))) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        String p = normalizePathPrefix(String.valueOf(expected));
+        if (p.isEmpty()) return false;
+        String lowA = normActual.toLowerCase(Locale.ROOT);
+        String lowP = p.toLowerCase(Locale.ROOT);
+        return lowA.equals(lowP) || lowA.startsWith(lowP + "/");
+    }
+
+    private static String normalizePathPrefix(String raw) {
+        if (raw == null) return "";
+        String t = raw.trim().replace('\\', '/');
+        while (t.startsWith("/")) t = t.substring(1);
+        while (t.endsWith("/")) t = t.substring(0, t.length() - 1);
+        return t;
     }
 
     private static boolean scalarEquals(Object actual, Object expected) {

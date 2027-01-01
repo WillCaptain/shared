@@ -168,6 +168,77 @@ public record DataScopeContext(
         return Map.of();
     }
 
+    /**
+     * Returns disjunctive (OR) declarative allow filter clauses from {@code constraints.filters_any},
+     * falling back to a single-element list containing {@link #domainFilters()} when present.
+     */
+    @SuppressWarnings("unchecked")
+    public List<Map<String, Object>> domainFilterClauses() {
+        Object raw = constraints.get("filters_any");
+        if (raw instanceof List<?> list && !list.isEmpty()) {
+            List<Map<String, Object>> clauses = new java.util.ArrayList<>();
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> m && !m.isEmpty()) {
+                    Map<String, Object> copy = new LinkedHashMap<>();
+                    m.forEach((k, v) -> {
+                        if (k != null && !String.valueOf(k).isBlank()) copy.put(String.valueOf(k).trim(), v);
+                    });
+                    if (!copy.isEmpty()) clauses.add(Map.copyOf(copy));
+                }
+            }
+            if (!clauses.isEmpty()) return List.copyOf(clauses);
+        }
+        Map<String, Object> single = domainFilters();
+        return single.isEmpty() ? List.of() : List.of(single);
+    }
+
+    /**
+     * Returns disjunctive (OR) declarative deny/exclude filter clauses from
+     * {@code constraints.exclude_filters_any} or {@code constraints.exclude_filters}, if any.
+     */
+    public List<Map<String, Object>> excludeFilterClauses() {
+        List<Map<String, Object>> clauses = new java.util.ArrayList<>();
+        Object rawAny = constraints.get("exclude_filters_any");
+        if (rawAny instanceof List<?> list && !list.isEmpty()) {
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> m && !m.isEmpty()) {
+                    Map<String, Object> copy = new LinkedHashMap<>();
+                    m.forEach((k, v) -> {
+                        if (k != null && !String.valueOf(k).isBlank()) copy.put(String.valueOf(k).trim(), v);
+                    });
+                    if (!copy.isEmpty()) clauses.add(Map.copyOf(copy));
+                }
+            }
+        }
+        Object rawSingle = constraints.get("exclude_filters");
+        if (rawSingle instanceof Map<?, ?> m && !m.isEmpty()) {
+            Map<String, Object> copy = new LinkedHashMap<>();
+            m.forEach((k, v) -> {
+                if (k != null && !String.valueOf(k).isBlank()) copy.put(String.valueOf(k).trim(), v);
+            });
+            if (!copy.isEmpty()) clauses.add(Map.copyOf(copy));
+        }
+        return clauses.isEmpty() ? List.of() : List.copyOf(clauses);
+    }
+
+    /** Canonical admin level propagated from the authority ({@code org_admin}, {@code node_admin}, or {@code none}). */
+    public String adminLevel() {
+        if (Boolean.TRUE.equals(constraints.get("is_org_owner"))) {
+            return "org_admin";
+        }
+        Object raw = constraints.get("admin_level");
+        if (raw == null) return "none";
+        String norm = String.valueOf(raw).trim().toLowerCase(java.util.Locale.ROOT);
+        if ("org".equals(norm) || "org_admin".equals(norm)) return "org_admin";
+        if ("node".equals(norm) || "node_admin".equals(norm)) return "node_admin";
+        return "none";
+    }
+
+    /** True when the authority explicitly marks this principal as an organization owner or org-level admin. */
+    public boolean isOrgAdmin() {
+        return "org_admin".equals(adminLevel());
+    }
+
     /** Convenience factory for a minimal own-only scope (e.g., v1 fallback or personal owner). */
     public static DataScopeContext ownOnly(String tenantId, String orgType, String userId, String functionId) {
         return new DataScopeContext(
