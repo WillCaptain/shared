@@ -140,8 +140,8 @@ test('a successful probe resets the consecutive failure count', async () => {
   assert.deepEqual(calls, []);
 });
 
-test('failed dynamic imports are evicted so a recovered provider can attach', async () => {
-  let attempts = 0;
+test('failed dynamic imports are evicted and retried with a fresh specifier URL', async () => {
+  const seenUrls = [];
   const api = {
     apply: async (payload) => payload.package_id,
     unload: async () => {},
@@ -149,16 +149,21 @@ test('failed dynamic imports are evicted so a recovered provider can attach', as
     applyFallback: async () => {},
   };
   const h = harness(api, async () => ({ ok: false, status: 503 }));
-  h.window.AippHostInterfaceLoader.importModule = async () => {
-    attempts += 1;
-    if (attempts === 1) throw new Error('offline');
+  h.window.AippHostInterfaceLoader.importModule = async (url) => {
+    seenUrls.push(url);
+    if (seenUrls.length <= 2) throw new Error('offline');
     return { default: api };
   };
 
   await assert.rejects(h.window.AippHostInterfaces.dispatch(effect('user.alice.blue')), /offline/);
+  await assert.rejects(h.window.AippHostInterfaces.dispatch(effect('user.alice.blue')), /offline/);
   assert.equal(await h.window.AippHostInterfaces.dispatch(effect('user.alice.blue')),
     'user.alice.blue');
-  assert.equal(attempts, 2);
+  assert.deepEqual(seenUrls, [
+    'http://host.invalid/api/proxy/app/theme-one/theme-interface/theme-interface.js',
+    'http://host.invalid/api/proxy/app/theme-one/theme-interface/theme-interface.js?_retry=1',
+    'http://host.invalid/api/proxy/app/theme-one/theme-interface/theme-interface.js?_retry=2',
+  ]);
 });
 
 test('a cold start without an owner-provided cache remains a neutral shell', async () => {

@@ -11,6 +11,7 @@
   const providers = new Map();
   const loaded = new Map();
   const implementations = new Map();
+  const importFailures = new Map();
   const probes = new Map();
   const timers = new Map();
   const activeEffects = new Map();
@@ -174,7 +175,15 @@
     }
     assert(provider, 'unsupported shared Host interface: ' + type);
     if (!loaded.has(type)) {
-      const moduleUrl = new URL(provider.moduleUrl, document.baseURI).href;
+      const retry = importFailures.get(type) || 0;
+      let moduleUrl = new URL(provider.moduleUrl, document.baseURI).href;
+      if (retry > 0) {
+        // Browsers permanently cache rejected dynamic import() entries in the ES module map
+        // by exact specifier URL; append a monotonic retry param so recovery fetches cleanly.
+        const retryUrl = new URL(moduleUrl);
+        retryUrl.searchParams.set('_retry', String(retry));
+        moduleUrl = retryUrl.href;
+      }
       const loader = global.AippHostInterfaceLoader?.importModule;
       const pending = Promise.resolve()
         .then(() => loader ? loader(moduleUrl) : import(moduleUrl))
@@ -190,6 +199,7 @@
         .catch((error) => {
           loaded.delete(type);
           implementations.delete(type);
+          importFailures.set(type, retry + 1);
           throw error;
         });
       loaded.set(type, pending);
