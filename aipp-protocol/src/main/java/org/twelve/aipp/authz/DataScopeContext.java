@@ -193,6 +193,37 @@ public record DataScopeContext(
     }
 
     /**
+     * Returns explicit resource-grant allow clauses preserved when an unfiltered baseline grant
+     * merged with one or more resource-scoped allow grants ({@code constraints.explicit_allow_filters_any}
+     * or {@code constraints.explicit_allow_filters}), enabling AIPPs to unlock restricted or
+     * cross-department resources via {@link DataScopeMatcher#matchesExplicitResourceGrant}.
+     */
+    public List<Map<String, Object>> explicitAllowFilterClauses() {
+        List<Map<String, Object>> clauses = new java.util.ArrayList<>();
+        Object rawAny = constraints.get("explicit_allow_filters_any");
+        if (rawAny instanceof List<?> list && !list.isEmpty()) {
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> m && !m.isEmpty()) {
+                    Map<String, Object> copy = new LinkedHashMap<>();
+                    m.forEach((k, v) -> {
+                        if (k != null && !String.valueOf(k).isBlank()) copy.put(String.valueOf(k).trim(), v);
+                    });
+                    if (!copy.isEmpty()) clauses.add(Map.copyOf(copy));
+                }
+            }
+        }
+        Object rawSingle = constraints.get("explicit_allow_filters");
+        if (rawSingle instanceof Map<?, ?> m && !m.isEmpty()) {
+            Map<String, Object> copy = new LinkedHashMap<>();
+            m.forEach((k, v) -> {
+                if (k != null && !String.valueOf(k).isBlank()) copy.put(String.valueOf(k).trim(), v);
+            });
+            if (!copy.isEmpty()) clauses.add(Map.copyOf(copy));
+        }
+        return clauses.isEmpty() ? List.of() : List.copyOf(clauses);
+    }
+
+    /**
      * Returns disjunctive (OR) declarative deny/exclude filter clauses from
      * {@code constraints.exclude_filters_any} or {@code constraints.exclude_filters}, if any.
      */

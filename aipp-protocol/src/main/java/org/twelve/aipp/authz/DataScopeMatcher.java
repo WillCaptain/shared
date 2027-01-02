@@ -144,6 +144,11 @@ public final class DataScopeMatcher {
                 return true;
             }
         }
+        for (Map<String, Object> clause : ctx.explicitAllowFilterClauses()) {
+            if (clause.containsKey(resourceIdKey) && matchesClause(clause, recordAttributes)) {
+                return true;
+            }
+        }
         return false;
     }
 
