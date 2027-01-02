@@ -104,7 +104,7 @@ public record DataScopeContext(
             throw new IllegalArgumentException("invalid tenant_id");
         }
         orgType = (orgType == null || orgType.isBlank()) ? "enterprise" : orgType.trim();
-        if (!"personal".equals(orgType) && !"enterprise".equals(orgType)) {
+        if (!"personal".equals(orgType) && !"enterprise".equals(orgType) && !"space".equals(orgType)) {
             throw new IllegalArgumentException("unsupported org_type: " + orgType);
         }
         userId = requireNonBlank(userId, "user_id");

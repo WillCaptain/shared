@@ -263,7 +263,7 @@ public record AppAuthzEnvelope(
         }
         appId = appId.trim();
         orgType = (orgType == null || orgType.isBlank()) ? "enterprise" : orgType.trim();
-        if (!"personal".equals(orgType) && !"enterprise".equals(orgType)) {
+        if (!"personal".equals(orgType) && !"enterprise".equals(orgType) && !"space".equals(orgType)) {
             throw new IllegalArgumentException("unsupported org_type: " + orgType);
         }
         if (orgVersion < 0) {
